@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards de Química Orgánica - Ejercicios Oficiales</title>
+    <!-- Tailwind CSS para diseño y estilos modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #653a2a;
+            --primary-hover: #653a2a;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #653a2a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        h1 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .controls-top {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        select, button {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        select {
+            max-width: 320px;
+        }
+        
+        button.btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        button.btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+        
+        button:hover {
+            background-color: #f1f5f9;
+        }
+        
+        .flashcard-container {
+            width: 100%;
+            max-width: 600px;
+            height: 360px;
+            perspective: 1000px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .flashcard.is-flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+            color: #653a2a;
+        }
+        
+        .card-number {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .card-content {
+            font-size: 1.25rem;
+            font-weight: 600;
+            word-break: break-word;
+        }
+        
+        .card-back .card-content {
+            font-size: 1.75rem;
+            color: #653a2a;
+        }
+        
+        .hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+        
+        #progress-text {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Flashcards de Química Orgánica</h1>
+        <p class="subtitle">Ejercicios Oficiales del PDF (1 al 315)</p>
+    </header>
+
+    <div class="controls-top">
+        <select id="jump-select" onchange="jumpToExercise(this.value)">
+            <option value="">Ir al ejercicio...</option>
+        </select>
+        <button onclick="shuffleCards()">🔀 Mezclar</button>
+        <button onclick="resetCards()">🔄 Reiniciar</button>
+    </div>
+
+    <div class="flashcard-container" onclick="flipCard()">
+        <div class="flashcard" id="card">
+            <div class="card-face card-front">
+                <span class="card-number" id="front-number">Ejercicio 1</span>
+                <div class="card-content" id="front-content">¿Cuál es el nombre IUPAC de este compuesto?</div>
+                <span class="hint">Haz clic para ver la respuesta</span>
+            </div>
+            <div class="card-face card-back">
+                <span class="card-number" id="back-number" style="background: rgba(255,255,255,0.6)">Ejercicio 1</span>
+                <div class="card-content" id="back-content">Nombre</div>
+                <span class="hint" style="color: #4338ca;">Haz clic para volver a la pregunta</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="prevCard()">← Anterior</button>
+        <span id="progress-text">1 / 315</span>
+        <button class="nav-btn" onclick="nextCard()">Siguiente →</button>
+    </div>
+
+    <div class="stats">
+        <div>Total: <span id="total-count">315</span></div>
+        <div>Estado: <span id="status-mode">Secuencial</span></div>
+    </div>
+
+    <script>
+        // Lista oficial exacta extraída página por página del PDF Compuestos_todos_unidos.pdf
+        const originalExercises = [
+            {"id": 1, "name": "2,3,5,7-Tetrametiloctano"},
+            {"id": 2, "name": "2,4,5-Trimetilheptano"},
+            {"id": 3, "name": "3,5-Dietil-4,8-dimetildecano"},
+            {"id": 4, "name": "6-Etil-4-isopropil-2,3,7-trimetiloctano"},
+            {"id": 5, "name": "2,2-Dimetilpropano"},
+            {"id": 6, "name": "3-Etilpentano"},
+            {"id": 7, "name": "3-Etil-3-metilpentano"},
+            {"id": 8, "name": "6-Etil-2,3,4,7-tetrametiloctano"},
+            {"id": 9, "name": "5-Isopropil-2,4,8-trimetilnonano"},
+            {"id": 10, "name": "3-Etil-4-metilhexano"},
+            {"id": 11, "name": "4-tert-butil-5-(2-metilpropil)nonano"},
+            {"id": 12, "name": "6-(1,2-Dimetilpropil)-7-etil-3-metildecano"},
+            {"id": 13, "name": "2,2,3,3-Tetrametilbutano"},
+            {"id": 14, "name": "2,8-Dimetil-4,7-dipropildecano"},
+            {"id": 15, "name": "2,3,3,4-Tetrametilhexano"},
+            {"id": 16, "name": "4-Isopropil-5-(2-metilpropil)decano"},
+            {"id": 17, "name": "2,3,5-Trimetilnonano"},
+            {"id": 18, "name": "5-Butil-4-etil-2,7-dimetilnonano"},
+            {"id": 19, "name": "4,8-Dietil-3-metil-7-(2-metilpropil)undecano"},
+            {"id": 20, "name": "2,2,3,3,6-Pentametilheptano"},
+            {"id": 21, "name": "3-Etil-2,2,4,5-tetrametilhexano"},
+            {"id": 22, "name": "3-Etil-2,9-dimetil-4-(1-metilpropil)-7-propildecano"},
+            {"id": 23, "name": "2,8-Dimetil-6-(2-Metilpropil)-4,7-dipropildecano"},
+            {"id": 24, "name": "7-Etil-2,3,5,9-tetrametildecano"},
+            {"id": 25, "name": "7-Bromo-3,6-dicloro-2,4-dimetiloctano"},
+            {"id": 26, "name": "6-Isopropil-2,5-dimetilnonano"},
+            {"id": 27, "name": "4-tert-butil-3-metilheptano"},
+            {"id": 28, "name": "4-Etil-4-metilheptano"},
+            {"id": 29, "name": "5,5-Dietil-2-metil-4-propildecano"},
+            {"id": 30, "name": "4,5-Dietil-5-isopropil-3,4-dimetil-6-propilundecano"},
+            {"id": 31, "name": "1-Etil-2-metilciclopropano"},
+            {"id": 32, "name": "1,2-Dietil-1-metilciclopropano"},
+            {"id": 33, "name": "1-Etil-1,2-dimetilciclobutano"},
+            {"id": 34, "name": "2-Ciclobutil-4-ciclopropilhexano"},
+            {"id": 35, "name": "Ciclopropilciclohexano"},
+            {"id": 36, "name": "(1-Metilpropil)ciclopentano"},
+            {"id": 37, "name": "1-Isopropil-2-(2-metilbutil)ciclopentano"},
+            {"id": 38, "name": "cis-1,2-Dimetilciclohexano"},
+            {"id": 39, "name": "trans-1,2-Dimetilciclohexano"},
+            {"id": 40, "name": "cis-1,3-Dimetilciclohexano"},
+            {"id": 41, "name": "trans-1,3-Dimetilciclohexano"},
+            {"id": 42, "name": "3-Ciclohexil-7-ciclopentil-2-metilnonano"},
+            {"id": 43, "name": "trans-1,4-dimetilciclohexano"},
+            {"id": 44, "name": "Cicloheptano"},
+            {"id": 45, "name": "1-Cloro-3-etil-5-metilciclooctano"},
+            {"id": 46, "name": "2-Cloro-4-isopropil-1-metilciclohexano"},
+            {"id": 47, "name": "1-Bromo-2-cloro-4-metilciclopentano"},
+            {"id": 48, "name": "1,2-Diciclopropiletano"},
+            {"id": 49, "name": "2-Bromo-1-ciclopropil-3-metilhexano"},
+            {"id": 50, "name": "1-ciclohexil-1-ciclopentilmetano"},
+            {"id": 51, "name": "4-Isobutil-1,1-dimetilciclohexano"},
+            {"id": 52, "name": "Ciclopentilciclohexano"},
+            {"id": 53, "name": "Diciclohexilmetano"},
+            {"id": 54, "name": "1-Ciclobutil-2-ciclopropiletano"},
+            {"id": 55, "name": "sec-Butilciclooctano"},
+            {"id": 56, "name": "2,2-Dimetilpropilciclopentano"},
+            {"id": 57, "name": "1-Isopropil-3-metilciclohexano"},
+            {"id": 58, "name": "1-Etil-2-metil-4-propilciclohexano"},
+            {"id": 59, "name": "1-Ciclohexilbutano"},
+            {"id": 60, "name": "2-Ciclohexil-4-ciclopropilhexano"},
+            {"id": 61, "name": "6-Ciclopropil-5-clorohept-1-eno"},
+            {"id": 62, "name": "3-Cloro-6-metilciclohexeno"},
+            {"id": 63, "name": "Cicloocta-1,3,5-trieno"},
+            {"id": 64, "name": "2-Metilhexa-1,3-dieno"},
+            {"id": 65, "name": "hepta-1,3,5-trieno"},
+            {"id": 66, "name": "2-Metilhexa-1,5-dieno"},
+            {"id": 67, "name": "2,3,4-Trimetilocta-1,4,6-trieno"},
+            {"id": 68, "name": "4-tert-Butil-2-clorohept-1-eno"},
+            {"id": 69, "name": "3-Etil-2,4-dimetilhept-3-eno"},
+            {"id": 70, "name": "3,4-Diisopropil-2,5-dimetilhex-3-eno"},
+            {"id": 71, "name": "Hept-1-eno"},
+            {"id": 72, "name": "cis-Oct-3-eno"},
+            {"id": 73, "name": "trans-1,4-Dibromobut-2-eno"},
+            {"id": 74, "name": "3-Etilpent-2-eno"},
+            {"id": 75, "name": "Metilidenciclohexano"},
+            {"id": 76, "name": "6-Metil-3-propilhepta-1,3,5-trieno"},
+            {"id": 77, "name": "6-Butil-6-metilnona-2,4,7-trieno"},
+            {"id": 78, "name": "2-Metilbuta-1,3-dieno (isopreno)"},
+            {"id": 79, "name": "Penta-1,2-dieno"},
+            {"id": 80, "name": "3-Metilpenta-2,5-dieno"},
+            {"id": 81, "name": "1-Etiliden-3-metilciclopentano"},
+            {"id": 82, "name": "1-Etenil-3-prop-2-enilciclohexano"},
+            {"id": 83, "name": "1-Bromo-3-cloro-5-metilidenciclooctano"},
+            {"id": 84, "name": "3-Etenilciclohexeno"},
+            {"id": 85, "name": "3-(Ciclopent-2-enil)hexa-1,5-dieno"},
+            {"id": 86, "name": "3,7-Dimetilnon-4-ino"},
+            {"id": 87, "name": "5-Isopropiloct-1-ino"},
+            {"id": 88, "name": "3-Ciclopentil-6-metilhep-4-eno-1-ino"},
+            {"id": 89, "name": "4-Butiloct-4-eno-1,7-diino"},
+            {"id": 90, "name": "Hexa-2,4-dieno-1-ino"},
+            {"id": 91, "name": "1-Etinil-2-metilciclopentano"},
+            {"id": 92, "name": "1-Cloro-4-metil-2-(2-propinil)ciclohexano"},
+            {"id": 93, "name": "1- (2-butinil)-2-etil-4-metilciclohexano"},
+            {"id": 94, "name": "5-Metilhex-2-ino"},
+            {"id": 95, "name": "4-Ciclopentilpent-1-ino"},
+            {"id": 96, "name": "8-Metilcicloocten-3-ino"},
+            {"id": 97, "name": "3-Butilnon-1-ino"},
+            {"id": 98, "name": "2,5-Dimetilhex-3-ino"},
+            {"id": 99, "name": "Etinilciclohexano"},
+            {"id": 100, "name": "1-(2-butinil)-3-metilciclohexano"},
+            {"id": 101, "name": "3-Etil-3-metilpent-1-ino"},
+            {"id": 102, "name": "3-Metilpent-1-en-4-ino"},
+            {"id": 103, "name": "Ciclodecino"},
+            {"id": 104, "name": "3-tert-Butil-5-isobutilnon-1-ino"},
+            {"id": 105, "name": "Diclohexiletino"},
+            {"id": 106, "name": "3-Bromo-5-cloroocta-1,7-diino"},
+            {"id": 107, "name": "1,2-Dietil-3-metilbenceno"},
+            {"id": 108, "name": "1,2,3-Trimetilbenceno"},
+            {"id": 109, "name": "1,2,4-Trimetilbenceno"},
+            {"id": 110, "name": "1,3,5-Trimetilbenceno"},
+            {"id": 111, "name": "1-Cloro-3-hidroxibenceno (m-Clorohidroxibenceno)"},
+            {"id": 112, "name": "1-Bromo-3-nitrobenceno (o-Bromonitrobenceno)"},
+            {"id": 113, "name": "1-Bromo-4-clorobenceno (p-Bromoclorobenceno)"},
+            {"id": 114, "name": "1,3-Diclorobenceno (m-Diclorobenceno)"},
+            {"id": 115, "name": "1-Etil-3-metilbenceno (m-Etilmetilbenceno)"},
+            {"id": 116, "name": "p-Dimetilbenceno"},
+            {"id": 117, "name": "1-Butil-3-etilbenceno (m-Butiletilbenceno)"},
+            {"id": 118, "name": "1-Etil-3-(2-metilbutil)benceno"},
+            {"id": 119, "name": "1-Cloro-2-nitrobenceno (o-Cloronitrobenceno)"},
+            {"id": 120, "name": "1-Bromo-3-clorobenceno (m-Bromoclorobenceno)"},
+            {"id": 121, "name": "1,4-Diisopropilbenceno (p-Diisopropilbenceno)"},
+            {"id": 122, "name": "1-tert-Butil-4-metilbenceno (p-tert-butilmetilbenceno)"},
+            {"id": 123, "name": "o-Alilvinilbenceno"},
+            {"id": 124, "name": "m-Etilpropilbenceno"},
+            {"id": 125, "name": "p-Nitrofenol"},
+            {"id": 126, "name": "m-Cloroanilina"},
+            {"id": 127, "name": "o-Bromobenzaldehído"},
+            {"id": 128, "name": "3-(1,1-Difeniletil)-3-metilhex-1-en-5-ino"},
+            {"id": 129, "name": "m-Diciclohexilbenceno"},
+            {"id": 130, "name": "p-Ciclobutilciclopropilbenceno"},
+            {"id": 131, "name": "4-Metilpentan-2-ol"},
+            {"id": 132, "name": "Butano-2,3-diol"},
+            {"id": 133, "name": "4-Bromo-5-metilhexan-2-ol"},
+            {"id": 134, "name": "6-Bromo-5-cloroheptan-3-ol"},
+            {"id": 135, "name": "3-Metilciclohexanol"},
+            {"id": 136, "name": "Acido 3-hidroxipropanoico"},
+            {"id": 137, "name": "3-Hidroxi-5-metilciclohexanona"},
+            {"id": 138, "name": "4-Hidroxibutanal"},
+            {"id": 139, "name": "3-Cloro-4-hidroxiciclohexanona"},
+            {"id": 140, "name": "4-Hidroxi-5-metilhexan-2-ona"},
+            {"id": 141, "name": "2-Metilbutan-2-ol"},
+            {"id": 142, "name": "3-Metilbutan-2-ol"},
+            {"id": 143, "name": "3-Metilbutan-1-ol"},
+            {"id": 144, "name": "Ciclopent-2-enol"},
+            {"id": 145, "name": "Hex-4-en-1-in-3-ol"},
+            {"id": 146, "name": "Fenilmetanol (Alcohol bencílico)"},
+            {"id": 147, "name": "Pentano-2,3-diol"},
+            {"id": 148, "name": "2,3-Dimetilciclohexanol"},
+            {"id": 149, "name": "2-Bromohept-2-en-1,4-diol"},
+            {"id": 150, "name": "1,2,3-Propanotriol (glicerina)"},
+            {"id": 151, "name": "2-Fenil-5-metilheptan-2-ol"},
+            {"id": 152, "name": "Octa-3,5-dien-2-ol"},
+            {"id": 153, "name": "Etil propil éter"},
+            {"id": 154, "name": "Diisopropil éter"},
+            {"id": 155, "name": "1,2-Dimetoxiciclohexano"},
+            {"id": 156, "name": "m-Metoxitolueno"},
+            {"id": 157, "name": "o-Etoximetoxibenceno"},
+            {"id": 158, "name": "4-Cloro-2-metiloxaciclohexano"},
+            {"id": 159, "name": "Butil etil éter"},
+            {"id": 160, "name": "Etil fenil éter"},
+            {"id": 161, "name": "Difenil éter"},
+            {"id": 162, "name": "Divinil éter"},
+            {"id": 163, "name": "1-Isopropoxibutano"},
+            {"id": 164, "name": "Bencil fenil éter"},
+            {"id": 165, "name": "Ciclohexil metil éter"},
+            {"id": 166, "name": "4-Metoxipent-2-eno"},
+            {"id": 167, "name": "4-Etoxibut-1-ino"},
+            {"id": 168, "name": "Ciclohexil fenil éter"},
+            {"id": 169, "name": "2-Clorofenil fenil éter"},
+            {"id": 170, "name": "tert-butil isopropil éter"},
+            {"id": 171, "name": "3-Fenil-2-metoxi-butan-1-ol"},
+            {"id": 172, "name": "Dietil éter"},
+            {"id": 173, "name": "m-Etoxifenol"},
+            {"id": 174, "name": "2,3-Dimetiloxaciclopropano"},
+            {"id": 175, "name": "3-Metoxioxaciclohexano"},
+            {"id": 176, "name": "2-Etil-3-metiloxaciclopentano"},
+            {"id": 177, "name": "Ciclohexil ciclopropil éter"},
+            {"id": 178, "name": "2-Metoxipentano"},
+            {"id": 179, "name": "5-Hidroxihexan-2-ona"},
+            {"id": 180, "name": "But-3-inal"},
+            {"id": 181, "name": "3-Metoxiciclopentanona"},
+            {"id": 182, "name": "3-Fenilhexanodial"},
+            {"id": 183, "name": "5-Hidroxi-4-oxohexanal"},
+            {"id": 184, "name": "3-Oxociclohexanocarbaldehído"},
+            {"id": 185, "name": "2,2-Dimetilpropanodial"},
+            {"id": 186, "name": "3-Formilbutanodial"},
+            {"id": 187, "name": "4-Hidroxi-3-oxobutanal"},
+            {"id": 188, "name": "Etanal (acetaldehído)"},
+            {"id": 189, "name": "3-Metilbutanal"},
+            {"id": 190, "name": "bencenocarbaldehído (benzaldehído)"},
+            {"id": 191, "name": "3-Hidroxi-4-metil-5-oxociclohexanocarbaldehído"},
+            {"id": 192, "name": "4-Hidroxiciclohexanocarbaldehído"},
+            {"id": 193, "name": "7-Metil-2,5-octanodiona"},
+            {"id": 194, "name": "2,5-Dioxooctanodial"},
+            {"id": 195, "name": "1,3-Ciclohexanodiona"},
+            {"id": 196, "name": "3-Metilpent-3-enal"},
+            {"id": 197, "name": "3-Oxobutanal"},
+            {"id": 198, "name": "3-Hidroxiciclopentanona"},
+            {"id": 199, "name": "4-Etoxi-5-fenil-3-oxoheptanal"},
+            {"id": 200, "name": "Ácido 4-hidroxipentanoico"},
+            {"id": 201, "name": "Ácido butanodioico"},
+            {"id": 202, "name": "Ácido 3-oxobutanoico"},
+            {"id": 203, "name": "Ácido 3-cloro-4-metilpentanoico"},
+            {"id": 204, "name": "Ácido hex-3-en-5-inoico"},
+            {"id": 205, "name": "Ácido 3-oxociclohexanocarboxílico"},
+            {"id": 206, "name": "Ácido ciclopentanocarboxílico"},
+            {"id": 207, "name": "Ácido propanoico"},
+            {"id": 208, "name": "Ácido 2-etilhex-3-enoico"},
+            {"id": 209, "name": "Ácido ciclohex-3-enocarboxílico"},
+            {"id": 210, "name": "Ácido 3-hidroxihex-2-enoico"},
+            {"id": 211, "name": "Ácido butanodioico"},
+            {"id": 212, "name": "Ácido 3-ciclopentilpropanoico"},
+            {"id": 213, "name": "Ácido but-2-enodioico"},
+            {"id": 214, "name": "Ácido 5-bromo-2-metilpentanoico"},
+            {"id": 215, "name": "Ácido 3-hidroxiciclohexanocarboxílico"},
+            {"id": 216, "name": "Ácido 2-bromoetanoico"},
+            {"id": 217, "name": "Ácido 2-hidroxi-3-oxohexanoico"},
+            {"id": 218, "name": "Ácido propanodioico"},
+            {"id": 219, "name": "Yoduro de 3-oxopentanoilo"},
+            {"id": 220, "name": "Cloruro de 2-metoxiciclohexanocarbonilo"},
+            {"id": 221, "name": "Cloruro de 3-cloro-2-etilbutanoilo"},
+            {"id": 222, "name": "Fluoruro de 3-hidroxi-6-oxohexanoilo"},
+            {"id": 223, "name": "Ácido 4-clorocarbonilpentanoico"},
+            {"id": 224, "name": "4-Bromocarbonil-2-metilbutanoato de metilo"},
+            {"id": 225, "name": "Ácido 3-bromocarbonilciclohexanocarboxílico"},
+            {"id": 226, "name": "Cloruro de 3-metilbutanoilo"},
+            {"id": 227, "name": "Bromuro de 3-oxopentanoilo"},
+            {"id": 228, "name": "Yoduro de 2-metil-3-oxociclohexanocarbonilo"},
+            {"id": 229, "name": "Cloruro de 2,3-dihidroxipropanoilo"},
+            {"id": 230, "name": "Ácido 4-clorocarbonil-3-hidroxi-2-metilpentanoico"},
+            {"id": 231, "name": "Bromuro de 3-bromobutanoilo"},
+            {"id": 232, "name": "Yoduro de 4-oxobutanoilo"},
+            {"id": 233, "name": "Cloruro de metanoilo"},
+            {"id": 234, "name": "Anhídrido metanoico"},
+            {"id": 235, "name": "Anhídrido etanoico"},
+            {"id": 236, "name": "Anhídrido etanoico propanoico"},
+            {"id": 237, "name": "Anhídrido etanoico 2-metilpropanoico"},
+            {"id": 238, "name": "Anhídrido etanoico metanoico"},
+            {"id": 239, "name": "Anhídrido etanoico 3-metilbutanoico"},
+            {"id": 240, "name": "Anhídrido 2-metilpropanoico"},
+            {"id": 241, "name": "Anhídrido 2-metilbutanodioico"},
+            {"id": 242, "name": "Anhídrido 2-metilbutenodioico"},
+            {"id": 243, "name": "Anhídrido 3-metilpent-2-enodioico"},
+            {"id": 244, "name": "Ciclohexanocarboxilato de metilo"},
+            {"id": 245, "name": "3-Hidroxibutanoato de metilo"},
+            {"id": 246, "name": "6-Oxociclohept-3-enocarboxilato de metilo"},
+            {"id": 247, "name": "4-Bromo-3-hidroxibutanoato de etilo"},
+            {"id": 248, "name": "3-Oxopent-4-enoato de metilo"},
+            {"id": 249, "name": "Metanoato de isopropilo"},
+            {"id": 250, "name": "Ácido 4-Metoxicarbonilbutanoico"},
+            {"id": 251, "name": "Ácido 3-bromo-5-metoxicarbonilciclohexanocarboxílico"},
+            {"id": 252, "name": "Ácido 5-etoxicarbonil-2-metilhexanoico"},
+            {"id": 253, "name": "Ácido 2-Etil-5-metil-4-metoxicarbonilheptanoico"},
+            {"id": 254, "name": "Ácido 4-Ciclopentil-5-metoxicarbonilhexanoico"},
+            {"id": 255, "name": "Metanoato de tert-butilo"},
+            {"id": 256, "name": "2-Hidroxibutanoato de metilo"},
+            {"id": 257, "name": "3-Oxobutanoato de etilo"},
+            {"id": 258, "name": "3-Metilciclohexanocarboxilato de metilo"},
+            {"id": 259, "name": "But-3-enoato de propilo"},
+            {"id": 260, "name": "Propanodioato de dietilo"},
+            {"id": 261, "name": "2,3-Dihidroxibutanodioato de dimetilo"},
+            {"id": 262, "name": "2-Oxociclobutanocarboxilato de metilo"},
+            {"id": 263, "name": "Hexanoato de ciclohexilo"},
+            {"id": 264, "name": "Propanodiamida"},
+            {"id": 265, "name": "N-Etil-N-metiletanamida"},
+            {"id": 266, "name": "N-Metilciclohexanocarboxamida"},
+            {"id": 267, "name": "N-Etil-N-metilciclobutanocarboxamida"},
+            {"id": 268, "name": "2-Metilbutanodiamida"},
+            {"id": 269, "name": "Ácido 3-carbamoílpropanoico"},
+            {"id": 270, "name": "3-Carbamoílpropanoato de metilo"},
+            {"id": 271, "name": "Ácido 3-carbamoílciclohexanocarboxílico"},
+            {"id": 272, "name": "Etanodiamida"},
+            {"id": 273, "name": "Metanonitrilo"},
+            {"id": 274, "name": "Benzonitrilo"},
+            {"id": 275, "name": "Ciclohexanocarbonitrilo"},
+            {"id": 276, "name": "Propanodinitrilo"},
+            {"id": 277, "name": "But-3-enonitrilo"},
+            {"id": 278, "name": "3-Oxociclopentanocarbonitrilo"},
+            {"id": 279, "name": "2-Metilpentanonitrilo"},
+            {"id": 280, "name": "Ácido 3-cianobutanoico"},
+            {"id": 281, "name": "3-Ciano-5-hidroxipentanoato de metilo"},
+            {"id": 282, "name": "Etanodinitrilo (cianógeno)"},
+            {"id": 283, "name": "4-Etil-5-hidroxihexanonitrilo"},
+            {"id": 284, "name": "2-Metilhexanodinitrilo"},
+            {"id": 285, "name": "3-Bromo-5-metilciclohexanocarbonitrilo"},
+            {"id": 286, "name": "6-Hidroxi-5-oxohexanonitrilo"},
+            {"id": 287, "name": "4-Etilpent-4-enonitrilo"},
+            {"id": 288, "name": "Hex-3-en-5-inonitrilo"},
+            {"id": 289, "name": "Metanamina"},
+            {"id": 290, "name": "N-metilmetanamida"},
+            {"id": 291, "name": "N-etil-N-metilpropanamida"},
+            {"id": 292, "name": "Ciclopentanamina"},
+            {"id": 293, "name": "3-Metilpentan-2-amina"},
+            {"id": 294, "name": "Bencilamina"},
+            {"id": 295, "name": "Difenilamina"},
+            {"id": 296, "name": "N,N-Dimetilpentan-1-amina"},
+            {"id": 297, "name": "3,3-Dimetilbutan-2-amina"},
+            {"id": 298, "name": "N-Metilciclohexanamina"},
+            {"id": 299, "name": "Pentano-1,4-diamina"},
+            {"id": 300, "name": "Ciclohexa-1,3-dieno-1,2-diamina"},
+            {"id": 301, "name": "Fenilamina (anilina)"},
+            {"id": 302, "name": "Ciclohexano-1,3-diamina"},
+            {"id": 303, "name": "Ácido 4-amino-2-hidroxipentanoico"},
+            {"id": 304, "name": "3-Aminociclohex-1-enocarboxilato de metilo"},
+            {"id": 305, "name": "3-Aminociclohexanona"},
+            {"id": 306, "name": "4-Aminobutan-1-ol"},
+            {"id": 307, "name": "5-Amino-3-hidroxi-4-oxohexanal"},
+            {"id": 308, "name": "Biciclo[1.1.0]butano"},
+            {"id": 309, "name": "Biciclo[1.1.1]pentano"},
+            {"id": 310, "name": "Biciclo[2.1.0]pentano"},
+            {"id": 311, "name": "2-Metilbiciclo[3.1.0]hexano"},
+            {"id": 312, "name": "6-Clorobiciclo[3.2.0]heptano"},
+            {"id": 313, "name": "2-Bromobiciclo[3.2.1]octano"},
+            {"id": 314, "name": "2-Fluorobiciclo[2.2.2]octano"},
+            {"id": 315, "name": "7-Metilbiciclo[3.1.1]heptano"}
+        ];
+
+        let exercises = [...originalExercises];
+        let currentIndex = 0;
+        let isFlipped = false;
+
+        const cardEl = document.getElementById('card');
+        const frontNumberEl = document.getElementById('front-number');
+        const frontContentEl = document.getElementById('front-content');
+        const backNumberEl = document.getElementById('back-number');
+        const backContentEl = document.getElementById('back-content');
+        const progressTextEl = document.getElementById('progress-text');
+        const jumpSelectEl = document.getElementById('jump-select');
+        const statusModeEl = document.getElementById('status-mode');
+
+        function initDropdown() {
+            originalExercises.forEach((ex, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `Ejercicio ${ex.id}: ${ex.name}`;
+                jumpSelectEl.appendChild(opt);
+            });
+        }
+
+        function updateCard() {
+            const ex = exercises[currentIndex];
+            frontNumberEl.textContent = `Ejercicio ${ex.id}`;
+            backNumberEl.textContent = `Ejercicio ${ex.id}`;
+            frontContentEl.innerHTML = `¿Cuál es el nombre IUPAC / común del compuesto del <b>Ejercicio ${ex.id}</b>?<br><span style="font-size:0.9rem; color:#64748b; font-weight:normal;">(Consulta el esquema en tu documento PDF)</span>`;
+            backContentEl.textContent = ex.name;
+            progressTextEl.textContent = `${currentIndex + 1} / ${exercises.length}`;
+            jumpSelectEl.value = originalExercises.findIndex(item => item.id === ex.id);
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                cardEl.classList.add('is-flipped');
+            } else {
+                cardEl.classList.remove('is-flipped');
+            }
+        }
+
+        function nextCard() {
+            if (isFlipped) {
+                cardEl.classList.remove('is-flipped');
+                isFlipped = false;
+                setTimeout(() => {
+                    currentIndex = (currentIndex + 1) % exercises.length;
+                    updateCard();
+                }, 200);
+            } else {
+                currentIndex = (currentIndex + 1) % exercises.length;
+                updateCard();
+            }
+        }
+
+        function prevCard() {
+            if (isFlipped) {
+                cardEl.classList.remove('is-flipped');
+                isFlipped = false;
+                setTimeout(() => {
+                    currentIndex = (currentIndex - 1 + exercises.length) % exercises.length;
+                    updateCard();
+                }, 200);
+            } else {
+                currentIndex = (currentIndex - 1 + exercises.length) % exercises.length;
+                updateCard();
+            }
+        }
+
+        function jumpToExercise(val) {
+            if (val === "") return;
+            const targetId = originalExercises[parseInt(val)].id;
+            currentIndex = exercises.findIndex(item => item.id === targetId);
+            if (isFlipped) {
+                cardEl.classList.remove('is-flipped');
+                isFlipped = false;
+            }
+            updateCard();
+        }
+
+        function shuffleCards() {
+            if (isFlipped) {
+                cardEl.classList.remove('is-flipped');
+                isFlipped = false;
+            }
+            const currentEx = exercises[currentIndex];
+            for (let i = exercises.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [exercises[i], exercises[j]] = [exercises[j], exercises[i]];
+            }
+            currentIndex = exercises.findIndex(item => item.id === currentEx.id);
+            statusModeEl.textContent = "Aleatorio";
+            updateCard();
+        }
+
+        function resetCards() {
+            if (isFlipped) {
+                cardEl.classList.remove('is-flipped');
+                isFlipped = false;
+            }
+            exercises = [...originalExercises];
+            currentIndex = 0;
+            statusModeEl.textContent = "Secuencial";
+            updateCard();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextCard();
+            } else if (e.key === 'ArrowLeft') {
+                prevCard();
+            } else if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                flipCard();
+            }
+        });
+
+        initDropdown();
+        updateCard();
+    </script>
+</body>
+</html>

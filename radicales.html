@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas Universitario Interactivo - Radicales</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax para LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .mjx-chtml { font-size: 1.05em !important; color: #38bdf8 !important; }
+        .dark .mjx-chtml { color: #38bdf8 !important; }
+        .light .mjx-chtml { color: #0284c7 !important; }
+        .solution-accordion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+        }
+        .solution-accordion.open {
+            max-height: 4000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-md">
+       <nav class="w-full">
+                <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <li><a href="nombres.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">nombres comunes</a></li>
+                    <li><a href="analisis.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">analisis dimencional</a></li>
+                    <li><a href="vectorespp.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicios propuestos</a></li>
+                    <li><a href="vectoresrr.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicos resueltos</a></li>
+                    <li><a href="exponentes.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">exponentes</a></li>
+                    <li><a href="radicales.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">radicales</a></li>
+                    <li><a href="factorisacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">factorisacion</a></li>
+                    <li><a href="simplificacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">sinplificar</a></li>
+                    <li><a href="productos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">productos notables</a></li>
+                    <li><a href="ecuaciones.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">ecuaciones</a></li>
+                    <li><a href="logaritmos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">logaritmos</a></li>
+                    <li><a href="index.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">inicio</a></li>
+                </ul>
+        </nav>
+        <div class="max-w-7xl mx-auto flex flex-col gap-3">
+            <nav class="w-full">
+                <ul class="flex justify-center">
+                    <li><a href="#" class="block text-center px-4 py-1.5 bg-cyan-600 border border-cyan-500 text-white rounded-xl text-xs font-semibold transition-all">RADICALES (47 Ejercicios)</a></li>
+                </ul>
+            </nav>
+
+            <div class="w-full flex items-center justify-between gap-4 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <button id="btn-toggle-sidebar" class="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                                EduVault <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400">RADICALES</span>
+                            </h1>
+                            <p class="text-xs text-slate-400 hidden sm:block">Banco de Preguntas Interactivas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button id="btn-theme-toggle" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Cambiar tema">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <button id="btn-open-formulas" class="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-cyan-300 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-square-root-variable text-sm"></i>
+                        <span class="hidden md:inline">Fórmulas & Constantes</span>
+                    </button>
+
+                    <button id="btn-open-creator" class="px-3.5 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span class="hidden sm:inline">Agregar Pregunta</span>
+                    </button>
+
+                    <button id="btn-open-backup" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Exportar/Importar Base de Datos">
+                        <i class="fa-solid fa-file-import"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="flex-grow max-w-7xl w-full mx-auto flex gap-6 px-4 py-6">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 dark:bg-slate-950 border-r border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:border-r-0 lg:bg-transparent flex flex-col gap-5 transition-transform duration-300">
+            <div class="flex items-center justify-between lg:hidden pb-3 border-b border-slate-800">
+                <span class="font-bold text-sm text-slate-300">Capítulos</span>
+                <button id="btn-close-sidebar" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Carpetas</span>
+                    <span id="subject-count-badge" class="text-xs text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded-full border border-cyan-800">1</span>
+                </div>
+                <div id="subjects-list" class="space-y-1.5 overflow-y-auto max-h-[calc(100vh-280px)] pr-1"></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                <button id="btn-review-anki" class="w-full py-2 px-3 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/80 text-amber-300 text-xs font-semibold rounded-xl flex items-center justify-between transition-all">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-brain"></i> Repasos Pendientes (Anki)
+                    </span>
+                    <span id="anki-due-badge" class="px-2 py-0.5 bg-amber-500 text-slate-950 font-bold rounded-full text-[10px]">0</span>
+                </button>
+            </div>
+
+            <div class="mt-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-400 font-medium">Avance Global</span>
+                    <span id="global-progress-txt" class="font-bold text-cyan-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-grow w-full max-w-full min-w-0 flex flex-col gap-5">
+            <section class="bg-slate-900/80 dark:bg-slate-900/50 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                        <span id="breadcrumb-subject" class="text-cyan-400 font-semibold">Álgebra Preuniversitaria</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span id="breadcrumb-chapter">RADICALES</span>
+                    </div>
+                    <h2 id="active-title" class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-cyan-400"></i>
+                        <span>Banco de Preguntas - Radicales (47 Ejercicios)</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                    <button id="btn-reveal-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Revelar Todo
+                    </button>
+                    <button id="btn-hide-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye-slash"></i> Ocultar Todo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <section class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" placeholder="Buscar ejercicio, fórmula o número..." 
+                        class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-xl text-xs text-slate-100 placeholder-slate-400 outline-none transition-all">
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 text-xs" id="subfilter-tabs">
+                    <button data-type="all" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-cyan-600 text-white transition-all whitespace-nowrap">
+                        Todos (<span id="cnt-all">47</span>)
+                    </button>
+                    <button data-type="ejemplos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Ejemplos Resueltos
+                    </button>
+                    <button data-type="propuestos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Propuestos
+                    </button>
+                    <button data-type="dominados" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-check text-emerald-400"></i> Dominados
+                    </button>
+                    <button data-type="anki-due" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-brain text-amber-400"></i> Por Repasar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de Preguntas -->
+            <section id="exercises-list" class="space-y-4"></section>
+        </main>
+    </div>
+
+    <!-- MODAL FÓRMULAS -->
+    <div id="modal-formulas" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-cyan-400"></i> Banco de Fórmulas - Radicales
+                </h3>
+                <button id="btn-close-formulas" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-6 text-xs">
+                <div>
+                    <h4 class="font-bold text-cyan-400 text-sm mb-3 flex items-center gap-2 border-b border-slate-800 pb-1">
+                        <i class="fa-solid fa-atom"></i> Transformación de Radicales Dobles a Simples
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Fórmula General</span>
+                            <span class="text-cyan-400 font-mono">$$\sqrt{A \pm \sqrt{B}} = \sqrt{\frac{A+C}{2}} \pm \sqrt{\frac{A-C}{2}}$$ donde $C = \sqrt{A^2 - B}$[cite: 2]</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Radical con Tres Términos</span>
+                            <span class="text-cyan-400 font-mono">$$\sqrt{A+\sqrt{B}+\sqrt{C}+\sqrt{D}} = \sqrt{x}+\sqrt{y}+\sqrt{z}$$[cite: 6]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AGREGAR PREGUNTA -->
+    <div id="modal-creator" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i> Agregar Nuevo Ejercicio
+                </h3>
+                <button id="btn-close-creator" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="form-add-question" class="p-5 space-y-4 text-xs">
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Materia</label>
+                    <input type="text" id="new-q-subject" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="Álgebra Preuniversitaria">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Capítulo / Extensión</label>
+                    <input type="text" id="new-q-chapter" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="RADICALES">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Tipo de Ejercicio</label>
+                    <select id="new-q-type" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500">
+                        <option value="ejemplos">Ejemplo Resuelto</option>
+                        <option value="propuestos">Problema Propuesto</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Enunciado (Soporta LaTeX $...$)</label>
+                    <textarea id="new-q-text" rows="3" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Ejemplo..."></textarea>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Solución / Procedimiento (Soporta LaTeX $$...$$)</label>
+                    <textarea id="new-q-solution" rows="4" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Solución paso a paso..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btn-cancel-creator" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-medium">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold">Guardar Ejercicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORT/EXPORT -->
+    <div id="modal-backup" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-database text-cyan-400"></i> Gestión de Base de Datos
+                </h3>
+                <button id="btn-close-backup" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-slate-400">Exporta tus avances y banco de preguntas a un archivo `.json` o importa uno guardado previamente.</p>
+                <div class="flex flex-col gap-2">
+                    <button id="btn-export-json" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 font-bold rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Exportar JSON
+                    </button>
+                    <label class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i> Importar JSON
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                    </label>
+                    <button id="btn-reset-db" class="w-full py-2.5 bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800 text-rose-300 font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-rotate-left"></i> Vaciar / Limpiar Base de Datos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script>
+        const defaultQuestions = [
+            // --- EJEMPLOS RESUELTOS (1 al 18) ---[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+            {
+                id: 1,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Expresar como radical simple: $\\sqrt{14-\\sqrt{96}}$",
+                solution: "Identificando: $A=14$; $B=96$[cite: 2]\nAsí: $C=\\sqrt{A^{2}-B}=\\sqrt{14^{2}-96}=\\sqrt{100}=10$[cite: 2]\nEntonces:\n$x=\\frac{14+10}{2}=12$; $y=\\frac{14-10}{2}=2$[cite: 2]\nLuego: $\\sqrt{14-\\sqrt{96}}=\\sqrt{12}-\\sqrt{2} = \\mathbf{2\\sqrt{3}-\\sqrt{2}}$[cite: 2]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 2,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Exprese como radical simple: $\\sqrt{3x+\\sqrt{9x^{2}-1}}$",
+                solution: "Identificando: $A=3x$; $B=9x^{2}-1$[cite: 2]\nAsí: $C=\\sqrt{(3x)^{2}-(9x^{2}-1)}=\\sqrt{9x^{2}-9x^{2}+1}=1$[cite: 2]\nEntonces:\n$x=\\frac{3x+1}{2}$; $y=\\frac{3x-1}{2}$[cite: 2]\nFinalmente: $\\mathbf{\\frac{\\sqrt{3x+1}+\\sqrt{3x-1}}{\\sqrt{2}}}$[cite: 2]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 3,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Expresar como radicales simples: $E=\\sqrt{3-\\sqrt{3}-\\sqrt{4-\\sqrt{12}}}$",
+                solution: "Trabajando con $\\sqrt{4-\\sqrt{12}}$:\n$A=4, B=12 \\Rightarrow C=\\sqrt{16-12}=2$[cite: 2]\n$x=\\frac{4+2}{2}=3, y=\\frac{4-2}{2}=1 \\Rightarrow \\sqrt{4-\\sqrt{12}}=\\sqrt{3}-1$[cite: 2]\nReemplazando: $E=\\sqrt{3-\\sqrt{3}-\\sqrt{3}+1} = \\sqrt{4-2\\sqrt{3}} = \\mathbf{\\sqrt{3}-1}$[cite: 2]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 4,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Halle la raíz cuadrada de: $2x-1-2\\sqrt{x^{2}-x-6}$",
+                solution: "Expresando mejor: $\\sqrt{2x-1-\\sqrt{4(x^{2}-x-6)}}$[cite: 3]\n$A=2x-1, B=4(x^{2}-x-6)$[cite: 3]\n$C=\\sqrt{(2x-1)^{2}-4(x^{2}-x-6)} = \\sqrt{25}=5$[cite: 3]\n$x=\\frac{2x-1+5}{2}=x+2$, $y=\\frac{2x-1-5}{2}=x-3$[cite: 3]\nRespuesta: $\\mathbf{\\sqrt{x+2}-\\sqrt{x-3}}$[cite: 3]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 5,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Reducir la expresión: $N=\\sqrt{8+\\sqrt{8-\\frac{\\sqrt{29}+1}{2}}}-\\sqrt{7-\\sqrt{7-\\frac{\\sqrt{29}-1}{2}}}$",
+                solution: "Simplificando y operando los radicales dobles sucesivos[cite: 3, 4]:\nRespuesta: $\\mathbf{N=1}$[cite: 4]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 6,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Racionalizar y simplificar: $M=\\frac{\\sqrt{9-4\\sqrt{2}}+2\\sqrt{3+\\sqrt{8}}+\\sqrt{12+8\\sqrt{2}}}{\\sqrt{13+4\\sqrt{10}}-\\sqrt{11-2\\sqrt{10}}+\\sqrt{15-10\\sqrt{2}}}$",
+                solution: "Transformando cada radical doble a simple y simplificando términos[cite: 4, 5]:\nRespuesta: $\\mathbf{M=3}$[cite: 6]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 7,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Hallar el valor de $a$, en la igualdad: $\\frac{\\sqrt{17+2\\sqrt{72}}}{\\sqrt{3+\\sqrt{8}}}+7=\\sqrt{a+2\\sqrt{128}}$",
+                solution: "Transformando los radicales, racionalizando y elevando al cuadrado[cite: 6, 7]:\nRespuesta: $\\mathbf{a=66}$[cite: 7]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 8,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Descomponer en radicales simples: $A=\\sqrt{10+\\sqrt{8}-\\sqrt{56}-\\sqrt{28}}$",
+                solution: "Expresando de forma adecuada: $\\sqrt{(7+2+1)+2\\sqrt{2}-2\\sqrt{2}\\sqrt{7}-2\\sqrt{7}}$[cite: 7]\nRespuesta: $\\mathbf{\\sqrt{7}-\\sqrt{2}-1}$[cite: 7]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 9,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Descomponer en radicales simples: $B=\\sqrt{5-\\sqrt{6}+\\sqrt{10}-\\sqrt{15}}$",
+                solution: "Multiplicando y dividiendo por 2 dentro de la raíz para formar un trinomio al cuadrado perfecto[cite: 8]:\nRespuesta: $\\mathbf{\\frac{2-\\sqrt{6}+\\sqrt{10}}{2}}$[cite: 8]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 10,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Racionalizar: $C=\\frac{9}{\\sqrt{42+2(6\\sqrt{7}+6\\sqrt{3}+3\\sqrt{21})}}$",
+                solution: "Extrayendo factores comunes en el denominador y aplicando propiedades[cite: 8]:\nRespuesta: $\\mathbf{3+2\\sqrt{3}-\\sqrt{21}}$[cite: 8]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 11,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Problema 1 (1er Ex. 9-2010): Simplificar la expresión fraccionaria con radicales.",
+                solution: "Efectuando diferencias de cuadrados y trinomios cuadrados perfectos[cite: 8, 9]:\nRespuesta: $\\mathbf{F=1}$[cite: 9]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 12,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Problema 2 (1er Ex. 99-2009): Factoriza y simplifica la expresión con potencias y binomios.",
+                solution: "Factorizando por diferencia de cuadrados y simplificando fracciones[cite: 9, 10]:\nRespuesta: $\\mathbf{A=1}$[cite: 10]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 13,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Problema 3: Simplificar $A=[\\frac{(n+\\sqrt[3]{xn^{2}})+(x+\\sqrt[3]{nx^{2}})-1}{\\sqrt[3]{x}-\\sqrt[3]{n}}-\\frac{1}{\\sqrt[3]{x}}]^{6}$",
+                solution: "Realizando cambio de variable $\\sqrt[3]{x}=z, \\sqrt[3]{n}=a$[cite: 10]:\nRespuesta: $\\mathbf{\\frac{(\\sqrt[3]{n}+2\\sqrt[3]{x})^{6}}{x^{4}}}$[cite: 11]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 14,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Problema 4: Simplificar la expresión fraccionaria irracional con radicales anidados.",
+                solution: "Operando numeradores y denominadores mediante productos notables[cite: 11]:\nRespuesta: $\\mathbf{E=27}$[cite: 11]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 15,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Problema 5 (1er Ex. 99-2009): Simplifique la expresión fraccionaria con raíces.",
+                solution: "Descomponiendo en $A^{-2} + B^{-2}$ y operando algebraicamente[cite: 11, 12]:\nRespuesta: $\\mathbf{\\frac{(x+y)^{2}}{2xy}}$[cite: 12]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 16,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Problema 6 (1er Ex. I-2010): Simplificar la expresión irracional con cambio de variable.",
+                solution: "Haciendo $R^{2}-x^{2}=a^{2}$ y simplificando paso a paso[cite: 12]:\nRespuesta: $\\mathbf{2\\sqrt{R^{2}-x^{2}}}$[cite: 12]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 17,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Problema 7 (1er Ex. 99-2009): Simplifique la suma de fracciones cíclicas.",
+                solution: "Reduciendo a común denominador y factorizando por agrupación[cite: 13]:\nRespuesta: $\\mathbf{x+y+z}$[cite: 13]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 18,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "ejemplos",
+                text: "Problema 8: Conociendo expresiones algebraicas y radicales, determine el valor de $F=\\frac{C+B}{A-D}$.",
+                solution: "Calculando cada término ($A=\\sqrt{x}$, $B=\\sqrt{x}-2$, $C=1$, $D=1$)[cite: 13, 14]:\nRespuesta: $\\mathbf{F=1}$[cite: 14]",
+                dominated: false,
+                ankiDue: true
+            },
+
+            // --- PROBLEMAS PROPUESTOS (19 al 47) ---[cite: 20, 21]
+            {
+                id: 19,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 19: Simplificar la expresión algebraica con radicales fraccionarios.",
+                solution: "Aplicando racionalización y propiedades de exponentes.\nRespuesta: $\\mathbf{l=a}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 20,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 20: Simplificar la expresión: $A=\\frac{x+\\sqrt{x}}{[\\frac{\\sqrt[4]{x^{3}}-1}{\\sqrt[4]{x}-1}+\\sqrt[4]{x}][\\frac{\\sqrt[4]{x^{3}}+1}{\\sqrt[4]{x}+1}-\\sqrt[4]{x}]}$",
+                solution: "Factorizando numeradores y denominadores con radicales de índice 4.\nRespuesta: $\\mathbf{A=\\frac{\\sqrt{x}(\\sqrt{x}+1)^{4}}{(x-1)^{2}}}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 21,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 21: Simplificar la expresión con radicales cúbicos y cuadrados.",
+                solution: "Extrayendo factores y simplificando.\nRespuesta: $\\mathbf{M=-\\sqrt{ac}}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 22,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 22: Simplificar la expresión fraccionaria compleja $L$.",
+                solution: "Operando paso a paso mediante productos notables.\nRespuesta: $\\mathbf{L=\\frac{2xy}{(x+y)^{2}}}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 23,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 23: Simplificar la expresión con exponentes negativos: $Z=(\\frac{x^{-1}+y^{-1}}{x^{-1}-y^{-1}})^{-1}+\\dots$",
+                solution: "Transformando exponentes negativos a fracciones y operando.\nRespuesta: $\\mathbf{Z=0}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 24,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 24: Simplificar la expresión con sumas de radicales dobles en denominadores.",
+                solution: "Racionalizando cada denominador de la forma $A+\\sqrt{4ab}$.\nRespuesta: $\\mathbf{Resp. 0}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 25,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 25: Simplificar: $\\frac{a^{2}+ab+b^{2}}{(c-a)(c-b)}+\\frac{b^{2}+bc+c^{2}}{(a-b)(a-c)}+\\frac{c^{2}+ac+a^{2}}{(b-a)(b-c)}$",
+                solution: "Reduciendo a común denominador simétrico.\nRespuesta: $\\mathbf{0}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 26,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 26: Simplificar la fracción polinómica compleja menos 1.",
+                solution: "Factorizando polinomios de grado 3 y simplificando.\nRespuesta: $\\mathbf{0}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 27,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 27: Simplificar la expresión fraccionaria con raíces cuadradas.",
+                solution: "Operando algebraicamente y racionalizando.\nRespuesta: $\\mathbf{\\frac{\\sqrt{a}}{a}}$[cite: 20]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 28,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 28: Dado $x=\\frac{ab}{a+b}, y=\\frac{a+ab+b}{a-ab+b}$, halle el valor de $L=xy+x+1$.",
+                solution: "Sustituyendo las expresiones dadas.\nRespuesta: $\\mathbf{L=y}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 29,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 29: Halle el valor de $A+E$ a partir de las expresiones fraccionarias dadas.",
+                solution: "Simplificando cada bloque algebraico por separado.\nRespuesta: $\\mathbf{-\\frac{1}{2}}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 30,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 30: Simplifique la expresión irracional $E$.",
+                solution: "Extrayendo raíz principal y simplificando.\nRespuesta: $\\mathbf{E=2}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 31,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 31: Simplificar la expresión fraccionaria con radicales de índice 4.",
+                solution: "Aplicando artificios de sustitución.\nRespuesta: $\\mathbf{\\frac{2\\sqrt{4-x^{2}}}{3}}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 32,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 32: Si $xy=1$, halle el valor de $E=x\\sqrt{\\frac{y^{2}+1}{x^{2}+1}}+y\\sqrt{\\frac{x^{2}+1}{y^{2}+1}}$",
+                solution: "Sustituyendo $y=1/x$ y simplificando las raíces.\nRespuesta: $\\mathbf{E=2}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 33,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 33: Si $\\frac{5}{6x^{2}+7x-3}=\\frac{C}{3x+2}+\\frac{A}{2x+3}$, halle el valor de $C\\div A$.",
+                solution: "Descomponiendo en fracciones parciales y hallando $A$ y $C$.\nRespuesta: $\\mathbf{C\\div A=1}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 34,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 34: En la identidad de fracciones algebraicas, halle el valor de $A+B$.",
+                solution: "Igualando coeficientes tras operar el mínimo común denominador.\nRespuesta: $\\mathbf{A+B=6}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 35,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 35: Simplificar la expresión con radicales y potencias fraccionarias.",
+                solution: "Operando y simplificando términos semejantes.\nRespuesta: $\\mathbf{E=9x}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 36,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 36: Si se cumple el sistema de potencias, encuentre el valor de $x^{3}-y^{3}$.",
+                solution: "Aplicando identidades algebraicas notables.\nRespuesta: $\\mathbf{\\frac{2bc-a}{c}\\sqrt{\\frac{2a-bc}{c}}}$[cite: 21]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 37,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 37: Transformar a radical simple: $\\sqrt{7+\\sqrt{40}}$",
+                solution: "$A=7, B=40 \\Rightarrow C=\\sqrt{49-40}=3$\nRespuesta: $\\mathbf{\\sqrt{5}+\\sqrt{2}}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 38,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 38: Transformar a radical simple: $\\sqrt{12-\\sqrt{140}}$",
+                solution: "$A=12, B=140 \\Rightarrow C=\\sqrt{144-140}=2$\nRespuesta: $\\mathbf{\\sqrt{7}-\\sqrt{5}}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 39,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 39: Simplificar: $\\sqrt{5+2\\sqrt{6}}+\\sqrt{5-2\\sqrt{6}}$",
+                solution: "Transformando ambos radicales dobles:\n$(\\sqrt{3}+\\sqrt{2}) + (\\sqrt{3}-\\sqrt{2}) = \\mathbf{2\\sqrt{3}}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 40,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 40: Racionalizar: $\\frac{2}{\\sqrt{7}-\\sqrt{5}}$",
+                solution: "Multiplicando por el conjugado $(\\sqrt{7}+\\sqrt{5})$:\nRespuesta: $\\mathbf{\\sqrt{7}+\\sqrt{5}}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 41,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 41: Hallar el valor de $\\sqrt{8+2\\sqrt{15}}-\\sqrt{8-2\\sqrt{15}}$",
+                solution: "Aplicando radicales simples: $(\\sqrt{5}+\\sqrt{3}) - (\\sqrt{5}-\\sqrt{3})$\nRespuesta: $\\mathbf{2\\sqrt{3}}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 42,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 42: Efectuar y simplificar: $(\\sqrt{3}+1)(\\sqrt{3}-1)$",
+                solution: "Diferencia de cuadrados: $3 - 1 = \\mathbf{2}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 43,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 43: Racionalizar la expresión: $\\frac{1}{3+\\sqrt{8}}$",
+                solution: "Multiplicando por el conjugado $(3-\\sqrt{8})$:\nRespuesta: $\\mathbf{3-2\\sqrt{2}}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 44,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 44: Calcular el valor de $\\sqrt[3]{26+15\\sqrt{3}}$",
+                solution: "Descomponiendo el cubo binómico $(2+\\sqrt{3})^{3}$:\nRespuesta: $\\mathbf{2+\\sqrt{3}}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 45,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 45: Simplificar: $\\sqrt{9-\\sqrt{80}}$",
+                solution: "$A=9, B=80 \\Rightarrow C=\\sqrt{81-80}=1$\nRespuesta: $\\mathbf{\\sqrt{5}-2}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 46,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 46: Hallar el equivalente de $\\sqrt{11+2\\sqrt{30}}+\\sqrt{7-2\\sqrt{10}}$",
+                solution: "$(\\sqrt{6}+\\sqrt{5}) + (\\sqrt{5}-\\sqrt{2}) = \\mathbf{\\sqrt{6}+2\\sqrt{5}-\\sqrt{2}}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 47,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "RADICALES",
+                type: "propuestos",
+                text: "Problema 47: Simplificar la expresión radical: $\\sqrt{4+\\sqrt{15}} \\cdot \\sqrt{4-\\sqrt{15}}$",
+                solution: "Multiplicando bajo una misma raíz: $\\sqrt{16-15} = \\sqrt{1} = \\mathbf{1}$",
+                dominated: false,
+                ankiDue: true
+            }
+        ];
+
+        let savedQuestions = JSON.parse(localStorage.getItem('radicales_questions_clean'));
+        let questions = Array.isArray(savedQuestions) && savedQuestions.length > 0 ? savedQuestions : defaultQuestions;
+
+        let currentSubject = "all";
+        let currentChapter = "all";
+        let currentSubfilter = "all";
+        let searchQuery = "";
+
+        function saveState() {
+            localStorage.setItem('radicales_questions_clean', JSON.stringify(questions));
+            updateCounters();
+        }
+
+        function updateCounters() {
+            document.getElementById('cnt-all').innerText = questions.length;
+            const dueCount = questions.filter(q => q.ankiDue).length;
+            document.getElementById('anki-due-badge').innerText = dueCount;
+            
+            const dominatedCount = questions.filter(q => q.dominated).length;
+            const globalProgress = Math.round((dominatedCount / questions.length) * 100) || 0;
+            document.getElementById('global-progress-txt').innerText = globalProgress + '%';
+            document.getElementById('global-progress-bar').style.width = globalProgress + '%';
+        }
+
+        function renderSubjects() {
+            const subjectsMap = {};
+            questions.forEach(q => {
+                if(!subjectsMap[q.subject]) subjectsMap[q.subject] = new Set();
+                subjectsMap[q.subject].add(q.chapter);
+            });
+            document.getElementById('subject-count-badge').innerText = Object.keys(subjectsMap).length;
+
+            const subList = document.getElementById('subjects-list');
+            subList.innerHTML = `
+                <button onclick="filterBySubject('all', 'all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${currentSubject === 'all' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                    <span>RADICALES</span>
+                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-900 rounded-full">${questions.length}</span>
+                </button>
+            `;
+        }
+
+        window.filterBySubject = function(subj, ch) {
+            currentSubject = 'all';
+            currentChapter = 'all';
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            updateCounters();
+            renderExercises();
+        }
+
+        function renderExercises() {
+            renderSubjects();
+            const listContainer = document.getElementById('exercises-list');
+            let filtered = questions.filter(q => {
+                if(currentSubfilter === 'ejemplos' && q.type !== 'ejemplos') return false;
+                if(currentSubfilter === 'propuestos' && q.type !== 'propuestos') return false;
+                if(currentSubfilter === 'dominados' && !q.dominated) return false;
+                if(currentSubfilter === 'anki-due' && !q.ankiDue) return false;
+                if(searchQuery && !q.text.toLowerCase().includes(searchQuery.toLowerCase()) && !q.solution.toLowerCase().includes(searchQuery.toLowerCase()) && !q.id.toString().includes(searchQuery)) return false;
+                return true;
+            });
+
+            if(filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center text-slate-400">
+                        <i class="fa-solid fa-folder-open text-2xl mb-2 text-cyan-400"></i>
+                        <p class="text-sm font-medium">No hay ejercicios registrados con los filtros actuales.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(q => {
+                let badgeStyle = 'bg-blue-950 text-blue-300 border border-blue-800';
+                if (q.type === 'propuestos') badgeStyle = 'bg-purple-950 text-purple-300 border border-purple-800';
+
+                return `
+                <div class="bg-slate-900 border ${q.dominated ? 'border-emerald-800/60' : 'border-slate-800'} rounded-2xl p-5 shadow-md flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-cyan-400 font-mono font-bold text-xs rounded-full">#${q.id}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${badgeStyle}">${q.type.toUpperCase()}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAnki(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.ankiDue ? 'bg-amber-950/60 border-amber-800 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar para repaso Anki">
+                                <i class="fa-solid fa-brain"></i> ${q.ankiDue ? 'Repasar' : 'Repasado'}
+                            </button>
+                            <button onclick="toggleDominated(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.dominated ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar como dominado">
+                                <i class="fa-solid fa-check"></i> ${q.dominated ? 'Dominado' : 'Marcar Dominado'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-200 whitespace-pre-line font-medium leading-relaxed">
+                        ${q.text}
+                    </div>
+
+                    <div>
+                        <button onclick="toggleSolution(${q.id})" id="btn-sol-${q.id}" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución
+                        </button>
+                        <div id="sol-${q.id}" class="solution-accordion mt-3 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 whitespace-pre-line leading-relaxed">
+                            ${q.solution.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-400 text-sm">$1</strong>')}
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        window.toggleSolution = function(id) {
+            const solEl = document.getElementById(`sol-${id}`);
+            const btnEl = document.getElementById(`btn-sol-${id}`);
+            solEl.classList.toggle('open');
+            const isOpen = solEl.classList.contains('open');
+            btnEl.innerHTML = isOpen ? `<i class="fa-solid fa-eye-slash"></i> Ocultar Solución` : `<i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución`;
+        }
+
+        window.toggleDominated = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.dominated = !q.dominated;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        window.toggleAnki = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.ankiDue = !q.ankiDue;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        // Eventos generales
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+        document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Modales
+        const modalFormulas = document.getElementById('modal-formulas');
+        document.getElementById('btn-open-formulas').addEventListener('click', () => modalFormulas.classList.remove('hidden'));
+        document.getElementById('btn-close-formulas').addEventListener('click', () => modalFormulas.classList.add('hidden'));
+
+        const modalCreator = document.getElementById('modal-creator');
+        document.getElementById('btn-open-creator').addEventListener('click', () => modalCreator.classList.remove('hidden'));
+        document.getElementById('btn-close-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+        document.getElementById('btn-cancel-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+
+        const modalBackup = document.getElementById('modal-backup');
+        document.getElementById('btn-open-backup').addEventListener('click', () => modalBackup.classList.remove('hidden'));
+        document.getElementById('btn-close-backup').addEventListener('click', () => modalBackup.classList.add('hidden'));
+
+        // Agregar ejercicio
+        document.getElementById('form-add-question').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newQ = {
+                id: Date.now(),
+                subject: document.getElementById('new-q-subject').value,
+                chapter: document.getElementById('new-q-chapter').value,
+                type: document.getElementById('new-q-type').value,
+                text: document.getElementById('new-q-text').value,
+                solution: document.getElementById('new-q-solution').value,
+                dominated: false,
+                ankiDue: true
+            };
+            questions.unshift(newQ);
+            saveState();
+            modalCreator.classList.add('hidden');
+            renderExercises();
+            e.target.reset();
+        });
+
+        // Búsqueda y Filtros
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderExercises();
+        });
+
+        document.querySelectorAll('.subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.subfilter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-cyan-600', 'text-white');
+                currentSubfilter = btn.getAttribute('data-type');
+                renderExercises();
+            });
+        });
+
+        document.getElementById('btn-review-anki').addEventListener('click', () => {
+            currentSubfilter = 'anki-due';
+            document.querySelectorAll('.subfilter-btn').forEach(b => {
+                b.classList.remove('bg-cyan-600', 'text-white');
+                b.classList.add('bg-slate-800', 'text-slate-300');
+                if(b.getAttribute('data-type') === 'anki-due') {
+                    b.classList.remove('bg-slate-800', 'text-slate-300');
+                    b.classList.add('bg-cyan-600', 'text-white');
+                }
+            });
+            renderExercises();
+        });
+
+        document.getElementById('btn-reveal-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.add('open'));
+        });
+        document.getElementById('btn-hide-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.remove('open'));
+        });
+
+        // Exportar / Importar / Sincronizar
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "banco_radicales.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+            const fileReader = new FileReader();
+            if(e.target.files[0]) {
+                fileReader.readAsText(e.target.files[0], "UTF-8");
+                fileReader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        if(Array.isArray(imported)) {
+                            questions = imported;
+                            saveState();
+                            renderExercises();
+                            modalBackup.classList.add('hidden');
+                            alert("¡Base de datos importada con éxito!");
+                        }
+                    } catch(err) {
+                        alert("El archivo JSON no es válido.");
+                    }
+                };
+            }
+        });
+
+        document.getElementById('btn-reset-db').addEventListener('click', () => {
+            if(confirm("¿Deseas restablecer los 47 ejercicios originales?")) {
+                localStorage.removeItem('radicales_questions_clean');
+                questions = [...defaultQuestions];
+                saveState();
+                renderExercises();
+                modalBackup.classList.add('hidden');
+            }
+        });
+
+        // Inicialización
+        saveState();
+        renderExercises();
+    </script>
+</body>
+</html>

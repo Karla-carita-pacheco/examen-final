@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas Interactivo - Logaritmos QMC-101</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax para LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .mjx-chtml { font-size: 1.05em !important; color: #38bdf8 !important; }
+        .dark .mjx-chtml { color: #38bdf8 !important; }
+        .light .mjx-chtml { color: #0284c7 !important; }
+        .solution-accordion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+        }
+        .solution-accordion.open {
+            max-height: 4000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-md">
+        <nav class="w-full">
+                <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <li><a href="nombres.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">nombres comunes</a></li>
+                    <li><a href="analisis.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">analisis dimencional</a></li>
+                    <li><a href="vectorespp.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicios propuestos</a></li>
+                    <li><a href="vectoresrr.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicos resueltos</a></li>
+                    <li><a href="exponentes.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">exponentes</a></li>
+                    <li><a href="radicales.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">radicales</a></li>
+                    <li><a href="factorisacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">factorisacion</a></li>
+                    <li><a href="simplificacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">sinplificar</a></li>
+                    <li><a href="productos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">productos notables</a></li>
+                    <li><a href="ecuaciones.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">ecuaciones</a></li>
+                    <li><a href="logaritmos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">logaritmos</a></li>
+                    <li><a href="index.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">inicio</a></li>
+                </ul>
+        </nav>
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button id="btn-toggle-sidebar" class="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                            EduVault <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400">QMC-101</span>
+                        </h1>
+                        <p class="text-xs text-slate-400 hidden sm:block">Banco de Logaritmos - 75 Ejercicios Exclusivos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="btn-theme-toggle" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Cambiar tema">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+
+                <button id="btn-open-formulas" class="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-cyan-300 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-sm"></i>
+                    <span class="hidden md:inline">Propiedades de Logaritmos</span>
+                </button>
+
+                <button id="btn-open-creator" class="px-3.5 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    <span class="hidden sm:inline">Agregar Pregunta</span>
+                </button>
+
+                <button id="btn-open-backup" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Exportar/Importar Base de Datos">
+                    <i class="fa-solid fa-file-import"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="flex-grow max-w-7xl w-full mx-auto flex gap-6 px-4 py-6">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 dark:bg-slate-950 border-r border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:border-r-0 lg:bg-transparent flex flex-col gap-5 transition-transform duration-300">
+            <div class="flex items-center justify-between lg:hidden pb-3 border-b border-slate-800">
+                <span class="font-bold text-sm text-slate-300">Carpetas & Capítulos</span>
+                <button id="btn-close-sidebar" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Carpeta Activa</span>
+                    <span id="subject-count-badge" class="text-xs text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded-full border border-cyan-800">1</span>
+                </div>
+                <div id="subjects-list" class="space-y-1.5 overflow-y-auto max-h-[calc(100vh-280px)] pr-1"></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                <button id="btn-review-anki" class="w-full py-2 px-3 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/80 text-amber-300 text-xs font-semibold rounded-xl flex items-center justify-between transition-all">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-brain"></i> Repasos Pendientes (Anki)
+                    </span>
+                    <span id="anki-due-badge" class="px-2 py-0.5 bg-amber-500 text-slate-950 font-bold rounded-full text-[10px]">0</span>
+                </button>
+            </div>
+
+            <div class="mt-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-400 font-medium">Avance Global</span>
+                    <span id="global-progress-txt" class="font-bold text-cyan-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-grow w-full max-w-full min-w-0 flex flex-col gap-5">
+            <section class="bg-slate-900/80 dark:bg-slate-900/50 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                        <span id="breadcrumb-subject" class="text-cyan-400 font-semibold">Logaritmos</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span id="breadcrumb-chapter">Todos los Ejercicios (75)</span>
+                    </div>
+                    <h2 id="active-title" class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-folder-open text-cyan-400"></i>
+                        <span>Carpeta: Logaritmos (75 Ejercicios de L. Fernando Zanga)</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                    <button id="btn-reveal-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Revelar Todo
+                    </button>
+                    <button id="btn-hide-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye-slash"></i> Ocultar Todo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <section class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" placeholder="Buscar problema (ej: Problema 7)..." 
+                        class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-xl text-xs text-slate-100 placeholder-slate-400 outline-none transition-all">
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 text-xs" id="subfilter-tabs">
+                    <button data-type="all" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-cyan-600 text-white transition-all whitespace-nowrap">
+                        Todos (<span id="cnt-all">0</span>)
+                    </button>
+                    <button data-type="resueltos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Resueltos (7 al 57)
+                    </button>
+                    <button data-type="propuestos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Propuestos (58 al 91)
+                    </button>
+                    <button data-type="dominados" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-check text-emerald-400"></i> Dominados
+                    </button>
+                    <button data-type="anki-due" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-brain text-amber-400"></i> Por Repasar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de Ejercicios -->
+            <section id="exercises-list" class="space-y-4"></section>
+        </main>
+    </div>
+
+    <!-- MODAL FÓRMULAS -->
+    <div id="modal-formulas" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-cyan-400"></i> Propiedades Fundamentales de Logaritmos
+                </h3>
+                <button id="btn-close-formulas" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-6 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                        <span class="font-bold text-slate-300 block">Definición</span>
+                        <span class="text-cyan-400 font-mono">$\log_b a = c \iff b^c = a$</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                        <span class="font-bold text-slate-300 block">Logaritmo de un Producto</span>
+                        <span class="text-cyan-400 font-mono">$\log_b(x \cdot y) = \log_b x + \log_b y$</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                        <span class="font-bold text-slate-300 block">Logaritmo de un Cociente</span>
+                        <span class="text-cyan-400 font-mono">$\log_b\left(\frac{x}{y}\right) = \log_b x - \log_b y$</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                        <span class="font-bold text-slate-300 block">Logaritmo de una Potencia</span>
+                        <span class="text-cyan-400 font-mono">$\log_b(x^k) = k \cdot \log_b x$</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                        <span class="font-bold text-slate-300 block">Cambio de Base</span>
+                        <span class="text-cyan-400 font-mono">$\log_b a = \frac{\log_c a}{\log_c b}$</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                        <span class="font-bold text-slate-300 block">Propiedad Inversa</span>
+                        <span class="text-cyan-400 font-mono">$\log_b a = \frac{1}{\log_a b}$</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AGREGAR PREGUNTA -->
+    <div id="modal-creator" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i> Agregar Nuevo Ejercicio de Logaritmos
+                </h3>
+                <button id="btn-close-creator" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="form-add-question" class="p-5 space-y-4 text-xs">
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Carpeta</label>
+                    <input type="text" id="new-q-subject" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="Logaritmos">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Sección / Tipo</label>
+                    <select id="new-q-type" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500">
+                        <option value="resueltos">Problema Resuelto</option>
+                        <option value="propuestos">Problema Propuesto</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Enunciado (Soporta LaTeX $...$)</label>
+                    <textarea id="new-q-text" rows="3" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Ej: Problema X.- Simplificar..."></textarea>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Solución / Respuesta (Soporta LaTeX $$...$$)</label>
+                    <textarea id="new-q-solution" rows="4" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Solución paso a paso..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btn-cancel-creator" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-medium">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold">Guardar Ejercicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORT/EXPORT -->
+    <div id="modal-backup" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-database text-cyan-400"></i> Gestión de Base de Datos
+                </h3>
+                <button id="btn-close-backup" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-slate-400">Exporta tu banco de logaritmos a un archivo `.json` o sincroniza la versión oficial de 75 ejercicios.</p>
+                <div class="flex flex-col gap-2">
+                    <button id="btn-export-json" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 font-bold rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Exportar JSON
+                    </button>
+                    <label class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i> Importar JSON
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                    </label>
+                    <button id="btn-reset-db" class="w-full py-2.5 bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800 text-rose-300 font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-rotate-left"></i> Sincronizar Banco Oficial (75 Ejercicios)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script>
+        const defaultQuestions = [
+            // --- BLOQUE 1: PROBLEMAS RESUELTOS DEL 7 AL 57 ---
+            { id: 7, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 7. (2do Ex. 9-2010).- Simplificar:\n$E = \\frac{1 + \\log_2 3}{1 - \\log_2 3} + \\frac{1 + \\log_3 2}{1 - \\log_3 2}$", solution: "Aplicando cambio de base en la segunda fracción: $\\log_3 2 = \\frac{1}{\\log_2 3}$.\nOperando algebraicamente se obtiene que ambos términos son opuestos.\n\n**Rpta.- $\\mathbf{E = 0}$**", dominated: false, ankiDue: true },
+            { id: 8, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 8. (2do Ex. II-2010).- Simplificar:\n$E = \\frac{(\\log_3 m)(\\log_{3m} 7)(\\log_x 36)(\\log_{\\sqrt{a}} 12)}{(\\log_5 3m)(\\log_{6f} \\sqrt{m})(m^{\\log_{a} 4})}$", solution: "Aplicando propiedad de cambio de base a base 10 y simplificando factores comunes.\n\n**Rpta.- $\\mathbf{E = 12}$**", dominated: false, ankiDue: true },
+            { id: 9, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 9. (2do Ex. II-2009).- Si $10^x = 9$; $10^y = 3$, halle:\n$E = \\log\\left(\\frac{5x}{y}\\right)$", solution: "De las condiciones: $x = 2\\log 3$ e $y = \\log 3$. Al dividir $\\frac{x}{y} = 2$.\nSustituyendo: $E = \\log(5 \\cdot 2) = \\log 10$.\n\n**Rpta.- $\\mathbf{E = 1}$**", dominated: false, ankiDue: true },
+            { id: 10, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 10. (1er Ex. 9-2008).- Sabiendo que $\\frac{\\log(x-3) + \\log(x+2)}{\\log(x-1)} = 2$, hallar $E = \\log_{(x-3)}(x+1)$", solution: "Igualando argumentos tras eliminar divisores se obtiene $x = 7$.\nLuego $E = \\log_4 8 = \\frac{3}{2}$.\n\n**Rpta.- $\\mathbf{E = 3/2}$**", dominated: false, ankiDue: true },
+            { id: 11, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 11. (2do Ex. 9-2009).- Halle el valor de:\n$E = \\frac{\\log_2 4 - \\log_{1/2} 4}{\\log_3 243 + \\log_{1/3} 81}$", solution: "Expresando en potencias de 2 y 3:\nNumerator: $2 - (-2) = 4$. Denominador: $5 - 4 = 1$.\n\n**Rpta.- $\\mathbf{E = 4}$**", dominated: false, ankiDue: true },
+            { id: 12, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 12. (2do Ex. 9-2010).- Si $\\frac{1 - 2\\log_{(xy)} y}{1 + 2\\log_{(x/y)} y} = 4$, simplifique:\n$E = \\log_{(xy)}\\left(\\frac{x}{y}\\right) + \\log_{(x/y)}(xy)$", solution: "Trabajando la condición se llega a que $\\log_{(xy)}\\left(\\frac{x}{y}\\right) = \\pm 2$.\nReemplazando en E:\n\n**Rpta.- $\\mathbf{E = \\pm 5/2}$**", dominated: false, ankiDue: true },
+            { id: 13, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 13. (2do Ex. II-2009).- Reduzca:\n$M = \\frac{1}{\\log_a(abc)} + \\frac{1}{\\log_b(abc)} + \\frac{1}{\\log_c(abc)}$", socio: "", solution: "Aplicando propiedad recíproca $\\frac{1}{\\log_x y} = \\log_y x$:\n$M = \\log_{abc} a + \\log_{abc} b + \\log_{abc} c = \\log_{abc}(abc)$.\n\n**Rpta.- $\\mathbf{M = 1}$**", dominated: false, ankiDue: true },
+            { id: 14, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 14. (2do Ex. 9-2011).- Si $a^2 + b^2 = 1$, calcular:\n$T = \\frac{\\log(a+b+1) - \\log(a-b+1)}{\\log a - \\log(b+1)}$", solution: "Agrupando y usando propiedades de logaritmos y la condición dada:\n\n**Rpta.- $\\mathbf{T = -1}$**", dominated: false, ankiDue: true },
+            { id: 15, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 15. (2do Ex. 9-2009).- Halle el valor simplificado de:\n$E = \\frac{a^{\\frac{\\log(\\log a)}{\\log a}}}{\\log a}$", solution: "Aplicando cambio de base a la inversa en el exponente: $a^{\\log_a(\\log a)} = \\log a$.\n\n**Rpta.- $\\mathbf{E = 1}$**", dominated: false, ankiDue: true },
+            { id: 16, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 16. (2do Ex. I-2014).- Hallar el valor numérico de:\n$A = 25^{1 - \\log_5 3} + 5^{-2\\log_5 3} + 36^{-\\log_6 5 \\cdot \\log_5 3}$", solution: "Desarrollando los exponentes y simplificando potencias:\n$A = \\frac{25}{9} + \\frac{1}{9} + \\frac{1}{9} = \\frac{27}{9}$.\n\n**Rpta.- $\\mathbf{A = 3}$**", dominated: false, ankiDue: true },
+            { id: 17, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 17. (2do Ex. 9-2014).- Simplificar:\n$L = \\log_{\\sqrt{5}}^3 \\left( \\log_{\\log_6 36} 64 - \\frac{\\log_{xyz} x + \\log_{xyz} y \\log_{xyz} z}{(\\log_{xyz} x + \\log_{xyz} z)(\\log_{xyz} x + \\log_{xyz} y)} \\right)$", solution: "Resolviendo la fracción con sustitución ($A+B+C=1$) da 1.\nLuego $\\log_2 64 - 1 = 5$. $L = (\\log_{\\sqrt{5}} 5)^3 = 2^3$.\n\n**Rpta.- $\\mathbf{L = 8}$**", dominated: false, ankiDue: true },
+            { id: 18, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 18. (2do Ex. 9-2013).- Calcular $E = \\log_c a$, con las relaciones:\n$\\left(\\frac{1}{2}\\right)^{3 - \\log_b c} = 4^{\\log_b \\sqrt{a}}$ y $\\log_b \\sqrt[3]{c} = 3^{\\log_3(\\log_b a)}$", solution: "Simplificando ambas ecuaciones se obtiene $c = ab^2$ y $(\\log_b c)^2 = 9\\log_b a$.\nResolviendo el sistema de ecuaciones logarítmicas:\n\n**Rpta.- $\\mathbf{E = 2/3}$ o $\\mathbf{E = 1/3}$**", dominated: false, ankiDue: true },
+            { id: 19, subject: "Logaritmos", chapter: "Problemas Resueltos", type: "resueltos", text: "Problema 19. (2do Ex. 9-2008).- Si $\\log_k x, \\log_m x, \\log_n x$ están en P.A., demostrar que:\n$n^2 = (kn)^{\\log_k m}$", solution: "Por propiedad de Progresión Aritmética: $2\\log_m x = \\log_n x + \\log_k x$.\nAplicando cambio de base se demuestra la igualdad.\n\n**Rpta.- ¡Demostrado!**", dominated: false, ankiDue: true },
+            { id: 20, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 20. (2do Ex. 9-2010).- Hallar x en:\n$(7)3^{x+1} - 5^{x+2} = 3^{x+4} - 5^{x+3}$", solution: "Agrupando términos con bases iguales:\n$4(5^{x+2}) = 20(3^{x+1}) \\implies 5^{x+1} = 3^{x+1} \\implies x+1 = 0$.\n\n**Rpta.- $\\mathbf{x = -1}$**", dominated: false, ankiDue: true },
+            { id: 21, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 21. (2do Ex. 9-2010).- Calcular x en:\n$\\frac{3^{x-1}}{4^{x-1}} \\sqrt{\\frac{4}{3}} = \\frac{9}{16}$", solution: "Expresando en base $\\frac{3}{4}$:\n$\\left(\\frac{3}{4}\\right)^{x-1 - 1/2} = \\left(\\frac{3}{4}\\right)^2 \\implies x - \\frac{3}{2} = 2$.\n\n**Rpta.- $\\mathbf{x = 7/2}$**", dominated: false, ankiDue: true },
+            { id: 22, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 22. (2do Ex. 9-2008).- Resolver:\n$\\log_{\\sqrt{2}} x + \\log_{\\sqrt[3]{2}} 2x - 2\\log_2 x = 1$", solution: "Unificando bases a base 2:\n$\\log_2(8x^3) = 1 \\implies 8x^3 = 2 \\implies x^3 = \\frac{1}{4}$.\n\n**Rpta.- $\\mathbf{x = \\frac{\\sqrt[3]{2}}{2}}$**", dominated: false, ankiDue: true },
+            { id: 23, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 23.- Resolver la ecuación con radicales:\n$\\sqrt[x^2-1]{a^3} \\cdot \\sqrt[2x-2]{a} \\cdot \\sqrt[4]{a^{-1}} = 1$", solution: "Igualando exponentes de la base a: $\\frac{3}{x^2-1} + \\frac{1}{2x-2} - \\frac{1}{4} = 0$.\nResolviendo la ecuación cuadrática resultante:\n\n**Rpta.- $\\mathbf{x_1 = -3; x_2 = 5}$**", dominated: false, ankiDue: true },
+            { id: 24, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 24.- Halle $E = x^{x^x}$, si:\n$x + \\log(1 + 2^x) = x\\log 5 + \\log 6$", solution: "Efectuando operaciones y aplicando antilogaritmos se llega a una ecuación cuadrática en $2^x$ donde $2^x = 2 \\implies x = 1$.\n\n**Rpta.- $\\mathbf{E = 1}$**", dominated: false, ankiDue: true },
+            { id: 25, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 25. (2do Ex. II-2009).- Resolver:\n$\\log_3(4^{\\log_3 x}) = \\log_3(36^{\\log_3 x}) - 8$", solution: "Aplicando cociente de logaritmos y propiedad de potencias: $8 = \\log_3(9^{\\log_3 x}) = 2\\log_3 x \\implies \\log_3 x = 4$.\n\n**Rpta.- $\\mathbf{x = 81}$**", dominated: false, ankiDue: true },
+            { id: 26, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 26. (2do Ex. 9-2010).- Hallar x en:\n$\\log_{\\sqrt[x]{b}}(\\sqrt{b}) + \\log_{\\sqrt[x]{a}}(\\sqrt{a}) = \\frac{b}{3}$", solution: "Simplificando los radicales a exponentes fraccionarios:\n$\\frac{x}{2} + \\frac{x}{2} = \\frac{b}{3} \\implies x = \\frac{b}{3}$.\n\n**Rpta.- $\\mathbf{x = b/3}$**", dominated: false, ankiDue: true },
+            { id: 27, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 27. (2do Ex. 9-2010).- Resolver:\n$\\log 2 + \\log(4^{x-2} + 9) = 1 + \\log(2^{x-2} + 1)$", solution: "Haciendo cambio de variable $z = 2^{x-2}$ se obtiene $z^2 - 5z + 4 = 0 \\implies z=4, z=1$.\n\n**Rpta.- $\\mathbf{x = 4; x = 2}$**", dominated: false, ankiDue: true },
+            { id: 28, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 28. (Dispn. 9-2009).- Resolver:\n$\\log_2(9^{x-1} + 7) = 2 + \\log_2(3^{x-1} + 1)$", solution: "Aplicando cociente de logaritmos y cambio de variable $z = 3^{x-1}$:\n$z^2 - 4z + 3 = 0 \\implies z=3, z=1$.\n\n**Rpta.- $\\mathbf{x = 2; x = 1}$**", dominated: false, ankiDue: true },
+            { id: 29, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 29. (1er Ex. 9-2008).- Resolver:\n$\\log(4^{-1}2^{\\sqrt{x}} - 1) - 1 = \\log(\\sqrt{2^{\\sqrt{x}-2}} + 2) - 2\\log 2$", solution: "Haciendo cambio de variable $z = 2^{\\sqrt{x}}$ y resolviendo se llega a $\\sqrt{z} = 8 \\implies z = 64$.\n\n**Rpta.- $\\mathbf{x = 36}$**", dominated: false, ankiDue: true },
+            { id: 30, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 30. (2do Ex. II-2008).- Resolver:\n$\\left(\\frac{\\log x}{\\log 2}\\right)^2 = \\frac{5}{\\log_x 2} - 2\\log_3 27$", solution: "Ecuación cuadrática en $\\log_2 x$:\n$(\\log_2 x)^2 - 5(\\log_2 x) + 6 = 0 \\implies \\log_2 x = 3, \\log_2 x = 2$.\n\n**Rpta.- $\\mathbf{x = 8; x = 4}$**", dominated: false, ankiDue: true },
+            { id: 31, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 31.- Resolver:\n$\\log_a \\{1 + \\log_b [1 + \\log_c (1 + \\log_p x)]\\} = 0$", solution: "Aplicando la definición de logaritmo sucesivamente desde afuera hacia adentro:\n$x = p^0$.\n\n**Rpta.- $\\mathbf{x = 1}$**", dominated: false, ankiDue: true },
+            { id: 32, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 32.- Resolver:\n$\\log(3^{\\sqrt{4x+1}} - 2^{4-\\sqrt{4x+1}}) - 2 = \\frac{1}{4}\\log 16 - \\sqrt{x+0.25}\\log 4$", solution: "Agrupando términos logarítmicos e igualando argumentos se obtiene $6^{\\sqrt{4x+1}} = 216 = 6^3$.\n\n**Rpta.- $\\mathbf{x = 2}$**", dominated: false, ankiDue: true },
+            { id: 33, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 33. (Dispn. 9-2010).- Resolver:\n$3^{1+\\log(\\cot x)} - 3^{1+\\log(\\tan x)} + 8 = 0$", solution: "Usando $\\cot x = \\frac{1}{\\tan x}$ y cambio de variable $z = 3^{\\log(\\tan x)}$:\nse obtiene $z = 3 \\implies \\tan x = 10$.\n\n**Rpta.- $\\mathbf{x = \\arctan(10)}$**", dominated: false, ankiDue: true },
+            { id: 34, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 34. (Dispn. 9-2010).- Resolver:\n$1 + \\log x = \\frac{1}{3}\\log\\left[b - \\frac{3(a-b)(a^2+ab)^{-1}}{b^{-2}}\\right] - \\frac{4}{3}\\log b + \\frac{1}{3}\\log(a^3 - ab^2)$", solution: "Simplificando los corchetes y aplicando propiedades de logaritmos:\n$10x = \\frac{a-b}{b}$.\n\n**Rpta.- $\\mathbf{x = \\frac{a-b}{10b}}$**", dominated: false, ankiDue: true },
+            { id: 35, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 35. (2do Ex. II-2009).- Resolver:\n$3^{1+\\log x} + 3^{2+\\log x} = 2^{3+\\log x}$", solution: "Factorizando $3^{1+\\log x}$: $(12)3^{\\log x} = (8)2^{\\log x} \\implies \\left(\\frac{3}{2}\\right)^{1+\\log x} = 1$.\n\n**Rpta.- $\\mathbf{x = 1/10}$**", dominated: false, ankiDue: true },
+            { id: 36, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 36. (2do Ex. II-2008).- Resolver:\n$\\log_5 120 + (x-3) - 2\\log_5(1 - 5^{x-3}) = -\\log_5(0.2 - 0.2(5^{x-3}))$", solution: "Agrupando términos y simplificando con propiedades de logaritmos:\n$5^{3-x} = 5^2 \\implies 3-x = 2$.\n\n**Rpta.- $\\mathbf{x = 1}$**", dominated: false, ankiDue: true },
+            { id: 37, subject: "Logaritmos", chapter: "Ecuaciones Logarítmicas", type: "resueltos", text: "Problema 37. (1er Ex. II-2011).- Resolver:\n$\\ln\\frac{e}{5} + \\ln(4^{x-2} + 9) = 1 + \\ln(2^{x-2} + 1)$", solution: "Como $\\ln e = 1$, aplicando propiedades se forma una ecuación cuadrática en $2^{x-2}$.\n\n**Rpta.- $\\mathbf{x = 2; x = 4}$**", dominated: false, ankiDue: true },
+            { id: 38, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 38. (1er Ex. I-2008).- Resolver el sistema:\n$\\begin{cases} \\frac{x^3+y^3}{x+y} = 19 \\\\ \\log x^3 + \\log_{\\sqrt[6]{10}} \\sqrt{y} = 3 \\end{cases}$", solution: "Usando cociente notable en la 1ra ecuación y cambio de base en la 2da:\nse obtiene $xy = 10$. Resolviendo el sistema:\n\n**Rpta.- $\\mathbf{(x=5, y=2); (x=2, y=5)}$**", dominated: false, ankiDue: true },
+            { id: 39, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 39. (1er Ex. I-2008).- Resolver el sistema:\n$\\begin{cases} \\frac{1}{2}\\log x + \\frac{1}{2}\\log y - \\log(4-\\sqrt{x}) = 0 \\\\ (25^{\\sqrt{xy}})^{\\sqrt{5}} = (125)5^{\\sqrt{y}} \\end{cases}$", solution: "Simplificando logaritmos y reduciendo exponentes:\nse obtiene $y - 4\\sqrt{y} + 3 = 0$.\n\n**Rpta.- $\\mathbf{(x=1, y=9); (x=4, y=1)}$**", dominated: false, ankiDue: true },
+            { id: 40, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 40. (1er Ex. 9-2008).- Resolver el sistema:\n$\\begin{cases} 2^{\\sqrt{y}+\\sqrt{x}} = 512 \\\\ \\log\\sqrt{xy} = 1 + \\log 2 \\end{cases}$", solution: "De (1): $\\sqrt{y} + \\sqrt{x} = 9$. De (2): $\\sqrt{xy} = 20$.\nResolviendo el sistema:\n\n**Rpta.- $\\mathbf{(x=25, y=16); (x=16, y=25)}$**", dominated: false, ankiDue: true },
+            { id: 41, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 41. (1er Ex. 9-2008).- Resolver el sistema:\n$\\begin{cases} \\sqrt[10]{2^x} \\sqrt[5]{2^y} = \\sqrt[x]{128} \\\\ \\log(x+y) = \\log 40 - \\log(x-y) \\end{cases}$", solution: "De (1): $x(x+y) = 70$. De (2): $x^2 - y^2 = 40$.\nDividiendo ambas ecuaciones se obtiene $y = \\frac{3}{7}x$.\n\n**Rpta.- $\\mathbf{x = 7; y = 3}$**", dominated: false, ankiDue: true },
+            { id: 42, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 42.- Resolver el sistema y hallar $L = \\log_{3/5}\\left(\\frac{A}{B}\\right)$:\n$\\begin{cases} \\log_4(A+B) = \\log_5 5(A-B) \\\\ A^2 - B^2 = 4 \\end{cases}$", solution: "Haciendo cambio de variable $u = A+B$, $v = A-B$, se obtiene $u = 4, v = 1 \\implies A = 5/2, B = 3/2$.\n\n**Rpta.- $\\mathbf{L = -1}$**", dominated: false, ankiDue: true },
+            { id: 43, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 43. (1er Ex. I-2008).- Resolver el sistema:\n$\\begin{cases} 9^{-1} \\sqrt[3]{9^x} - 27 \\sqrt{27^y} = 0 \\\\ \\log(x-1) - \\log(1-y) = 0 \\end{cases}$", solution: "De la 2da ecuación: $x = 2-y$. Sustituyendo en la 1ra:\nse obtiene $2y^2 - 9y + 4 = 0$.\n\n**Rpta.- $\\mathbf{x = 3/2; y = 1/2}$**", dominated: false, ankiDue: true },
+            { id: 44, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 44. (2do Ex. II-2009).- Resolver el sistema:\n$\\begin{cases} \\log(x+y) + (y-x)\\log 2 = \\log 3 \\\\ 4^{x+y} = 8 \\end{cases}$", solution: "De (2): $x+y = 3/2$. Sustituyendo en (1) se obtiene $y-x = 1$.\n\n**Rpta.- $\\mathbf{x = 1/4; y = 5/4}$**", dominated: false, ankiDue: true },
+            { id: 45, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 45.- Resolver el sistema:\n$\\begin{cases} 8^{2x+1} = (32)2^{4y-1} \\\\ (5)5^{x-y} = \\sqrt{25^{2y+1}} \\end{cases}$", solution: "Igualando bases (base 2 y base 5 respectivamente):\n$6x - 4y = 1$ y $x = 3y$.\n\n**Rpta.- $\\mathbf{x = 3/14; y = 1/14}$**", dominated: false, ankiDue: true },
+            { id: 46, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 46.- Resolver el sistema y dar $z = x^2 - y^2$:\n$\\begin{cases} \\sqrt{2^{\\log(x+y)}} + \\sqrt{2^{1+\\log(x+y)}} = 40 \\\\ \\sqrt{3^{\\log(x-y)}} - \\sqrt{3^{1+\\log(x-y)}} = 18 \\end{cases}$", solution: "Haciendo cambio de variable $u = 2^{\\log(x+y)}$ y resolviendo se obtiene $x+y = 10^5$ y $x-y = 10^3$.\n\n**Rpta.- $\\mathbf{z = 10^8}$**", dominated: false, ankiDue: true },
+            { id: 47, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 47.- Resolver el sistema:\n$\\begin{cases} x^2 + xy + y^2 = a^2 \\\\ \\log_{\\sqrt[x]{a}} \\sqrt{a} + \\log_{\\sqrt[y]{a}} \\sqrt{b} = \\frac{a}{\\sqrt{3}} \\end{cases}$", solution: "De la 2da ecuación se deduce que $x+y = \\frac{2a}{\\sqrt{3}}$.\nSustituyendo en la 1ra ecuación:\n\n**Rpta.- $\\mathbf{x = \\frac{a}{\\sqrt{3}}; y = \\frac{a}{\\sqrt{3}}}$**", dominated: false, ankiDue: true },
+            { id: 48, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 48. (2do Ex. II-2009).- Resolver el sistema:\n$\\begin{cases} \\log_4[\\log_4[\\log_2(y^2+x)]] = 0 \\\\ \\log_2(y^2\\sqrt{x}) + \\log_4 x = 4 \\end{cases}$", solution: "Aplicando la definición de logaritmos sucesivamente: $x = 8 - y^2$ y $xy^2 = 16$.\n\n**Rpta.- $\\mathbf{(x=4, y=2); (x=4, y=-2)}$**", dominated: false, ankiDue: true },
+            { id: 49, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 49.- Resolver el sistema:\n$\\begin{cases} \\log_v u + \\log_u v = 2 \\\\ u^2 + v^3 = 12 \\end{cases}$", solution: "De la 1ra ecuación se deduce que $u = v$. Sustituyendo en la 2da:\n$u^3 + u^2 - 12 = 0 \\implies u = 2$.\n\n**Rpta.- $\\mathbf{u = 2; v = 2}$**", dominated: false, ankiDue: true },
+            { id: 50, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 50. (2do Ex. 9-2010).- Resolver el sistema:\n$\\begin{cases} \\log_x y + \\log_y x = 5/2 \\\\ xy = 8 \\end{cases}$", solution: "Resolviendo la ecuación cuadrática auxiliar se tiene $y = \\sqrt{x}$ o $y = x^2$.\n\n**Rpta.- $\\mathbf{(x=4, y=2); (x=2, y=4)}$**", dominated: false, ankiDue: true },
+            { id: 51, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 51. (2do Ex. II-2010).- Resolver el sistema:\n$\\begin{cases} (ax)^{\\log a} - (by)^{\\log b} = 0 \\\\ b^{\\log x} = a^{\\log y} \\end{cases}$", solution: "Aplicando logaritmos y sustituyendo expresiones equivalentes:\n\n**Rpta.- $\\mathbf{x = 1/a; y = 1/b}$**", dominated: false, ankiDue: true },
+            { id: 52, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 52. (2do Ex. II-2010).- Resolver el sistema:\n$\\begin{cases} \\log_2 3 + \\log_8 y = \\log_{\\sqrt{2}} \\sqrt{4x+1} \\\\ 81^x = (27)3^{2y-3} \\end{cases}$", solution: "Simplificando y aplicando Ruffini al polinomio resultante de grado 3.\n\n**Rpta.- $\\mathbf{(x=1/2, y=1)}$**", dominated: false, ankiDue: true },
+            { id: 53, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 53.- Halle el valor de $a^2$ si $a \\neq b$, en:\n$\\begin{cases} a^{8/b} = b^a \\\\ a^a = b^b \\end{cases}$", solution: "De la 1ra ecuación se obtiene $a = 9b$. Sustituyendo en la 2da se halla $b = 9^{-9/8} \\implies a^2 = 3^{-1} = \\frac{1}{\\sqrt{3}}$.\n\n**Rpta.- $\\mathbf{a^2 = \\frac{1}{\\sqrt{3}}}$**", dominated: false, ankiDue: true },
+            { id: 54, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 54.- Resolver el sistema:\n$\\begin{cases} \\log_2 x + \\log_4 y + \\log_4 z = 2 \\\\ \\log_4 y + \\log_8 z + \\log_4 x = 2 \\\\ \\log_4 z + \\log_{16} x + \\log_{16} y = 2 \\end{cases}$", solution: "Llevando a una misma base (base 4) cada ecuación se obtiene $x^2 y z = 16$, etc.\n\n**Rpta.- $\\mathbf{x = 2/3; y = 27/8; z = 32/3}$**", dominated: false, ankiDue: true },
+            { id: 55, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 55. (2do Ex. 9-2013).- Hallar U, V, W en:\n$\\begin{cases} W^{\\ln U} - 2V + U^{\\ln V} = 0 \\\\ \\ln W + \\ln V = 0 \\\\ V + \\ln U = 0 \\end{cases}$", solution: "De (2): $WV = 1 \\implies W = 1/V$. De (3): $U = e^{-V}$. Sustituyendo en (1):\n\n**Rpta.- $\\mathbf{U = 1/e; V = 1; W = 1}$**", dominated: false, ankiDue: true },
+            { id: 56, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 56. (2do Ex. 9-2013).- Resolver el sistema:\n$\\begin{cases} \\log_6 x + \\log_4 y = 3/2 \\\\ \\frac{1}{3^{3xy}} = \\sqrt[3]{3^{-27/y}} \\end{cases}$", solution: "De (2): $xy^2 = 9 \\implies x = \\frac{9}{y^2}$. Sustituyendo en (1):\n\n**Rpta.- $\\mathbf{(x=36, y=1/2)}$**", dominated: false, ankiDue: true },
+            { id: 57, subject: "Logaritmos", chapter: "Sistemas de Ecuaciones", type: "resueltos", text: "Problema 57. (2do Ex. II-2014).- Resolver el sistema:\n$\\begin{cases} x^{x^x} \\log_y x = x^{\\frac{1}{3\\sqrt[3]{3}}} \\\\ \\log_{1/\\log x} \\sqrt{y} = x \\end{cases}$", solution: "De la 2da ecuación: $y = x^x$. Sustituyendo en la 1ra se deduce $x = 1/3$.\n\n**Rpta.- $\\mathbf{x = 1/3; y = \\frac{\\sqrt[3]{9}}{3}}$**", dominated: false, ankiDue: true },
+
+            // --- BLOQUE 2: PROBLEMAS PROPUESTOS DEL 58 AL 91 ---
+            { id: 58, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 58.- Simplificar la expresión:\n$F = \\frac{(\\log_b b)(\\log_b a)}{1 + \\log_a bc} + \\frac{(\\log_c c)(\\log_c b)}{1 + \\log_b ac} + \\frac{(\\log_c a)(\\log_a c)}{1 + \\log_c ab}$", solution: "**Resp.- F = 1**", dominated: false, ankiDue: false },
+            { id: 59, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 59.- Si $(a-b)^{-1} + (b-c)^{-1} = (a-c)^{-1}$, halle el valor de:\n$L = \\frac{\\log(a-b) + \\log(b-c)}{\\log(a-c)}$", solution: "**Resp.- L = 2**", dominated: false, ankiDue: false },
+            { id: 60, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 60.- Simplificar la expresión:\n$F = (7^{\\log_{2+\\sqrt{3}} 4})^{\\log_7(\\sqrt{2}-1)} + (4^{\\log_{2+\\sqrt{3}} 3})^{\\log_4(2-\\sqrt{3})}$", solution: "**Resp.- F = 7/12**", dominated: false, ankiDue: false },
+            { id: 61, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 61.- Hallar G en:\n$G = (\\sqrt{2}+1)^{\\log(\\sqrt{11}-1)} \\cdot (\\sqrt{11}+1)^{\\log(\\sqrt{2}-1)}$", solution: "**Resp.- G = \\sqrt{2} + 1**", dominated: false, ankiDue: false },
+            { id: 62, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 62.- Sabiendo que $\\log_a b + \\log_b a = 3$, hallar:\n$E = \\sqrt{\\frac{(\\log_a^3 b + \\log_a^2 b)(\\log_a^5 b + 1)}{\\log_a^5 b}}$", solution: "**Resp.- E = 5**", dominated: false, ankiDue: false },
+            { id: 63, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 63.- Halle el valor de $\\frac{x}{y}$ sabiendo que:\n$2\\log_3(x-2y) = \\log_3 x + \\log_3 y$", solution: "**Resp.- 1 y 4**", dominated: false, ankiDue: false },
+            { id: 64, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 64.- Halle $M = \\sqrt{a^2+b^2+3}$, si a y b son enteros positivos consecutivos tales que:\n$\\frac{\\log_a e + \\log_b e}{\\log_a e - \\log_b e} = \\frac{\\ln 30}{\\ln(b/a)}$", solution: "**Resp.- M = 8**", dominated: false, ankiDue: false },
+            { id: 65, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 65.- En un triángulo rectángulo de catetos a y b e hipotenusa c, halle:\n$P = \\frac{(\\log_{c+b} a) + (log_{c-b} a)}{(\\log_{c+b} a)(\\log_{c-b} a)}$", solution: "**Resp.- P = 2**", dominated: false, ankiDue: false },
+            { id: 66, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 66.- Calcule el valor de x en:\n$x^{\\log_2 x} = \\sqrt{3+2\\sqrt{3+2\\sqrt{3+...}}}$", solution: "**Resp.- x = \\sqrt[3]{9}**", dominated: false, ankiDue: false },
+            { id: 67, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 67.- Resolver la ecuación:\n$\\text{antilog}_4 x = \\text{antilog}_2(\\text{colog}_{\\sqrt{6}}(3\\log_{\\sqrt{3}} x))$", solution: "**Resp.- x = -1**", dominated: false, ankiDue: false },
+            { id: 68, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 68.- Resolver:\n$\\frac{\\sqrt{\\ln(ex)} + \\sqrt{\\ln(x/e)}}{\\sqrt{\\ln(ex)} - \\sqrt{\\ln(x/e)}} = 3 + 2\\sqrt{2}$", solution: "**Resp.- x = e^3**", dominated: false, ankiDue: false },
+            { id: 69, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 69.- Resolver:\n$\\log(\\log x)^{\\frac{3\\log(\\log x)}{\\log(\\log(\\log x))}} = 27$", solution: "**Resp.- x = 10^3**", dominated: false, ankiDue: false },
+            { id: 70, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 70.- Resolver:\n$\\log_x \\left(\\frac{\\ln x - e}{\\ln x + e}\\right)^{\\log x} = \\ln\\left(\\frac{1}{e}\\right)$", solution: "**Resp.- x = \\sqrt[9]{e^{11e}}**", dominated: false, ankiDue: false },
+            { id: 71, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 71.- Resolver:\n$\\frac{1 + \\log_2(x-4)}{\\log_{\\sqrt{2}}(\\sqrt{x+3} - \\sqrt{x-3})} = 1$", solution: "**Resp.- x = 5**", dominated: false, ankiDue: false },
+            { id: 72, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 72.- Resolver:\n$36^{\\log_6 x} + 5(\\sqrt{x}^{\\log_{\\sqrt{3}} 6}) = 1296$", solution: "**Resp.- x = 27**", dominated: false, ankiDue: false },
+            { id: 73, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 73.- Resolver:\n$1 + x^{10+\\log x^{10+\\log x^{10+\\dots}}} = \\frac{1}{\\log x}$", solution: "**Resp.- x = \\sqrt[11]{10}**", dominated: false, ankiDue: false },
+            { id: 74, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 74.- Resolver:\n$\\sqrt[12]{10}^{\\frac{1}{x}} \\cdot \\log^x \\sqrt[5]{2} = \\dots$", solution: "**Resp.- x = 5/4**", dominated: false, ankiDue: false },
+            { id: 75, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 75.- Resolver la ecuación:\n$\\log_{1/2}\\sqrt{1 + \\frac{3x}{8}} + 3\\log_{1/4}\\sqrt{1 - \\frac{3x}{8}} = \\log_{1/16}\\left(1 + \\frac{9x^2}{64}\\right)^2 + 2$", solution: "**Resp.- x = 2**", dominated: false, ankiDue: false },
+            { id: 76, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 76.- Halle $L = \\sqrt{x^2 - 2}$ si:\n$\\log_3(x+\\sqrt{3})^{x+\\sqrt{3}} + \\log_x(x-\\sqrt{3})^{6\\sqrt{3}} = 6\\sqrt{3}\\log_x(x^2-3)$", solution: "**Resp.- L = 5**", dominated: false, ankiDue: false },
+            { id: 77, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 77.- Resolver la ecuación:\n$\\sqrt{\\log_a \\sqrt[4]{ax} + \\log_x \\sqrt[4]{ax}} + \\sqrt{\\log_a \\sqrt[4]{\\frac{x}{a}} + \\log_x \\sqrt[4]{\\frac{a}{x}}} = a$", solution: "**Resp.- x = a^{a^2}**", dominated: false, ankiDue: false },
+            { id: 78, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 78.- Resolver:\n$\\begin{cases} x^y = y^x \\\\ 8^x = 5^y \\end{cases}$", solution: "**Resp.- x y y dados en función de \\log_5 8**", dominated: false, ankiDue: false },
+            { id: 79, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 79.- Resolver:\n$\\begin{cases} \\log x + \\log y = \\log a \\\\ 2(\\log x - \\log y) = \\log b \\end{cases}$", solution: "**Resp.- x = \\sqrt{a}\\sqrt[4]{b}; y = \\frac{\\sqrt{a}}{\\sqrt[4]{b}}**", dominated: false, ankiDue: false },
+            { id: 80, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 80.- Resolver:\n$\\begin{cases} \\log_{0.5}(y-x) + \\log_2\\left(\\frac{1}{x}\\right) = -2 \\\\ x^2 + y^2 = 25 \\end{cases}$", solution: "**Resp.- (x = -7\\sqrt{2}/2, y = \\sqrt{2}/2); (3, 4)**", dominated: false, ankiDue: false },
+            { id: 81, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 81.- Resolver:\n$\\begin{cases} \\log\\sqrt{x^n y^m} = mn + 1 \\\\ \\frac{\\log(x^{1/n})}{\\log(y^{1/m})} = \\left(\\frac{m}{n}\\right)^2 \\end{cases}$", solution: "**Resp.- x = 10^{\\frac{mn+1}{m}}; y = 10^{\\frac{mn+1}{n}}**", dominated: false, ankiDue: false },
+            { id: 82, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 82.- Resolver:\n$\\begin{cases} x^{\\ln y} = e^{-3} \\\\ \\ln^2 x + \\ln^2 y = 10 \\end{cases}$", solution: "**Resp.- Pares exponenciales en e**", dominated: false, ankiDue: false },
+            { id: 83, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 83.- Resolver:\n$\\begin{cases} (2x)^{\\log 2} = (5y)^{\\log 5} \\\\ 5^{\\log x} = 2^{\\log y} \\end{cases}$", solution: "**Resp.- x = 1/2; y = 1/5**", dominated: false, ankiDue: false },
+            { id: 84, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 84.- Resolver:\n$\\begin{cases} x - y\\sqrt[x+y]{x} = 2\\sqrt{3} \\\\ (x+y)2^{y-x} = 3 \\end{cases}$", solution: "**Resp.- x = 7; y = 5**", dominated: false, ankiDue: false },
+            { id: 85, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 85.- Indicar $\\log_2(xy)$ al resolver:\n$\\begin{cases} x\\log_2 y \\log_{1/2} 2 = y\\sqrt{y}(1 - \\log_x 2) \\\\ \\log_y 2 \\log_{\\sqrt{2}} x = 1 \\end{cases}$", solution: "**Resp.- \\log_2(xy) = 25/9**", dominated: false, ankiDue: false },
+            { id: 86, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 86.- Indicar $10^x - 10^y$ al resolver:\n$\\begin{cases} 10^x + 10^y = p \\\\ x - y = \\log\\left(\\frac{p+q}{p-q}\\right) \\end{cases}$", solution: "**Resp.- 10^x - 10^y = q**", dominated: false, ankiDue: false },
+            { id: 87, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 87.- Dar el valor de $\\sqrt[y]{x^{21}}$ tras resolver el sistema correspondiente.", solution: "**Resp.- \\sqrt[y]{x^{21}} = 7**", dominated: false, ankiDue: false },
+            { id: 88, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 88.- Resolver:\n$\\begin{cases} \\log_{xy} 25 = \\log_x \\sqrt{5} \\\\ y^2 + 6x^3 = 91 \\end{cases}$", solution: "**Resp.- (x = 5; y = 25)**", dominated: false, ankiDue: false },
+            { id: 89, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 89.- Si $a > b > 1$, dar el valor de x en:\n$\\begin{cases} x = a^{\\log_a \\sqrt[x]{y}} \\\\ y = b^{\\log_b \\sqrt[y]{x}} \\end{cases}$", solution: "**Resp.- x = a^{\\sqrt[3]{\\log_a b}}**", dominated: false, ankiDue: false },
+            { id: 90, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 90.- Indicar $L = \\frac{1}{\\sqrt[x]{y}} + \\sqrt{\\frac{x}{y}}$ al resolver:\n$\\begin{cases} \\log_3(\\log_2 y) = 1 + \\log_3(\\log_2 x) \\\\ (x+y)^2 - (x-y)^2 = 324 \\end{cases}$", solution: "**Resp.- L = 2/3**", dominated: false, ankiDue: false },
+            { id: 91, subject: "Logaritmos", chapter: "Problemas Propuestos", type: "propuestos", text: "Problema 91.- Si $x < y$, resolver el sistema:\n$\\begin{cases} \\log_3(x^3+y^3) - \\log_3(x+y) = 1 \\\\ \\frac{x^4+y^4}{x^2+y^2} = \\frac{17}{5} \\end{cases}$", solution: "**Resp.- Pares de soluciones algebraicas**", dominated: false, ankiDue: false }
+        ];
+
+        // Lógica de Estado y Renderizado con Sincronización Automática
+        let savedQuestions = JSON.parse(localStorage.getItem('logaritmos_questions'));
+        let questions = defaultQuestions;
+        if (savedQuestions && Array.isArray(savedQuestions)) {
+            const existingIds = new Set(savedQuestions.map(q => q.id));
+            const newItems = defaultQuestions.filter(q => !existingIds.has(q.id));
+            questions = [...savedQuestions, ...newItems];
+        }
+
+        let currentSubject = "Logaritmos";
+        let currentChapter = "all";
+        let currentSubfilter = "all";
+        let searchQuery = "";
+
+        function saveState() {
+            localStorage.setItem('logaritmos_questions', JSON.stringify(questions));
+            updateCounters();
+        }
+
+        function updateCounters() {
+            document.getElementById('cnt-all').innerText = questions.length;
+            const dueCount = questions.filter(q => q.ankiDue).length;
+            document.getElementById('anki-due-badge').innerText = dueCount;
+            
+            const dominatedCount = questions.filter(q => q.dominated).length;
+            const globalProgress = Math.round((dominatedCount / questions.length) * 100) || 0;
+            document.getElementById('global-progress-txt').innerText = globalProgress + '%';
+            document.getElementById('global-progress-bar').style.width = globalProgress + '%';
+
+            // Sidebar chapters list inside Logaritmos folder
+            const chaptersMap = new Set();
+            questions.forEach(q => chaptersMap.add(q.chapter));
+
+            const subList = document.getElementById('subjects-list');
+            subList.innerHTML = `
+                <button onclick="filterByChapter('all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${currentChapter === 'all' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                    <span>Carpeta: Logaritmos</span>
+                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-900 rounded-full">${questions.length}</span>
+                </button>
+            `;
+            Array.from(chaptersMap).forEach(ch => {
+                const chCount = questions.filter(item => item.chapter === ch).length;
+                subList.innerHTML += `
+                    <button onclick="filterByChapter('${ch}')" class="w-full text-left pl-4 pr-3 py-1.5 rounded-xl text-xs ${currentChapter === ch ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700'} flex items-center justify-between mt-1">
+                        <span class="truncate">${ch}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 bg-slate-950/70 rounded-full ml-1">${chCount}</span>
+                    </button>
+                `;
+            });
+        }
+
+        window.filterByChapter = function(ch) {
+            currentChapter = ch;
+            document.getElementById('breadcrumb-chapter').innerText = ch === 'all' ? 'Todos los Ejercicios (75)' : ch;
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            updateCounters();
+            renderExercises();
+        }
+
+        function renderExercises() {
+            const listContainer = document.getElementById('exercises-list');
+            let filtered = questions.filter(q => {
+                if(currentChapter !== 'all' && q.chapter !== currentChapter) return false;
+                if(currentSubfilter === 'resueltos' && q.type !== 'resueltos') return false;
+                if(currentSubfilter === 'propuestos' && q.type !== 'propuestos') return false;
+                if(currentSubfilter === 'dominados' && !q.dominated) return false;
+                if(currentSubfilter === 'anki-due' && !q.ankiDue) return false;
+                if(searchQuery && !q.text.toLowerCase().includes(searchQuery.toLowerCase()) && !q.solution.toLowerCase().includes(searchQuery.toLowerCase()) && !q.id.toString().includes(searchQuery)) return false;
+                return true;
+            });
+
+            if(filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center text-slate-400">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl mb-2 text-amber-400"></i>
+                        <p class="text-sm font-medium">No se encontraron ejercicios con los filtros seleccionados.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(q => {
+                let badgeStyle = 'bg-blue-950 text-blue-300 border border-blue-800';
+                if (q.type === 'propuestos') badgeStyle = 'bg-purple-950 text-purple-300 border border-purple-800';
+
+                return `
+                <div class="bg-slate-900 border ${q.dominated ? 'border-emerald-800/60' : 'border-slate-800'} rounded-2xl p-5 shadow-md flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-cyan-400 font-mono font-bold text-xs rounded-full">Problema ${q.id}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${badgeStyle}">${q.chapter.toUpperCase()}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAnki(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.ankiDue ? 'bg-amber-950/60 border-amber-800 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar para repaso Anki">
+                                <i class="fa-solid fa-brain"></i> ${q.ankiDue ? 'Repasar' : 'Repasado'}
+                            </button>
+                            <button onclick="toggleDominated(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.dominated ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar como dominado">
+                                <i class="fa-solid fa-check"></i> ${q.dominated ? 'Dominado' : 'Marcar Dominado'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-200 whitespace-pre-line font-medium leading-relaxed">
+                        ${q.text}
+                    </div>
+
+                    <div>
+                        <button onclick="toggleSolution(${q.id})" id="btn-sol-${q.id}" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Ver Solución Detallada
+                        </button>
+                        <div id="sol-${q.id}" class="solution-accordion mt-3 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 whitespace-pre-line leading-relaxed">
+                            ${q.solution.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-400 text-sm">$1</strong>')}
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        window.toggleSolution = function(id) {
+            const solEl = document.getElementById(`sol-${id}`);
+            const btnEl = document.getElementById(`btn-sol-${id}`);
+            solEl.classList.toggle('open');
+            const isOpen = solEl.classList.contains('open');
+            btnEl.innerHTML = isOpen ? `<i class="fa-solid fa-eye-slash"></i> Ocultar Solución` : `<i class="fa-solid fa-eye"></i> Ver Solución Detallada`;
+        }
+
+        window.toggleDominated = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.dominated = !q.dominated;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        window.toggleAnki = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.ankiDue = !q.ankiDue;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        // Eventos generales
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+        document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Modales
+        const modalFormulas = document.getElementById('modal-formulas');
+        document.getElementById('btn-open-formulas').addEventListener('click', () => modalFormulas.classList.remove('hidden'));
+        document.getElementById('btn-close-formulas').addEventListener('click', () => modalFormulas.classList.add('hidden'));
+
+        const modalCreator = document.getElementById('modal-creator');
+        document.getElementById('btn-open-creator').addEventListener('click', () => modalCreator.classList.remove('hidden'));
+        document.getElementById('btn-close-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+        document.getElementById('btn-cancel-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+
+        const modalBackup = document.getElementById('modal-backup');
+        document.getElementById('btn-open-backup').addEventListener('click', () => modalBackup.classList.remove('hidden'));
+        document.getElementById('btn-close-backup').addEventListener('click', () => modalBackup.classList.add('hidden'));
+
+        // Agregar pregunta
+        document.getElementById('form-add-question').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newQ = {
+                id: Date.now(),
+                subject: "Logaritmos",
+                chapter: document.getElementById('new-q-type').value === 'resueltos' ? 'Problemas Resueltos' : 'Problemas Propuestos',
+                type: document.getElementById('new-q-type').value,
+                text: document.getElementById('new-q-text').value,
+                solution: document.getElementById('new-q-solution').value,
+                dominated: false,
+                ankiDue: true
+            };
+            questions.unshift(newQ);
+            saveState();
+            modalCreator.classList.add('hidden');
+            renderExercises();
+            e.target.reset();
+        });
+
+        // Búsqueda y Filtros
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderExercises();
+        });
+
+        document.querySelectorAll('.subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.subfilter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-cyan-600', 'text-white');
+                currentSubfilter = btn.getAttribute('data-type');
+                renderExercises();
+            });
+        });
+
+        document.getElementById('btn-review-anki').addEventListener('click', () => {
+            currentSubfilter = 'anki-due';
+            document.querySelectorAll('.subfilter-btn').forEach(b => {
+                b.classList.remove('bg-cyan-600', 'text-white');
+                b.classList.add('bg-slate-800', 'text-slate-300');
+                if(b.getAttribute('data-type') === 'anki-due') {
+                    b.classList.remove('bg-slate-800', 'text-slate-300');
+                    b.classList.add('bg-cyan-600', 'text-white');
+                }
+            });
+            renderExercises();
+        });
+
+        document.getElementById('btn-reveal-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.add('open'));
+        });
+        document.getElementById('btn-hide-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.remove('open'));
+        });
+
+        // Exportar / Importar / Sincronizar
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "banco_logaritmos_75.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+            const fileReader = new FileReader();
+            if(e.target.files[0]) {
+                fileReader.readAsText(e.target.files[0], "UTF-8");
+                fileReader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        if(Array.isArray(imported)) {
+                            questions = imported;
+                            saveState();
+                            renderExercises();
+                            modalBackup.classList.add('hidden');
+                            alert("¡Base de datos importada con éxito!");
+                        }
+                    } catch(err) {
+                        alert("El archivo JSON no es válido.");
+                    }
+                };
+            }
+        });
+
+        document.getElementById('btn-reset-db').addEventListener('click', () => {
+            if(confirm("¿Deseas restablecer y sincronizar los 75 ejercicios oficiales de logaritmos?")) {
+                localStorage.removeItem('logaritmos_questions');
+                questions = [...defaultQuestions];
+                saveState();
+                renderExercises();
+                modalBackup.classList.add('hidden');
+            }
+        });
+
+        // Inicialización
+        saveState();
+        renderExercises();
+    </script>
+</body>
+</html>

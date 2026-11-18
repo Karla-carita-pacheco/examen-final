@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas Universitario Interactivo - QMC 101</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax para LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .mjx-chtml { font-size: 1.05em !important; color: #38bdf8 !important; }
+        .dark .mjx-chtml { color: #38bdf8 !important; }
+        .light .mjx-chtml { color: #0284c7 !important; }
+        .solution-accordion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+        }
+        .solution-accordion.open {
+            max-height: 4000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col gap-3">
+            <nav class="w-full">
+                <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <li><a href="nombres.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">nombres comunes</a></li>
+                    <li><a href="analisis.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">analisis dimencional</a></li>
+                    <li><a href="vectorespp.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicios propuestos</a></li>
+                    <li><a href="vectoresrr.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicos resueltos</a></li>
+                    <li><a href="exponentes.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">exponentes</a></li>
+                    <li><a href="radicales.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">radicales</a></li>
+                    <li><a href="factorisacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">factorisacion</a></li>
+                    <li><a href="simplificacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">sinplificar</a></li>
+                    <li><a href="productos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">productos notables</a></li>
+                    <li><a href="ecuaciones.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">ecuaciones</a></li>
+                    <li><a href="logaritmos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">logaritmos</a></li>
+                    <li><a href="index.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">inicio</a></li>
+                </ul>
+            </nav>
+
+            <div class="w-full flex items-center justify-between gap-4 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <button id="btn-toggle-sidebar" class="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                                EduVault <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400">QMC-101</span>
+                            </h1>
+                            <p class="text-xs text-slate-400 hidden sm:block">Banco de Preguntas Interactivas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button id="btn-theme-toggle" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Cambiar tema">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <button id="btn-open-formulas" class="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-cyan-300 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-square-root-variable text-sm"></i>
+                        <span class="hidden md:inline">Fórmulas & Constantes</span>
+                    </button>
+
+                    <button id="btn-open-creator" class="px-3.5 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span class="hidden sm:inline">Agregar Pregunta</span>
+                    </button>
+
+                    <button id="btn-open-backup" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Exportar/Importar Base de Datos">
+                        <i class="fa-solid fa-file-import"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="flex-grow max-w-7xl w-full mx-auto flex gap-6 px-4 py-6">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 dark:bg-slate-950 border-r border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:border-r-0 lg:bg-transparent flex flex-col gap-5 transition-transform duration-300">
+            <div class="flex items-center justify-between lg:hidden pb-3 border-b border-slate-800">
+                <span class="font-bold text-sm text-slate-300">Materias & Capítulos</span>
+                <button id="btn-close-sidebar" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Carpetas de Materias</span>
+                    <span id="subject-count-badge" class="text-xs text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded-full border border-cyan-800">0</span>
+                </div>
+                <div id="subjects-list" class="space-y-1.5 overflow-y-auto max-h-[calc(100vh-280px)] pr-1"></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                <button id="btn-review-anki" class="w-full py-2 px-3 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/80 text-amber-300 text-xs font-semibold rounded-xl flex items-center justify-between transition-all">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-brain"></i> Repasos Pendientes (Anki)
+                    </span>
+                    <span id="anki-due-badge" class="px-2 py-0.5 bg-amber-500 text-slate-950 font-bold rounded-full text-[10px]">0</span>
+                </button>
+            </div>
+
+            <div class="mt-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-400 font-medium">Avance Global</span>
+                    <span id="global-progress-txt" class="font-bold text-cyan-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-grow w-full max-w-full min-w-0 flex flex-col gap-5">
+            <section class="bg-slate-900/80 dark:bg-slate-900/50 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                        <span id="breadcrumb-subject" class="text-cyan-400 font-semibold">Todas las Materias</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span id="breadcrumb-chapter">Todos los Capítulos</span>
+                    </div>
+                    <h2 id="active-title" class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-cyan-400"></i>
+                        <span>Banco de Preguntas (QMC-101)</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                    <button id="btn-reveal-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Revelar Todo
+                    </button>
+                    <button id="btn-hide-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye-slash"></i> Ocultar Todo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <section class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" placeholder="Buscar pregunta, fórmula o número..." 
+                        class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-xl text-xs text-slate-100 placeholder-slate-400 outline-none transition-all">
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 text-xs" id="subfilter-tabs">
+                    <button data-type="all" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-cyan-600 text-white transition-all whitespace-nowrap">
+                        Todos (<span id="cnt-all">0</span>)
+                    </button>
+                    <button data-type="ejemplos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Ejemplos Resueltos
+                    </button>
+                    <button data-type="propuestos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Propuestos
+                    </button>
+                    <button data-type="dominados" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-check text-emerald-400"></i> Dominados
+                    </button>
+                    <button data-type="anki-due" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-brain text-amber-400"></i> Por Repasar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de Preguntas -->
+            <section id="exercises-list" class="space-y-4"></section>
+        </main>
+    </div>
+
+    <!-- MODAL FÓRMULAS -->
+    <div id="modal-formulas" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-cyan-400"></i> Banco de Fórmulas y Constantes - Productos Notables & Newton
+                </h3>
+                <button id="btn-close-formulas" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-6 text-xs">
+                <div>
+                    <h4 class="font-bold text-cyan-400 text-sm mb-3 flex items-center gap-2 border-b border-slate-800 pb-1">
+                        <i class="fa-solid fa-atom"></i> Fórmulas Clave
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Término General ($t_{k+1}$)</span>
+                            <span class="text-cyan-400 font-mono">$t_{k+1} = C_k^n a^{n-k} b^k$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Suma de Coeficientes</span>
+                            <span class="text-cyan-400 font-mono">Evaluar con variables iguales a 1</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Identidades Condicionales</span>
+                            <span class="text-cyan-400 font-mono">Si $a+b+c=0 \implies a^3+b^3+c^3 = 3abc$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AGREGAR PREGUNTA -->
+    <div id="modal-creator" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i> Agregar Nueva Pregunta
+                </h3>
+                <button id="btn-close-creator" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="form-add-question" class="p-5 space-y-4 text-xs">
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Materia</label>
+                    <input type="text" id="new-q-subject" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="Álgebra Preuniversitaria">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Capítulo / Carpeta</label>
+                    <input type="text" id="new-q-chapter" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="productos notables">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Tipo de Pregunta</label>
+                    <select id="new-q-type" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500">
+                        <option value="ejemplos">Ejemplo Resuelto</option>
+                        <option value="propuestos">Problema Propuesto</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Enunciado (Soporta LaTeX $...$)</label>
+                    <textarea id="new-q-text" rows="3" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Ejemplo..."></textarea>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Solución / Procedimiento (Soporta LaTeX $$...$$)</label>
+                    <textarea id="new-q-solution" rows="4" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Solución paso a paso..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btn-cancel-creator" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-medium">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold">Guardar Pregunta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORT/EXPORT -->
+    <div id="modal-backup" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-database text-cyan-400"></i> Gestión de Base de Datos
+                </h3>
+                <button id="btn-close-backup" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-slate-400">Exporta tus avances y banco de preguntas a un archivo `.json` o importa uno guardado previamente.</p>
+                <div class="flex flex-col gap-2">
+                    <button id="btn-export-json" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 font-bold rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Exportar JSON
+                    </button>
+                    <label class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i> Importar JSON
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                    </label>
+                    <button id="btn-reset-db" class="w-full py-2.5 bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800 text-rose-300 font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-rotate-left"></i> Restaurar los 41 Ejercicios Originales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script>
+        // Limpiar claves antiguas
+        localStorage.removeItem('qmc101_questions');
+        localStorage.removeItem('qmc101_questions_clean');
+
+        const STORAGE_KEY = 'qmc101_productos_notables_41';
+
+        const defaultQuestions = [
+            // --- PROBLEMAS RESUELTOS (1 al 21) ---
+            {
+                id: 1,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 1. (1er Ex. 9-2008)\nHalle el cuarto término de:\n$$\\left(\\frac{x}{2} - \\frac{2}{x}\\right)^{6}$$",
+                solution: "Usamos la fórmula del término general $t_{k+1} = C_k^n a^{n-k} b^k$:\n$$t_4 = t_{3+1} = C_3^6 \\left(\\frac{x}{2}\\right)^{6-3}\\left(-\\frac{2}{x}\\right)^3$$\n$$t_4 = \\frac{6!}{3!3!} \\left(\\frac{x^3}{8}\\right)\\left(-\\frac{8}{x^3}\\right) = -20$$\n**Respuesta: $t_4 = -20$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 2,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 2. (1er Ex. 9-2008)\nEl desarrollo del binomio:\n$$\\left(\\frac{1}{x} + \\frac{y}{x^2}\\right)^{134}$$\nTiene:",
+                solution: "El desarrollo de $(x+y)^n$ tiene exactamente $n+1$ términos.\nEn este caso: $n = 134 \\implies 134 + 1 = 135$ términos.\n**Respuesta: 135 términos**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 3,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 3. (1er Ex. 9-2008)\na) Si el desarrollo del binomio de Newton tiene dos términos centrales, entonces el número de términos será par o impar?\nb) En el binomio $(a+b)^n$ la sumatoria de los coeficientes será igual a:",
+                solution: "a) Si existen dos términos centrales, el número total de términos es par, lo cual corresponde a un **exponente impar**.\nb) La suma de los coeficientes de un binomio se obtiene evaluando sus variables con valor 1: **$2^n$**.",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 4,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 4. (1er Ex. I-2008)\nEn el binomio $\\left[3x + \\frac{1}{x}\\right]^n$ si existen 2 términos centrales, el valor de $n$ será:",
+                solution: "Para que existan 2 términos centrales en el desarrollo de un binomio, el número de términos debe ser par, lo que implica que el exponente **$n$ debe ser impar**.",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 5,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 5. (1er Ex. I-2009)\nIndicar el valor de $p$ en: $(x^5 + y^p)^{30}$ si el término 16 contiene a $x^{75}y^{60}$.",
+                solution: "Planteamos el término 16 ($t_{16} = t_{15+1}$):\n$$t_{16} = C_{15}^{30} (x^5)^{30-15} (y^p)^{15} = C_{15}^{30} x^{75} y^{15p}$$\nPor condición del problema, igualamos los exponentes de $y$:\n$$15p = 60 \\implies \\mathbf{p = 4}$$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 6,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 6. (1er Ex. I-2009)\nHallar el quinto término de: $\\left(\\sqrt[4]{x} - \\frac{1}{\\sqrt{x}}\\right)^{8}$.",
+                solution: "Calculamos el quinto término ($t_5 = t_{4+1}$):\n$$t_5 = C_4^8 (x^{1/4})^{8-4} \\left(-\\frac{1}{x^{1/2}}\\right)^4 = \\frac{8!}{4!4!} x \\cdot \\frac{1}{x^2}$$\n$$t_5 = \\frac{8 \\cdot 7 \\cdot 6 \\cdot 5}{4 \\cdot 3 \\cdot 2 \\cdot 1} \\cdot \\frac{1}{x} = \\mathbf{\\frac{70}{x}}$$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 7,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 7. (1er Ex. 9-2009)\nHallar el término independiente de $x$ en el desarrollo de: $\\left(\\sqrt{x} + \\frac{1}{3x^2}\\right)^{10}$.",
+                solution: "Expresamos como potencias: $(x^{1/2} + \\frac{1}{3}x^{-2})^{10}$. El término general es:\n$$t_{k+1} = C_k^{10} (x^{1/2})^{10-k} \\left(\\frac{1}{3}x^{-2}\\right)^k = \\frac{C_k^{10}}{3^k} x^{5 - \\frac{5k}{2}}$$\nPara que sea independiente de $x$, el exponente debe ser cero:\n$$5 - \\frac{5k}{2} = 0 \\implies k = 2$$\nCalculando $t_3$:\n$$t_3 = \\frac{C_2^{10}}{3^2} x^0 = \\frac{1}{9} \\cdot \\frac{10!}{8!2!} = \\mathbf{5}$$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 8,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 8. (1er Ex. I-2008)\nHallar el quinto término de: $\\left(\\sqrt[4]{x} - \\frac{1}{\\sqrt{x}}\\right)^{8}$.",
+                solution: "Desarrollando de forma similar al problema 6:\n$$t_5 = C_4^8 (x^{1/4})^4 \\left(\\frac{1}{x^{1/2}}\\right)^4 = 70 x \\left(\\frac{1}{x^2}\\right) = \\mathbf{\\frac{70}{x}}$$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 9,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 9.\nEl exponente de un binomio excede en 3 al de otro. Determinar estos exponentes sabiendo que la suma de los coeficientes de ambos binomios es 144.",
+                solution: "Sean los binomios $(x+y)^a$ y $(x+y)^b$ con $a = b+3$. La suma de coeficientes es $2^a + 2^b = 144$. Sustituyendo $a$:\n$$2^{b+3} + 2^b = 144 \\implies 8(2^b) + 2^b = 144 \\implies 9(2^b) = 144$$\n$$2^b = 16 = 2^4 \\implies \\mathbf{b = 4}, \\quad \\mathbf{a = 7}$$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 10,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 10. (1er Ex. I-2008)\n¿Cuántos términos debe poseer el binomio \\left(\\frac{x}{y^8} + \\frac{y^2}{\\sqrt[4]{x^{n-4}}}\\right)^n, si en el desarrollo existe un término independiente de x e y?",
+                solution: "El término general es:\n$$t_{k+1} = C_k^n \\left(\\frac{x}{y^8}\\right)^{n-k} \\left(\\frac{y^2}{x^{(n-4)/4}}\\right)^k = C_k^n x^{n - k - \\frac{(n-4)k}{4}} y^{2k - 8(n-k)}$$\nIgualando los exponentes a 0 para que sea independiente de $x$ e $y$:\n1) $\\frac{4n - nk}{4} = 0 \\implies n(4-k) = 0$\n2) $10k - 8n = 0 \\implies 5k = 4n \\implies n = \\frac{5}{4}k$\nReemplazando en (1) se obtiene $k=4$ y $n=5$.\nEl número de términos es $n+1 = 5+1 = \\mathbf{6}$.",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 11,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 11. (1er Ex. 9-2009)\nDel siguiente binomio, hallar el coeficiente del término independiente: \\left(\\frac{a^2}{2b^3} + \\frac{4b^2}{a^4}\\right)^6",
+                solution: "Planteando el término general y agrupando exponentes para $a$ y $b$, se llega a que las condiciones para anular las variables dan valores de $k$ incompatibles ($k=2$ y $k=18/5$).\n**Respuesta: No existe término independiente**.",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 12,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 12.\nHalle $n$, si los coeficientes de los términos quinto, sexto y séptimo del desarrollo del binomio $(1+x)^n$ forman una progresión aritmética.",
+                solution: "Aplicando la propiedad de la progresión aritmética para los coeficientes $C_4^n, C_5^n, C_6^n$ e igualando razones:\n$$2 C_5^n = C_4^n + C_6^n$$\nSimplificando y resolviendo la ecuación de segundo grado resultante se obtiene:\n**Respuesta: $n = 7$ o $n = 14$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 13,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 13.\nDeterminar el lugar que ocupa el término en $a$ del desarrollo del binomio: $\\left(\\frac{3}{4}\\sqrt[3]{a^2} + \\frac{2}{3}\\sqrt{a}\\right)^{12}$ cuyo exponente de $a$ es 7.",
+                solution: "Expresando sin radicales: $(\\frac{3}{4}a^{2/3} + \\frac{2}{3}a^{1/2})^{12}$. El exponente combinado de $a$ en el término $t_{k+1}$ es $8 - \\frac{2k}{3} + \\frac{k}{2} = 8 - \\frac{k}{6}$.\nIgualando al exponente dado (7):\n$$8 - \\frac{k}{6} = 7 \\implies \\frac{k}{6} = 1 \\implies k = 6$$\nEl término es $t_{6+1} = t_7$.\n**Respuesta: Ocupa el 7mo lugar**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 14,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 14.\nHallar para qué valores de $x$, la diferencia entre los términos cuarto y sexto en el desarrollo del binomio $\\left(\\frac{\\sqrt{2^x}}{\\sqrt[16]{8}} + \\frac{\\sqrt[16]{32}}{\\sqrt{2^x}}\\right)^m$ es igual a 56, sabiendo que $m$ es menor que el coeficiente binómico del tercer término en 20 unidades.",
+                solution: "De la condición $m = C_2^m - 20$, resolvemos y obtenemos $m = 8$.\nEvaluando $t_4 - t_6 = 56$, tras simplificar potencias de base 2 se llega a la ecuación exponencial:\n$$2^x - 2^{1-x} = 1 \\implies (2^x)^2 - 2^x - 2 = 0 \\implies x = 1$$\n**Respuesta: $x = 1$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 15,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 15. (1er Ex. 9-2008)\n¿Cuál será la diferencia entre el término central del binomio $(x+a)^n$ y el término central del binomio $(x-a)^n$?",
+                solution: "Para que exista un único término central, $n$ debe ser par. En $(x+a)^n$ todos los términos son positivos, mientras que en $(x-a)^n$ los signos son alternados. Para $n$ par, el término central en ambos desarrollos es positivo e idéntico en valor absoluto, por lo que su diferencia es **0**.",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 16,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 16. (1er Ex. 9-2015)\nHallar el término central del desarrollo de: $\\left(x^{-2}\\sqrt[3]{x} - \\sqrt{\\frac{x^{-2}}{\\sqrt{x}}}\\right)^m$ sabiendo que el coeficiente del quinto término es al coeficiente del tercero como 14 a 3.",
+                solution: "Simplificando el binomio a $(x^{-5/6} - x^{-5/4})^m$ y usando la relación $\\frac{C_4^m}{C_2^m} = \\frac{14}{3}$, se obtiene $m = 10$.\nEl término central para $n=10$ ocupa la posición sexta ($t_6 = t_{5+1}$):\n**Respuesta: $t_c = -252$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 17,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 17. (1er Ex. 9-2015)\nHallar el lugar que ocupa el término del desarrollo del binomio $\\left(\\sqrt[3]{\\frac{a}{\\sqrt{b}}} + \\sqrt{\\frac{b}{\\sqrt[3]{a}}}\\right)^{21}$ que contiene a $a$ y $b$ elevados a la misma potencia.",
+                solution: "Igualando los exponentes de $a$ y $b$ en el término general del binomio expresado con exponentes fraccionarios:\n$$7 - \\frac{k}{3} - \\frac{k}{6} = \\frac{k}{2} - \\frac{7}{2} + \\frac{k}{6} \\implies k = 9$$\nEl término es $t_{9+1} = t_{10}$.\n**Respuesta: Ocupa el 10mo lugar**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 18,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 18.\nSi $\\begin{cases} a+b+c=1 \\\\ abc=0 \\end{cases}$, halle el valor de: $E = \\frac{a^2+b^2+c^2}{2} - \\frac{a^3+b^3+c^3}{3}$.",
+                solution: "Utilizando las identidades de productos notables para $a^2+b^2+c^2$ y $a^3+b^3+c^3$, y sabiendo que $abc=0$:\n$$E = \\frac{1 - 2(ab+ac+bc)}{2} - \\frac{1 - 3(ab+ac+bc)}{3}$$\n$$E = \\frac{1}{2} - (ab+ac+bc) - \\frac{1}{3} + (ab+ac+bc) = \\frac{1}{2} - \\frac{1}{3} = \\mathbf{\\frac{1}{6}}$$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 19,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 19.\nSi $\\sqrt[3]{a} + \\sqrt[3]{b} + \\sqrt[3]{c} = 0$, halle el valor de: $M = \\frac{a^3+b^3+c^3-27abc}{(a+b)(a+c)(b+c)}$.",
+                solution: "Haciendo un cambio de variable $a=x^3, b=y^3, c=z^3$, se tiene $x+y+z=0$. Por identidades condicionales, $x^9+y^9+z^9 - 27x^3y^3z^3 = -3(x^3+y^3)(x^3+z^3)(y^3+z^3)$. Sustituyendo en $M$:\n**Respuesta: $M = -3$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 20,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 20.\nSi $\\begin{cases} a+b+c=4 \\\\ a^2+b^2+c^2=6 \\\\ a^3+b^3+c^3=10 \\end{cases}$, halle el valor de: $F = \\frac{a^4+b^4+c^4}{4}$.",
+                solution: "Elevando y combinando las condiciones dadas se encuentra que $ab+ac+bc=5$, $abc=2$ y posteriormente $a^4+b^4+c^4 = 18$. Por lo tanto:\n$$F = \\frac{18}{4} = \\mathbf{\\frac{9}{2}}$$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 21,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "ejemplos",
+                text: "Problema 21.\nSi $\\begin{cases} a+b+c=0 \\\\ ab+ac+bc=1 \\end{cases}$, halle el valor de: $H = \\frac{a^5+b^5+c^5}{abc}$.",
+                solution: "Por identidades condicionales, si $a+b+c=0$, se cumple que $a^5+b^5+c^5 = -5abc(ab+ac+bc)$. Sustituyendo el valor dado:\n$$H = \\frac{-5abc(1)}{abc} = \\mathbf{-5}$$",
+                dominated: false,
+                ankiDue: true
+            },
+            // --- PROBLEMAS PROPUESTOS (22 al 41) ---
+            {
+                id: 22,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 22.\nSimplificar la expresión:\n$$(y^2-y+1)^3 - (y^2+y-1)^3 + 2(y-1)^3 + 6y^5$$",
+                solution: "**Respuesta: $6y^4$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 23,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 23.\nSimplificar la expresión:\n$$(x+y-z)(x+y) + (x-y+z)(x+z) + (y+z-x)(y+z) - 2(x^2+y^2)$$",
+                solution: "**Respuesta: $2z^2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 24,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 24.\nSi $\\begin{cases} P = (x-y)^2 + (y-z)^2 + (z-x)^2 \\\\ Q = x(y-x) + y(z-y) + z(x-z) \\end{cases}$, evaluar: $P+2Q$",
+                solution: "**Respuesta: 0**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 25,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 25.\nSimplificar la expresión:\n$$(x+y-z)(x+y) + (x-y+z)(x+z) + (y+z-x)(y+z) - 2(x^2+y^2)$$",
+                solution: "**Respuesta: $2z^2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 26,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 26.\nHalle el valor de $F = \\frac{7a+3b}{a+4b}$, si $\\frac{(a+b)^4 - (a-b)^4}{(a^2+b^2)^2 - (a^2-b^2)^2} = 4$",
+                solution: "**Respuesta: $F = 2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 27,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 27.\nSi $\\begin{cases} a+b=6 \\\\ ab=3 \\end{cases}$, hallar el valor de: $M = a + a^2 + a^3 + b + b^2 + b^3$",
+                solution: "**Respuesta: 198**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 28,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 28.\nSi $\\begin{cases} a+b+c=4 \\\\ ab+bc+ac=3 \\\\ abc=2 \\end{cases}$, hallar el valor de: $(a+b)(a+c)(b+c)$",
+                solution: "**Respuesta: 10**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 29,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 29.\nSi $x + x^{-1} = 3$, calcular el valor de: $E = x^2 + x^{-2} + x^3 + x^{-3}$",
+                solution: "**Respuesta: 25**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 30,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 30.\nA partir de $\\frac{x}{yz} + \\frac{y}{xz} + \\frac{z}{xy} = 4$, calcule el valor de:\n$$E = \\frac{x(x+yz) + y(y+xz) + z(z+xy)}{x(x-yz) + y(y-xz) + z(z-xy)}$$",
+                solution: "**Respuesta: 7**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 31,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 31.\nSi se sabe que $\\frac{a^2}{b} - \\frac{b^2}{a} = 3(a-b)$, halle el valor de: $L = \\frac{4(a^8+b^8)}{(a^2b^2)^2}$",
+                solution: "**Respuesta: 8**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 32,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 32.\nSi $ab=1$, calcular el valor de: $T = a\\sqrt{\\frac{b^2+1}{a^2+1}} + b\\sqrt{\\frac{a^2+1}{b^2+1}}$",
+                solution: "**Respuesta: 2**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 33,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 33.\nSi se sabe que $(a-b) = (b-c) = \\sqrt{3}$, halle el valor numérico de la expresión:\n$$N = \\frac{(a-b)^2 + (b-c)^2 + (a-c)^2}{12}$$",
+                solution: "**Respuesta: $3/2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 34,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 34.\nTras simplificar la expresión, hallar el término del desarrollo que no contiene a $a$:\n$$\\left(\\frac{a+1}{a^{5/3}-a^{1/3}+1} - \\frac{a-1}{a-a^{1/2}}\\right)^{10}$$",
+                solution: "**Respuesta: 210**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 35,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 35.\nHallar el término décimo tercero del desarrollo de $(9x - \\frac{1}{\\sqrt{3x}})^m$, si el coeficiente del tercer término es 105.",
+                solution: "**Respuesta: $\\frac{455}{x^3}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 36,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 36.\nHallar $x$ en la expresión $(\\sqrt[4]{2} + \\frac{1}{\\sqrt[4]{3}})^x$ sabiendo que en el desarrollo la relación entre el séptimo término contado desde el principio y el séptimo desde el final vale $\\frac{1}{6}$.",
+                solution: "**Respuesta: $x = 9$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 37,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 37.\nEn el desarrollo de $(x^2 + \\frac{a}{x})^m$, los coeficientes de los términos 4to y 13avo son iguales. Hallar el término que no contiene $x$.",
+                solution: "**Respuesta: 140**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 38,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 38.\n¿Para qué valores de $n$, los coeficientes de los términos segundo, tercero y cuarto del desarrollo de $(1+x)^n$ forman una progresión aritmética?",
+                solution: "**Respuesta: $n = 7$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 39,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 39.\nDeterminar para qué valor de $x$ el cuarto término del desarrollo de $(\\sqrt{2^{x-1}} + \\frac{1}{\\sqrt[3]{2^x}})^m$ es 20 veces mayor que el exponente del binomio, sabiendo que el coeficiente binómico del cuarto término es 5 veces mayor que el del segundo.",
+                solution: "**Respuesta: $x = 4$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 40,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 40.\nLos términos de lugares séptimo y noveno en el desarrollo de $(\\frac{\\sqrt{13}}{2}x + y^2)^n$ tienen coeficientes iguales. Determine el valor de $n$.",
+                solution: "**Respuesta: $n = 20$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 41,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "productos notables",
+                type: "propuestos",
+                text: "Problema 41.\nEn el desarrollo del binomio $(x^a + y^b)^c$, se tienen los términos $dx^{12}y^{10}$ y $dx^{15}y^8$ incluidos. Calcular el valor de $a+b+c+d$.",
+                solution: "**Respuesta: 3003**",
+                dominated: false,
+                ankiDue: true
+            }
+        ];
+
+        let savedQuestions = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        let questions = (Array.isArray(savedQuestions) && savedQuestions.length > 0) ? savedQuestions : JSON.parse(JSON.stringify(defaultQuestions));
+
+        let currentSubject = "all";
+        let currentChapter = "all";
+        let currentSubfilter = "all";
+        let searchQuery = "";
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+            updateCounters();
+        }
+
+        function updateCounters() {
+            document.getElementById('cnt-all').innerText = questions.length;
+            const dueCount = questions.filter(q => q.ankiDue).length;
+            document.getElementById('anki-due-badge').innerText = dueCount;
+            
+            const dominatedCount = questions.filter(q => q.dominated).length;
+            const globalProgress = Math.round((dominatedCount / questions.length) * 100) || 0;
+            document.getElementById('global-progress-txt').innerText = globalProgress + '%';
+            document.getElementById('global-progress-bar').style.width = globalProgress + '%';
+        }
+
+        function renderSubjects() {
+            const subjectsMap = {};
+            questions.forEach(q => {
+                if(!subjectsMap[q.subject]) subjectsMap[q.subject] = new Set();
+                subjectsMap[q.subject].add(q.chapter);
+            });
+            document.getElementById('subject-count-badge').innerText = Object.keys(subjectsMap).length;
+
+            const subList = document.getElementById('subjects-list');
+            subList.innerHTML = `
+                <button onclick="filterBySubject('all', 'all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${currentSubject === 'all' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                    <span>Todas las Materias</span>
+                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-900 rounded-full">${questions.length}</span>
+                </button>
+            `;
+            for(let subj in subjectsMap) {
+                subList.innerHTML += `
+                    <div class="space-y-1">
+                        <div class="text-[11px] font-bold text-slate-400 px-2 pt-2">${subj}</div>
+                        ${Array.from(subjectsMap[subj]).map(ch => {
+                            const chCount = questions.filter(item => item.subject === subj && item.chapter === ch).length;
+                            return `
+                            <button onclick="filterBySubject('${subj}', '${ch}')" class="w-full text-left pl-4 pr-3 py-1.5 rounded-xl text-xs ${currentSubject === subj && currentChapter === ch ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                                <span class="truncate">${ch}</span>
+                                <span class="text-[10px] px-1.5 py-0.2 bg-slate-950/70 rounded-full ml-1">${chCount}</span>
+                            </button>
+                        `}).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        window.filterBySubject = function(subj, ch) {
+            currentSubject = subj;
+            currentChapter = ch;
+            document.getElementById('breadcrumb-subject').innerText = subj === 'all' ? 'Todas las Materias' : subj;
+            document.getElementById('breadcrumb-chapter').innerText = ch === 'all' ? 'Todos los Capítulos' : ch;
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            updateCounters();
+            renderExercises();
+        }
+
+        function renderExercises() {
+            renderSubjects();
+            const listContainer = document.getElementById('exercises-list');
+            let filtered = questions.filter(q => {
+                if(currentSubject !== 'all' && q.subject !== currentSubject) return false;
+                if(currentChapter !== 'all' && q.chapter !== currentChapter) return false;
+                if(currentSubfilter === 'ejemplos' && q.type !== 'ejemplos') return false;
+                if(currentSubfilter === 'propuestos' && q.type !== 'propuestos') return false;
+                if(currentSubfilter === 'dominados' && !q.dominated) return false;
+                if(currentSubfilter === 'anki-due' && !q.ankiDue) return false;
+                if(searchQuery && !q.text.toLowerCase().includes(searchQuery.toLowerCase()) && !q.solution.toLowerCase().includes(searchQuery.toLowerCase()) && !q.id.toString().includes(searchQuery)) return false;
+                return true;
+            });
+
+            if(filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center text-slate-400">
+                        <i class="fa-solid fa-folder-open text-2xl mb-2 text-cyan-400"></i>
+                        <p class="text-sm font-medium">No hay preguntas registradas en esta vista. Usa el botón "Agregar Pregunta" o revisa tus filtros.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(q => {
+                let badgeStyle = 'bg-purple-950 text-purple-300 border border-purple-800';
+                if (q.type === 'ejemplos') badgeStyle = 'bg-blue-950 text-blue-300 border border-blue-800';
+
+                return `
+                <div class="bg-slate-900 border ${q.dominated ? 'border-emerald-800/60' : 'border-slate-800'} rounded-2xl p-5 shadow-md flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-cyan-400 font-mono font-bold text-xs rounded-full">#${q.id}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${badgeStyle}">${q.chapter.toUpperCase()}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAnki(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.ankiDue ? 'bg-amber-950/60 border-amber-800 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar para repaso Anki">
+                                <i class="fa-solid fa-brain"></i> ${q.ankiDue ? 'Repasar' : 'Repasado'}
+                            </button>
+                            <button onclick="toggleDominated(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.dominated ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar como dominado">
+                                <i class="fa-solid fa-check"></i> ${q.dominated ? 'Dominado' : 'Marcar Dominado'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-200 whitespace-pre-line font-medium leading-relaxed">
+                        ${q.text}
+                    </div>
+
+                    <div>
+                        <button onclick="toggleSolution(${q.id})" id="btn-sol-${q.id}" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución
+                        </button>
+                        <div id="sol-${q.id}" class="solution-accordion mt-3 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 whitespace-pre-line leading-relaxed">
+                            ${q.solution.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-400 text-sm">$1</strong>')}
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        window.toggleSolution = function(id) {
+            const solEl = document.getElementById(`sol-${id}`);
+            const btnEl = document.getElementById(`btn-sol-${id}`);
+            solEl.classList.toggle('open');
+            const isOpen = solEl.classList.contains('open');
+            btnEl.innerHTML = isOpen ? `<i class="fa-solid fa-eye-slash"></i> Ocultar Solución` : `<i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución`;
+        }
+
+        window.toggleDominated = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.dominated = !q.dominated;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        window.toggleAnki = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.ankiDue = !q.ankiDue;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        // Eventos generales
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+        document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Modales
+        const modalFormulas = document.getElementById('modal-formulas');
+        document.getElementById('btn-open-formulas').addEventListener('click', () => modalFormulas.classList.remove('hidden'));
+        document.getElementById('btn-close-formulas').addEventListener('click', () => modalFormulas.classList.add('hidden'));
+
+        const modalCreator = document.getElementById('modal-creator');
+        document.getElementById('btn-open-creator').addEventListener('click', () => modalCreator.classList.remove('hidden'));
+        document.getElementById('btn-close-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+        document.getElementById('btn-cancel-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+
+        const modalBackup = document.getElementById('modal-backup');
+        document.getElementById('btn-open-backup').addEventListener('click', () => modalBackup.classList.remove('hidden'));
+        document.getElementById('btn-close-backup').addEventListener('click', () => modalBackup.classList.add('hidden'));
+
+        // Agregar pregunta
+        document.getElementById('form-add-question').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newQ = {
+                id: questions.length + 1,
+                subject: document.getElementById('new-q-subject').value,
+                chapter: document.getElementById('new-q-chapter').value,
+                type: document.getElementById('new-q-type').value,
+                text: document.getElementById('new-q-text').value,
+                solution: document.getElementById('new-q-solution').value,
+                dominated: false,
+                ankiDue: true
+            };
+            questions.push(newQ);
+            saveState();
+            modalCreator.classList.add('hidden');
+            renderExercises();
+            e.target.reset();
+        });
+
+        // Búsqueda y Filtros
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderExercises();
+        });
+
+        document.querySelectorAll('.subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.subfilter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-cyan-600', 'text-white');
+                currentSubfilter = btn.getAttribute('data-type');
+                renderExercises();
+            });
+        });
+
+        document.getElementById('btn-review-anki').addEventListener('click', () => {
+            currentSubfilter = 'anki-due';
+            document.querySelectorAll('.subfilter-btn').forEach(b => {
+                b.classList.remove('bg-cyan-600', 'text-white');
+                b.classList.add('bg-slate-800', 'text-slate-300');
+                if(b.getAttribute('data-type') === 'anki-due') {
+                    b.classList.remove('bg-slate-800', 'text-slate-300');
+                    b.classList.add('bg-cyan-600', 'text-white');
+                }
+            });
+            renderExercises();
+        });
+
+        document.getElementById('btn-reveal-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.add('open'));
+        });
+        document.getElementById('btn-hide-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.remove('open'));
+        });
+
+        // Exportar / Importar / Restaurar
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "productos_notables_41.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+            const fileReader = new FileReader();
+            if(e.target.files[0]) {
+                fileReader.readAsText(e.target.files[0], "UTF-8");
+                fileReader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        if(Array.isArray(imported)) {
+                            questions = imported;
+                            saveState();
+                            renderExercises();
+                            modalBackup.classList.add('hidden');
+                            alert("¡Base de datos importada con éxito!");
+                        }
+                    } catch(err) {
+                        alert("El archivo JSON no es válido.");
+                    }
+                };
+            }
+        });
+
+        document.getElementById('btn-reset-db').addEventListener('click', () => {
+            if(confirm("¿Deseas restaurar únicamente los 41 ejercicios de Productos Notables?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                questions = JSON.parse(JSON.stringify(defaultQuestions));
+                saveState();
+                renderExercises();
+                modalBackup.classList.add('hidden');
+            }
+        });
+
+        // Inicialización
+        saveState();
+        renderExercises();
+    </script>
+</body>
+</html>

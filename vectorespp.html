@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problemas Propuestos de Vectores (1 al 77) - Leyva Naveros</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131a2a;
+            --border-color: #23304a;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --sol-bg: #070a12;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .container { max-width: 1050px; margin: 0 auto; }
+        header h1 { font-size: 1.9rem; color: var(--accent); margin-bottom: 8px; }
+        header p { color: var(--text-muted); font-size: 1rem; }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .controls input {
+            flex: 1;
+            min-width: 240px;
+            padding: 11px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+        .controls input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .filter-pill:hover {
+            border-color: var(--accent);
+        }
+        .filter-pill.active-all {
+            background: #0891b2;
+            border-color: #06b6d4;
+            color: #ffffff;
+        }
+        .filter-pill.active-hechos {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            color: #34d399;
+        }
+        .filter-pill.active-repasos {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #0b0f19;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--accent-hover); color: #fff; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        .exercise-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            transition: border-color 0.2s ease;
+        }
+        .exercise-card.status-hecho {
+            border-left: 4px solid #10b981;
+        }
+        .exercise-card.status-repaso {
+            border-left: 4px solid #f59e0b;
+        }
+        .ex-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .ex-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ex-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ex-badge {
+            background: #1e293b;
+            color: var(--accent);
+            border: 1px solid #334155;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+        .ex-page-ref {
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .action-pill {
+            padding: 5px 14px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #94a3b8;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .action-pill:hover {
+            border-color: #64748b;
+            color: #f1f5f9;
+        }
+        .action-pill.repaso-active {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: #f59e0b;
+            color: #fbbf24;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+        }
+        .action-pill.hecho-active {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #10b981;
+            color: #34d399;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+        }
+        .ex-title { font-size: 1.08rem; color: #e2e8f0; overflow-x: auto; }
+        .toggle-btn {
+            margin-top: 14px;
+            background: #1e293b;
+            color: var(--accent);
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .toggle-btn:hover { background: #334155; }
+        .solution-box {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background: var(--sol-bg);
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        .solution-box.active { display: block; }
+        .sol-step { margin-bottom: 10px; }
+        .sol-result {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #23304a;
+            color: #34d399;
+            font-weight: 600;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .top-nav {
+            width: 100%;
+            margin-bottom: 22px;
+        }
+        .top-nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+        @media (max-width: 768px) {
+            .top-nav ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .top-nav li a {
+            display: block;
+            text-align: center;
+            padding: 8px 12px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.2s ease;
+        }
+        .top-nav li a:hover,
+        .top-nav li a.active-link {
+            background-color: #0891b2;
+            border-color: #06b6d4;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav class="top-nav">
+        <ul>
+            <li><a href="nombres.html">nombres comunes</a></li>
+            <li><a href="analisis.html">analisis dimencional</a></li>
+            <li><a href="vectorespp.html" class="active-link">vectores ejercicios propuestos</a></li>
+            <li><a href="vectoresrr.html">vectores ejercicos resueltos</a></li>
+            <li><a href="exponentes.html">exponentes</a></li>
+            <li><a href="radicales.html">radicales</a></li>
+            <li><a href="factorisacion.html">factorisacion</a></li>
+            <li><a href="simplificacion.html">sinplificar</a></li>
+            <li><a href="productos.html">productos notables</a></li>
+            <li><a href="ecuaciones.html">ecuaciones</a></li>
+            <li><a href="logaritmos.html">logaritmos</a></li>
+            <li><a href="index.html">inicio</a></li>
+        </ul>
+    </nav>
+    <header>
+        <h1>Problemas Propuestos de Vectores (1 al 77)</h1>
+        <p>Transcripción fiel al texto oficial de Física I — Lic. Humberto Leyva Naveros</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Buscar por número (ej: 1, 35, 77), página (ej: 80, 85) o tema..." onkeyup="applyFilters()">
+        <div class="filter-group">
+            <button id="btnFilterAll" class="filter-pill active-all" onclick="setFilterMode('all')">Todos (<span id="countAll">0</span>)</button>
+            <button id="btnFilterHechos" class="filter-pill" onclick="setFilterMode('hechos')"><span style="color:#10b981;">✓</span> Echos (<span id="countHechos">0</span>)</button>
+            <button id="btnFilterRepasos" class="filter-pill" onclick="setFilterMode('repasos')">🧠 Repasos (<span id="countRepasos">0</span>)</button>
+        </div>
+    </div>
+
+    <div id="exercisesContainer"></div>
+</div>
+
+<script>
+const ejercicios = [
+    {
+        "id": 1,
+        "pagina": "80",
+        "enunciado": "Considere un paralelogramo donde se dan los tres vértices \\(A = (0, 1, 1)\\), \\(B = (1, 0, 1)\\), \\(C = (1, 1, 0)\\).<br>a) Determine el cuarto vértice.<br>b) Determine el área del paralelogramo.<br>c) Determine las longitudes de las diagonales."
+    },
+    {
+        "id": 2,
+        "pagina": "80",
+        "enunciado": "Se dan los vectores \\(\\vec{P}\\) y \\(\\vec{Q}\\) que forman un ángulo agudo tal que \\(\\text{sen}\\,\\theta = \\frac{3}{5}\\). Si el módulo de \\(P = 16\\) y sabiendo que \\(\\vec{P}\\) es ortogonal a \\((\\vec{P} - \\vec{Q})\\). Hallar el módulo de \\(\\vec{Q}\\)."
+    },
+    {
+        "id": 3,
+        "pagina": "80",
+        "enunciado": "Hallar un vector de longitud 1 y perpendicular a \\(\\vec{A} = (1, 1, 1)\\) y \\(\\vec{B} = (2, 3, -1)\\)."
+    },
+    {
+        "id": 4,
+        "pagina": "80",
+        "enunciado": "Demostrar que: \\((\\vec{P} \\times \\vec{Q}) \\cdot (\\vec{R} \\times \\vec{S}) + (\\vec{Q} \\times \\vec{R}) \\cdot (\\vec{P} \\times \\vec{S}) + (\\vec{R} \\times \\vec{P}) \\cdot (\\vec{Q} \\times \\vec{S}) = 0\\).<br>Usar la relación: \\(\\vec{P} \\times (\\vec{Q} \\times \\vec{R}) = \\vec{Q}(\\vec{P} \\cdot \\vec{R}) - \\vec{R}(\\vec{P} \\cdot \\vec{Q})\\)."
+    },
+    {
+        "id": 5,
+        "pagina": "81",
+        "enunciado": "Dado los vectores \\(\\vec{A}\\) y \\(\\vec{B}\\) de la figura (con módulos \\(A = 6\\sqrt{3}\\) a \\(30^\\circ\\) sobre \\(+X\\) y \\(B = 9\\sqrt{3}\\) a \\(30^\\circ\\) sobre \\(-X\\)):<br>a) Hallar \\(\\vec{A} \\cdot \\vec{B}\\)<br>b) Hallar \\(\\vec{A} \\times \\vec{B}\\)"
+    },
+    {
+        "id": 6,
+        "pagina": "81",
+        "enunciado": "Dado los vectores \\(\\vec{P} = (2, -1, 1)\\), \\(\\vec{Q} = (-1, 2, 2)\\) y \\(\\vec{R} = (1, -2, a)\\). ¿Cuánto debe valer \\(a\\) para que los vectores sean coplanares?"
+    },
+    {
+        "id": 7,
+        "pagina": "81",
+        "enunciado": "Una caja tiene \\(16\\text{ cm}\\) de largo, \\(18\\text{ cm}\\) de ancho y \\(10\\text{ cm}\\) de alto. Encuentre la longitud de la diagonal de la caja y el ángulo que ésta forma con cada uno de los ejes."
+    },
+    {
+        "id": 8,
+        "pagina": "81",
+        "enunciado": "Simplificar: \\(\\hat{i} \\times (\\vec{A} \\times \\hat{i}) + \\hat{j} \\times (\\vec{A} \\times \\hat{j}) + \\hat{k} \\times (\\vec{A} \\times \\hat{k})\\)."
+    },
+    {
+        "id": 9,
+        "pagina": "81",
+        "enunciado": "Dos vectores \\(\\vec{P} = (2, -3, 6)\\), \\(\\vec{Q} = (-1, 2, -2)\\) están aplicados a un mismo punto. Hallar las coordenadas del punto \\(R\\) que tiene la dirección de la bisectriz del ángulo formado por los vectores \\(\\vec{P}\\) y \\(\\vec{Q}\\), si \\(R = 3\\sqrt{42}\\)."
+    },
+    {
+        "id": 10,
+        "pagina": "81",
+        "enunciado": "Si \\(\\vec{P} + \\vec{Q} + \\vec{R} = 0\\), demostrar que: \\(\\vec{P} \\times \\vec{Q} = \\vec{Q} \\times \\vec{R} = \\vec{R} \\times \\vec{P}\\)."
+    },
+    {
+        "id": 11,
+        "pagina": "82",
+        "enunciado": "Dado el paralelogramo \\(PQRS\\) donde \\(T\\) y \\(L\\) son los puntos medios de los lados \\(QR\\) y \\(SR\\) respectivamente. Demostrar que \\(PT\\) y \\(PL\\) dividen a la diagonal \\(SQ\\) en tres partes iguales mediante los puntos \\(M\\) y \\(N\\)."
+    },
+    {
+        "id": 12,
+        "pagina": "82",
+        "enunciado": "Simplificar: \\((\\vec{P} \\times \\vec{Q}) \\cdot [(\\vec{Q} \\times \\vec{R}) \\times (\\vec{R} \\times \\vec{P})]\\)."
+    },
+    {
+        "id": 13,
+        "pagina": "82",
+        "enunciado": "Demuestre las identidades:<br>a) \\((\\vec{a} \\times \\vec{b}) \\times \\vec{c} = (\\vec{a} \\cdot \\vec{c})\\vec{b} - (\\vec{b} \\cdot \\vec{c})\\vec{a}\\)<br>b) \\((\\vec{a} \\times \\vec{b}) \\times \\vec{c} = \\vec{a} \\times (\\vec{b} \\times \\vec{c})\\) (condición de asociatividad)<br>c) \\(|\\vec{a} \\times \\vec{b}|^2 = a^2 b^2 - (\\vec{a} \\cdot \\vec{b})^2\\)"
+    },
+    {
+        "id": 14,
+        "pagina": "82",
+        "enunciado": "Demostrar: \\((\\vec{P} \\times \\vec{Q}) \\cdot (\\vec{R} \\times \\vec{S}) = (\\vec{P} \\cdot \\vec{R})(\\vec{Q} \\cdot \\vec{S}) - (\\vec{P} \\cdot \\vec{S})(\\vec{Q} \\cdot \\vec{R})\\)."
+    },
+    {
+        "id": 15,
+        "pagina": "82",
+        "enunciado": "Hallar el área del triángulo cuyos vértices son los puntos \\(A = (2, -2, 3)\\), \\(B = (1, -2, -2)\\) y \\(C = (4, 2, -1)\\)."
+    },
+    {
+        "id": 16,
+        "pagina": "82",
+        "enunciado": "Demostrar que los vectores \\(\\vec{P} = (2, 8, 0)\\), \\(\\vec{Q} = (-2, 3, 8)\\) y \\(\\vec{R} = (0, 6, -4)\\) pueden ser los lados de un triángulo. Hallar las longitudes de las medianas del triángulo."
+    },
+    {
+        "id": 17,
+        "pagina": "82",
+        "enunciado": "Demostrar que las bisectrices de los ángulos de un triángulo se cortan en un punto y se llama incentro y corresponde al centro de la circunferencia inscrita al triángulo."
+    },
+    {
+        "id": 18,
+        "pagina": "83",
+        "enunciado": "Dos vectores \\(\\vec{A}\\) y \\(\\vec{B}\\) tienen magnitudes iguales de 10 unidades. Están orientados como se muestran en la figura (formando \\(60^\\circ\\) entre sí, con \\(\\vec{A}\\) sobre \\(+x\\)). Su suma es \\(\\vec{R} = \\vec{A} + \\vec{B}\\). Hallar:<br>a) Las componentes de \\(\\vec{R}\\)<br>b) El módulo de \\(\\vec{R}\\)<br>c) El ángulo que forma \\(\\vec{R}\\) con el eje de los \\(+x\\)."
+    },
+    {
+        "id": 19,
+        "pagina": "83",
+        "enunciado": "Dado los vectores \\(\\vec{P}\\) y \\(\\vec{Q}\\), que forman el ángulo \\(\\theta\\), demostrar: \\(\\text{tg}\\,\\phi = \\frac{Q\\,\\text{sen}\\,\\theta}{P + Q\\,\\cos\\theta}\\) donde \\(\\phi\\) es el ángulo entre la resultante y el vector \\(\\vec{P}\\)."
+    },
+    {
+        "id": 20,
+        "pagina": "83",
+        "enunciado": "Se pide demostrar que si el módulo de la suma y diferencia de dos vectores en el espacio son iguales, entonces los vectores en el espacio son perpendiculares. Hacer por componentes."
+    },
+    {
+        "id": 21,
+        "pagina": "83",
+        "enunciado": "Dado los vectores \\(\\vec{P}\\) y \\(\\vec{Q}\\): \\(\\vec{R} = m\\vec{P} + n\\vec{Q}\\) tal como se indica en la figura (\\(\\vec{P}\\) en \\(+X\\), \\(\\vec{Q}\\) en \\(+Y\\), \\(\\vec{R}\\) a \\(45^\\circ\\)). Si \\(P = 3\\), \\(Q = 5\\) y \\(R = 10\\). Hallar la relación: \\(\\frac{m}{n}\\)."
+    },
+    {
+        "id": 22,
+        "pagina": "84",
+        "enunciado": "Hallar el volumen del paralelepípedo cuyas aristas son: \\(\\vec{P} = (1, 2, -1)\\), \\(\\vec{Q} = (3, 4, -6)\\) y \\(\\vec{R} = (2, 1, -3)\\)."
+    },
+    {
+        "id": 23,
+        "pagina": "84",
+        "enunciado": "Demostrar que los vectores: \\(\\vec{a} = (1, -3, 2)\\) y \\(\\vec{b} = (-4, 12, -8)\\), son paralelos."
+    },
+    {
+        "id": 24,
+        "pagina": "84",
+        "enunciado": "Sean \\(PQRSTM\\) los vértices de un hexágono regular. Hallar la resultante de las fuerzas representadas por los vectores \\(\\overline{PQ}\\), \\(\\overline{PR}\\), \\(\\overline{PS}\\), \\(\\overline{PT}\\) y \\(\\overline{PM}\\)."
+    },
+    {
+        "id": 25,
+        "pagina": "84",
+        "enunciado": "Dados los vectores: \\(\\vec{a} = (2, 1, -3)\\) y \\(\\vec{b} = (1, 0, -2)\\), hállese un vector unitario que sea perpendicular a ambos."
+    },
+    {
+        "id": 26,
+        "pagina": "84",
+        "enunciado": "a) Hallar todos los puntos \\(D\\) que pueden ser el cuarto vértice del paralelogramo formado por los otros tres vértices \\(A = (1, 0, 1)\\), \\(B = (-1, 1, 1)\\) y \\(C = (2, -1, 2)\\).<br>b) También hallar el área del triángulo \\(ABC\\)."
+    },
+    {
+        "id": 27,
+        "pagina": "84",
+        "enunciado": "Si \\(\\vec{P} + \\vec{Q} + \\vec{R} = 0\\). Demostrar que: \\(\\vec{P} \\times \\vec{Q} + \\vec{Q} \\times \\vec{R} + \\vec{R} \\times \\vec{P} = 3\\vec{P} \\times \\vec{Q}\\)."
+    },
+    {
+        "id": 28,
+        "pagina": "84",
+        "enunciado": "Se conoce los cosenos directores de dos vectores cuyos valores son \\(a_1, a_2, a_3\\) y \\(b_1, b_2, b_3\\). Demostrar que el ángulo entre ellos es \\(\\theta\\) y se obtiene de la expresión \\(\\cos\\theta = a_1 b_1 + a_2 b_2 + a_3 b_3\\)."
+    },
+    {
+        "id": 29,
+        "pagina": "85",
+        "enunciado": "Los cables \\(A, B\\) y \\(C\\) mostrados en la figura (anclados a \\(6\\text{ m}\\) de altura y distancias horizontales de \\(4\\text{ m}\\), \\(8\\text{ m}\\) y \\(12\\text{ m}\\)) ayudan a soportar la columna de una estructura. Las magnitudes de las tensiones en los cables son iguales \\(|\\vec{F}_A| = |\\vec{F}_B| = |\\vec{F}_C|\\); se sabe además que la magnitud de la resultante es \\(200\\text{ kN}\\). Determine la magnitud de \\(\\vec{F}_A\\)."
+    },
+    {
+        "id": 30,
+        "pagina": "85",
+        "enunciado": "Las cuatro fuerzas concurrentes mostradas en la figura (\\(\\vec{F}_B\\) a \\(70^\\circ\\) sobre \\(-x\\), \\(\\vec{F}_C\\) a \\(30^\\circ\\) sobre \\(+x\\), \\(\\vec{F}_D\\) a \\(20^\\circ\\) bajo \\(+x\\), \\(\\vec{F}_A\\) a \\(\\alpha\\) bajo \\(-x\\)) tienen una resultante igual a cero. Si \\(|\\vec{F}_B| = 800\\text{ N}\\), \\(|\\vec{F}_C| = 1000\\text{ N}\\) y \\(|\\vec{F}_D| = 800\\text{ N}\\), determine la magnitud de \\(\\vec{F}_A\\) y el ángulo \\(\\alpha\\)."
+    },
+    {
+        "id": 31,
+        "pagina": "85",
+        "enunciado": "Dado el vector \\(\\vec{A}\\) y el escalar \\(m\\), hallar el valor de \\(\\vec{B}\\), tal que \\(\\vec{A} \\cdot \\vec{B} = m\\)."
+    },
+    {
+        "id": 32,
+        "pagina": "85",
+        "enunciado": "Dados los vectores \\(\\vec{A} = (-1, 1, 2)\\), \\(\\vec{B} = (1, 3, 4)\\), \\(\\vec{C} = (1, 1, 1)\\) y \\(\\vec{P} = (1, -5, 1)\\). Hallar los valores de \\(m, n\\) y \\(r\\) para que \\(m\\vec{A} - n\\vec{B} + r\\vec{C} = \\vec{P}\\)."
+    },
+    {
+        "id": 33,
+        "pagina": "85",
+        "enunciado": "Dados los vértices de un triángulo \\(A = (1, 1, 1)\\), \\(B = (1, -1, 1)\\) y \\(C = (-2, 1, -1)\\). Hallar el ángulo que hacen los vectores \\(\\overline{AB}\\) y \\(\\overline{AC}\\)."
+    },
+    {
+        "id": 34,
+        "pagina": "85 - 86",
+        "enunciado": "Dado el vector \\(\\vec{A} = (2, -1, -4)\\). Hallar el vector \\(\\vec{P}\\) cuyo sentido es opuesto al vector \\(\\vec{A}\\) y su módulo es la cuarta parte de \\(\\vec{A}\\)."
+    },
+    {
+        "id": 35,
+        "pagina": "86",
+        "enunciado": "Desde una determinada posición en un camino, una persona observa la parte más alta de una torre de alta tensión con un ángulo de elevación de \\(25^\\circ\\). Si avanza \\(45\\text{ m}\\) en línea recta hacia la base de la torre, divisa la parte más alta con un ángulo de elevación de \\(55^\\circ\\). Considerando que la vista del observador está a \\(1.7\\text{ m}\\). Determine la altura \\(h\\) de la torre."
+    },
+    {
+        "id": 36,
+        "pagina": "86",
+        "enunciado": "¿Para qué valores de \\(m \\in \\mathbb{R}\\), el vector \\(\\left[m, -m, \\frac{1}{4}(m - 1)\\right]\\) es unitario?"
+    },
+    {
+        "id": 37,
+        "pagina": "86",
+        "enunciado": "Hallar el vector unitario que une el origen con el punto medio del segmento \\(\\overline{AB}\\), donde \\(\\vec{A} = (4, -1, 1)\\) y \\(\\vec{B} = (2, 1, 1)\\)."
+    },
+    {
+        "id": 38,
+        "pagina": "86",
+        "enunciado": "Demostrar que un vector cualquiera \\(\\vec{A}\\) en el espacio se puede expresar \\(\\vec{A} = (\\vec{A} \\cdot \\hat{i}, \\vec{A} \\cdot \\hat{j}, \\vec{A} \\cdot \\hat{k})\\)."
+    },
+    {
+        "id": 39,
+        "pagina": "86",
+        "enunciado": "Si \\(\\vec{A}\\) es un vector en el plano y \\(\\hat{\\mu}\\), un vector unitario cualquiera, demostrar que el vector \\(\\vec{A}\\) se puede expresar \\(\\vec{A} = (\\vec{A} \\cdot \\hat{\\mu}, |\\vec{A} \\times \\hat{\\mu}|)\\)."
+    },
+    {
+        "id": 40,
+        "pagina": "86",
+        "enunciado": "Demostrar usando componentes: \\(\\vec{P} \\times (\\vec{Q} \\times \\vec{R}) = \\vec{Q}(\\vec{P} \\cdot \\vec{R}) - \\vec{R}(\\vec{P} \\cdot \\vec{Q})\\)."
+    },
+    {
+        "id": 41,
+        "pagina": "87",
+        "enunciado": "Demostrar que un vector unitario cualquiera \\(\\hat{Q}\\) en el espacio se puede expresar: \\(\\hat{Q} = (\\cos\\alpha, \\cos\\beta, \\cos\\gamma)\\) donde \\(\\alpha, \\beta\\) y \\(\\gamma\\) son los ángulos que hace el vector \\(\\vec{A}\\) con los ejes \\(x, y\\) y \\(z\\)."
+    },
+    {
+        "id": 42,
+        "pagina": "87",
+        "enunciado": "¿Cuáles son los valores de \\(m\\) y \\(n\\) para que \\(\\vec{A} = (m, -2n, 1)\\) y \\(\\vec{B} = (n, -m, 3)\\) sean perpendiculares, si el módulo de \\(A = 3\\)?"
+    },
+    {
+        "id": 43,
+        "pagina": "87",
+        "enunciado": "Demostrar que los vectores: \\(\\vec{A} = 3\\hat{i} + \\hat{j} - 2\\hat{k}\\), \\(\\vec{B} = -\\hat{i} + 3\\hat{j} + 4\\hat{k}\\), \\(\\vec{C} = 4\\hat{i} - 2\\hat{j} - 6\\hat{k}\\) pueden ser los lados de un triángulo y hallar las longitudes de las medianas de dicho triángulo."
+    },
+    {
+        "id": 44,
+        "pagina": "87",
+        "enunciado": "Dados los vectores \\(\\vec{P}, \\vec{Q}, \\vec{R}\\) y \\(\\vec{S}\\), que cumplen la condición \\(\\vec{P} \\times \\vec{Q} = \\vec{R} \\times \\vec{S}\\) y \\(\\vec{P} \\times \\vec{R} = \\vec{Q} \\times \\vec{S}\\). Demostrar que el vector \\(\\vec{P} - \\vec{S}\\) es paralelo al vector \\(\\vec{Q} - \\vec{R}\\)."
+    },
+    {
+        "id": 45,
+        "pagina": "87",
+        "enunciado": "Si el módulo de la suma de dos vectores \\(\\vec{A}\\) y \\(\\vec{B}\\) es 8 y los módulos de \\(A = 5\\) y \\(B = 10\\). Hallar el módulo de la diferencia de los vectores."
+    },
+    {
+        "id": 46,
+        "pagina": "88",
+        "enunciado": "Las magnitudes de las fuerzas que actúan sobre el soporte de la figura son \\(|\\vec{F}_1| = |\\vec{F}_2| = 100\\text{ N}\\) (formando un ángulo \\(\\alpha\\) entre ellas). El soporte fallará si la magnitud de la fuerza resultante que actúa sobre él excede \\(150\\text{ N}\\). Determine el intervalo de valores aceptables para el ángulo \\(\\alpha\\)."
+    },
+    {
+        "id": 47,
+        "pagina": "88",
+        "enunciado": "Si el módulo de la suma de los vectores es \\(\\sqrt{10}\\) y \\(A = \\sqrt{3}\\), \\(B = 3\\). Hallar el producto escalar \\(\\vec{A} \\cdot \\vec{B}\\)."
+    },
+    {
+        "id": 48,
+        "pagina": "88",
+        "enunciado": "Demostrar que la mínima distancia de un punto \\(P_1(x_1, y_1, z_1)\\) al plano cuya ecuación cartesiana es \\(Ax + By + Cz + D = 0\\) es:<br>\\(d_{\\min} = \\frac{A(x_1 - x) + B(y_1 - y) + C(z_1 - z)}{\\sqrt{A^2 + B^2 + C^2}}\\), donde \\(P(x, y, z)\\) es un punto del plano."
+    },
+    {
+        "id": 49,
+        "pagina": "88",
+        "enunciado": "Si el módulo de un vector es \\(A = 2\\) y el otro es de doble magnitud \\(B = 2A\\), y el ángulo que forman dichos vectores es \\(120^\\circ\\). Hallar el módulo de la suma de los vectores."
+    },
+    {
+        "id": 50,
+        "pagina": "88",
+        "enunciado": "Dado los vectores \\(\\vec{A} = (1, 1, 1)\\), \\(\\vec{B} = (-1, -a, a)\\) y \\(\\vec{C} = (a, 1, -a)\\). ¿Cuál es el valor de \\(a\\) para que el volumen definido por los tres vectores sea igual a 7?"
+    },
+    {
+        "id": 51,
+        "pagina": "88",
+        "enunciado": "Dado los vectores \\(\\vec{A} = (1, -2, 2)\\) y \\(\\vec{B} = (-2, 2, 3)\\). Hallar la proyección vectorial de \\(\\vec{B}\\) sobre \\(\\vec{A}\\)."
+    },
+    {
+        "id": 52,
+        "pagina": "89",
+        "enunciado": "Demostrar que: \\(\\vec{A} = 2\\hat{i} - 2\\hat{j} + \\hat{k}\\); \\(\\vec{B} = \\hat{i} + 2\\hat{j} + 2\\hat{k}\\); \\(\\vec{C} = 2\\hat{i} + \\hat{j} - 2\\hat{k}\\) son vectores mutuamente perpendiculares."
+    },
+    {
+        "id": 53,
+        "pagina": "89",
+        "enunciado": "Si \\(\\vec{P} \\cdot \\vec{Q} = 20\\) y \\(P = 3\\), \\(Q = 10\\). Hallar \\(|\\vec{P} \\times \\vec{Q}|\\)."
+    },
+    {
+        "id": 54,
+        "pagina": "89",
+        "enunciado": "La torre de \\(70\\text{ m}\\) de altura que se muestra en la figura está soportada por tres cables que ejercen sobre ella las fuerzas \\(\\vec{F}_{AB}\\), \\(\\vec{F}_{AC}\\) y \\(\\vec{F}_{AD}\\). La magnitud de cada una de esas fuerzas es de \\(2\\text{ kN}\\). Exprese vectorialmente la fuerza resultante ejercida por los cables sobre la torre. Las coordenadas de los apoyos son \\(C = (40, -40)\\), \\(B = (0, 40)\\) y \\(D = (-60, -60)\\)."
+    },
+    {
+        "id": 55,
+        "pagina": "89",
+        "enunciado": "Si \\(\\vec{B}\\) es paralelo a \\(\\vec{C}\\) y \\(\\vec{B} \\cdot (\\vec{A} \\times \\vec{C}) = 0\\) entonces demostrar que \\(\\vec{C}\\) es perpendicular a \\((\\vec{A} \\times \\vec{B})\\)."
+    },
+    {
+        "id": 56,
+        "pagina": "89",
+        "enunciado": "Si \\(ABCD\\) es un cuadrilátero cualquiera, \\(P\\) y \\(Q\\) son los puntos medios de sus diagonales \\(AC\\) y \\(BD\\) y \\(M\\) es el punto medio de \\(PQ\\). Demostrar:<br>a) \\(\\overline{AB} + \\overline{AD} + \\overline{CB} + \\overline{CD} = 4\\overline{PQ}\\)<br>b) \\(\\overline{OA} + \\overline{OB} + \\overline{OC} + \\overline{OD} = 4\\overline{OM}\\), donde \\(O\\) es un punto arbitrario."
+    },
+    {
+        "id": 57,
+        "pagina": "89",
+        "enunciado": "Se tiene un vector \\(\\vec{P}\\), cuya tercera componente es 2, si \\(\\vec{P}\\) es perpendicular a \\((1, -2, 1)\\) y \\((-1, 1, -2)\\). Hallar el vector \\(\\vec{P}\\)."
+    },
+    {
+        "id": 58,
+        "pagina": "90",
+        "enunciado": "Dado el paralelepípedo de base rectangular situado en el plano \\(zy\\) (\\(\\vec{A}\\) a \\(30^\\circ\\) de \\(+Y\\), \\(\\vec{B}\\) a \\(60^\\circ\\) de \\(-Y\\)), su altura a lo largo del eje \\(X\\) de longitud 10 (\\(\\vec{C}\\)). Hallar el volumen del mismo. [Sugerencia: hallar \\((\\vec{A} \\cdot \\vec{B} \\times \\vec{C})\\) con \\(A = 4\\), \\(B = 3\\)]."
+    },
+    {
+        "id": 59,
+        "pagina": "90",
+        "enunciado": "Si el vector \\(\\vec{R}\\) es paralelo al vector \\(\\vec{P}\\) y \\(\\text{Proy}_{\\vec{P}}\\,\\vec{Q} = 1\\), sabiendo \\(Q = 2\\), \\(P = 6\\) y \\(R = 8\\). Hallar \\(\\vec{Q} \\cdot (\\vec{P} \\times \\vec{R})\\) o \\(\\vec{Q} \\cdot (\\vec{P} \\cdot \\vec{R})\\)."
+    },
+    {
+        "id": 60,
+        "pagina": "90",
+        "enunciado": "Si \\(\\vec{A}\\) es un vector constante y \\(\\vec{r}\\) es el vector que va del origen al punto \\((x, y, z)\\), demuestre que \\((\\vec{r} - \\vec{A}) \\cdot \\vec{A} = 0\\) es la ecuación de un plano."
+    },
+    {
+        "id": 61,
+        "pagina": "90",
+        "enunciado": "Considerando los mismos vectores del ejercicio anterior, demuestre que \\((\\vec{r} - \\vec{A}) \\cdot \\vec{r} = 0\\), es ecuación de la esfera."
+    },
+    {
+        "id": 62,
+        "pagina": "90",
+        "enunciado": "Se dan los vectores en el espacio \\(\\vec{A} = (1, 1, 1)\\), \\(\\vec{B} = (1, -1, 1)\\) y \\(\\vec{C} = (-2, 1, -2)\\). Hallar:<br>a) \\(\\overline{AB} \\cdot \\overline{BC}\\)<br>b) \\(\\overline{AC} \\times (\\overline{AB} - \\overline{BC})\\)<br>c) El vector unitario perpendicular al plano que pasa por los puntos \\(A, B\\) y \\(C\\)<br>d) El ángulo que hace el vector unitario de la pregunta (c) con el vector \\(\\vec{D} = (0, 1, 1)\\)."
+    },
+    {
+        "id": 63,
+        "pagina": "91",
+        "enunciado": "Las diagonales de un paralelogramo son: \\(\\vec{A} = 3\\hat{i} - 4\\hat{j} - \\hat{k}\\) y \\(\\vec{B} = 2\\hat{i} + 3\\hat{j} - 6\\hat{k}\\). Demostrar que dicho paralelogramo es un rombo y hallar sus ángulos y la longitud de sus lados."
+    },
+    {
+        "id": 64,
+        "pagina": "91",
+        "enunciado": "Si \\(\\vec{A} + \\vec{B} + \\vec{C} = 0\\) y \\(A = 3\\), \\(B = 5\\), \\(C = 7\\). Hallar el ángulo que forman \\(\\vec{A}\\) y \\(\\vec{B}\\)."
+    },
+    {
+        "id": 65,
+        "pagina": "91",
+        "enunciado": "Determine el área de un triángulo en función solamente de sus lados \\(a, b\\) y \\(c\\)."
+    },
+    {
+        "id": 66,
+        "pagina": "91",
+        "enunciado": "Si \\(\\vec{B}\\), \\(\\vec{C}\\), \\(\\vec{D}\\), determinan un plano, hallar la distancia de \\(\\vec{A}\\) a este plano."
+    },
+    {
+        "id": 67,
+        "pagina": "91",
+        "enunciado": "Demostrar vectorialmente que la suma de los cuadrados de las diagonales de un paralelogramo es igual a la suma de los cuadrados de sus cuatro lados."
+    },
+    {
+        "id": 68,
+        "pagina": "91",
+        "enunciado": "Una persona se encuentra en la mitad de la distancia \\(x\\) que separa dos edificios y observa la parte más alta de éstos con ángulos de elevación de \\(30^\\circ\\) y \\(60^\\circ\\) respectivamente. Demuestre que las alturas de los edificios están en la relación \\(1 : 3\\)."
+    },
+    {
+        "id": 69,
+        "pagina": "91",
+        "enunciado": "Demostrar vectorialmente, que el baricentro, circuncentro y ortocentro de un triángulo son colineales. (Sugerencia: usar el concepto de vectores paralelos)."
+    },
+    {
+        "id": 70,
+        "pagina": "91",
+        "enunciado": "Demostrar \\((\\vec{A} \\times \\vec{B}) \\times \\vec{A} \\cdot \\vec{A} = 0\\), para todo \\(\\vec{A}\\) y \\(\\vec{B}\\) en tres dimensiones."
+    },
+    {
+        "id": 71,
+        "pagina": "91 - 92",
+        "enunciado": "Si los números \\(a, b, c\\) y \\(d\\) son diferentes de cero y \\(a\\overline{OA} + b\\overline{OB} + c\\overline{OC} + d\\overline{OD} = 0\\) y \\(a + b + c + d = 0\\). Demostrar que los puntos \\(A, B, C\\) y \\(D\\) se encuentran en un plano. [Sugerencia: usar \\(a + b = -(c + d)\\) y el problema 39]."
+    },
+    {
+        "id": 72,
+        "pagina": "92",
+        "enunciado": "Sea la recta \\(x = 2t + 1\\), \\(y = -t + 2\\), \\(z = 3t - 1\\); siendo \\(t\\) un parámetro. Determine su distancia al origen."
+    },
+    {
+        "id": 73,
+        "pagina": "92",
+        "enunciado": "Demostrar que la distancia mínima del punto \\(P(x_1, y_1, z_1)\\) a la recta \\(Ax + By + D = 0\\) en el plano \\(xy\\) es: \\(d = \\frac{|Ax_1 + By_1 + D|}{\\sqrt{A^2 + B^2}}\\).<br>(Ojo: la demostración viene de determinar la distancia a un punto cualquiera de la recta, la distancia mínima es cuando la proyección sobre la recta es cero, o sea haciendo \\(\\text{sen}\\,\\theta = 0\\). Completar la operación)."
+    },
+    {
+        "id": 74,
+        "pagina": "92",
+        "enunciado": "Se dan los vectores del origen a los puntos \\(A, B, C, D\\): \\(\\vec{A} = \\hat{i} + \\hat{j} + \\hat{k}\\), \\(\\vec{B} = 2\\hat{i} + 3\\hat{j}\\), \\(\\vec{C} = 3\\hat{i} + 5\\hat{j} - 2\\hat{k}\\) y \\(\\vec{D} = \\hat{k} - \\hat{j}\\). Demuestre que \\(\\overline{AB} \\parallel \\overline{CD}\\)."
+    },
+    {
+        "id": 75,
+        "pagina": "92",
+        "enunciado": "Dado un vector \\(\\vec{B} = (1, -2, 2)\\). Hallar el vector \\(\\vec{A}\\), tal que sea paralelo a \\(\\vec{B}\\) y de módulo 9."
+    },
+    {
+        "id": 76,
+        "pagina": "92",
+        "enunciado": "Hallar la proyección del vector \\(4\\hat{i} - 3\\hat{j} + \\hat{k}\\) sobre la recta que pasa por los puntos \\((2, 3, -1)\\) y \\((-2, -4, 3)\\)."
+    },
+    {
+        "id": 77,
+        "pagina": "92",
+        "enunciado": "Dos lados en un triángulo son los vectores: \\(\\vec{A} = 3\\hat{i} + 6\\hat{j} - 2\\hat{k}\\) y \\(\\vec{B} = 4\\hat{i} - \\hat{j} + 3\\hat{k}\\). Hallar los ángulos del triángulo."
+    }
+];
+
+const STORAGE_KEY = 'progreso_vectores_propuestos_v1';
+let currentFilter = 'all';
+
+function loadProgress() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+                hechos: Array.isArray(parsed.hechos) ? parsed.hechos : [],
+                repasos: Array.isArray(parsed.repasos) ? parsed.repasos : []
+            };
+        }
+    } catch (e) {
+        console.error('Error leyendo progreso:', e);
+    }
+    return { hechos: [], repasos: [] };
+}
+
+function saveProgress(state) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+        console.error('Error guardando progreso:', e);
+    }
+}
+
+let progressState = loadProgress();
+
+function updateCounters() {
+    document.getElementById('countAll').textContent = ejercicios.length;
+    document.getElementById('countHechos').textContent = progressState.hechos.length;
+    document.getElementById('countRepasos').textContent = progressState.repasos.length;
+}
+
+function setFilterMode(mode) {
+    currentFilter = mode;
+    const btnAll = document.getElementById('btnFilterAll');
+    const btnHechos = document.getElementById('btnFilterHechos');
+    const btnRepasos = document.getElementById('btnFilterRepasos');
+
+    btnAll.className = 'filter-pill' + (mode === 'all' ? ' active-all' : '');
+    btnHechos.className = 'filter-pill' + (mode === 'hechos' ? ' active-hechos' : '');
+    btnRepasos.className = 'filter-pill' + (mode === 'repasos' ? ' active-repasos' : '');
+
+    applyFilters();
+}
+
+function toggleHecho(id) {
+    const idx = progressState.hechos.indexOf(id);
+    if (idx === -1) {
+        progressState.hechos.push(id);
+        // Si estaba en repasos, lo quitamos automáticamente al marcarlo como echo
+        const rIdx = progressState.repasos.indexOf(id);
+        if (rIdx !== -1) progressState.repasos.splice(rIdx, 1);
+    } else {
+        progressState.hechos.splice(idx, 1);
+    }
+    saveProgress(progressState);
+    updateCounters();
+    applyFilters();
+}
+
+function toggleRepaso(id) {
+    const idx = progressState.repasos.indexOf(id);
+    if (idx === -1) {
+        progressState.repasos.push(id);
+        // Si estaba en echos, lo quitamos al mandarlo a repasos
+        const hIdx = progressState.hechos.indexOf(id);
+        if (hIdx !== -1) progressState.hechos.splice(hIdx, 1);
+    } else {
+        progressState.repasos.splice(idx, 1);
+    }
+    saveProgress(progressState);
+    updateCounters();
+    applyFilters();
+}
+
+function renderExercises(list) {
+    const container = document.getElementById('exercisesContainer');
+    container.innerHTML = '';
+
+    if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">No hay ejercicios en esta sección todavía.</div>';
+        return;
+    }
+
+    list.forEach(ex => {
+        const isHecho = progressState.hechos.includes(ex.id);
+        const isRepaso = progressState.repasos.includes(ex.id);
+
+        const card = document.createElement('div');
+        card.className = 'exercise-card' + (isHecho ? ' status-hecho' : (isRepaso ? ' status-repaso' : ''));
+        card.innerHTML = `
+            <div class="ex-header">
+                <div class="ex-meta-left">
+                    <span class="ex-badge">#${ex.id}</span>
+                    <span class="ex-page-ref">📖 Pág. libro: ${ex.pagina}</span>
+                </div>
+                <div class="ex-actions-right">
+                    <button class="action-pill ${isRepaso ? 'repaso-active' : ''}" onclick="toggleRepaso(${ex.id})">
+                        🧠 ${isRepaso ? 'En Repasos' : 'Repasos'}
+                    </button>
+                    <button class="action-pill ${isHecho ? 'hecho-active' : ''}" onclick="toggleHecho(${ex.id})">
+                        ✓ ${isHecho ? 'Echo' : 'Echos'}
+                    </button>
+                </div>
+            </div>
+            <div class="ex-title">${ex.enunciado}</div>
+        `;
+        container.appendChild(card);
+    });
+    if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise();
+    }
+}
+
+function applyFilters() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = ejercicios.filter(ex => {
+        const matchesQuery = ex.id.toString().includes(q) || 
+                             ex.pagina.toLowerCase().includes(q) ||
+                             ex.enunciado.toLowerCase().includes(q);
+        if (!matchesQuery) return false;
+        if (currentFilter === 'hechos') return progressState.hechos.includes(ex.id);
+        if (currentFilter === 'repasos') return progressState.repasos.includes(ex.id);
+        return true;
+    });
+    renderExercises(filtered);
+}
+
+
+updateCounters();
+applyFilters();
+</script>
+</body>
+</html>

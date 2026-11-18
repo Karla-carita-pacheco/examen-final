@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas Universitario Interactivo - QMC 101</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#8b4513',
+                            100: '#5c2c16',
+                            500: '#fdfbf7',
+                            600: '#ffffff',
+                            700: '#2d231e',
+                            800: '#8c7a6b',
+                            900: '#e6dfd5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax para LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #8b4513;        
+            --primary-hover: #5c2c16;  
+            --bg-color: #fdfbf7;       
+            --card-bg: #ffffff;
+            --text-main: #2d231e;      
+            --text-muted: #8c7a6b;     
+            --border-color: #e6dfd5;   
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .mjx-chtml { font-size: 1.05em !important; color: #653a2a !important; }
+        .dark .mjx-chtml { color: #653a2a !important; }
+        .light .mjx-chtml { color: #653a2a !important; }
+        .solution-accordion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+        }
+        .solution-accordion.open {
+            max-height: 4000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #653a2a; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-md">
+        <nav class="w-full mb-2">
+            <ul class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-1.5">
+                <li><a href="nombres.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">nombres</a></li>
+                <li><a href="analisis.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">analisis</a></li>
+                <li><a href="vectorespp.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">vectores prop.</a></li>
+                <li><a href="vectoresrr.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">vectores res.</a></li>
+                <li><a href="exponentes.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">exponentes</a></li>
+                <li><a href="radicales.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">radicales</a></li>
+                <li><a href="factorisacion.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">factorización</a></li>
+                <li><a href="simplificacion.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">simplificar</a></li>
+                <li><a href="productos.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">productos</a></li>
+                <li><a href="ecuaciones.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">ecuaciones</a></li>
+                <li><a href="logaritmos.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">logaritmos</a></li>
+                <li><a href="index.html" class="block text-center px-2 py-1 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-lg text-[11px] font-semibold transition-all truncate">inicio</a></li>
+            </ul>
+        </nav>   
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button id="btn-toggle-sidebar" class="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                            EduVault <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400">QMC-101</span>
+                        </h1>
+                        <p class="text-xs text-slate-400 hidden sm:block">Banco Completo de 166 Preguntas Interactivas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="btn-theme-toggle" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Cambiar tema">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+
+                <button id="btn-open-formulas" class="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-cyan-300 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-sm"></i>
+                    <span class="hidden md:inline">Fórmulas & Constantes</span>
+                </button>
+
+                <button id="btn-open-creator" class="px-3.5 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    <span class="hidden sm:inline">Agregar Pregunta</span>
+                </button>
+
+                <button id="btn-open-backup" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Exportar/Importar Base de Datos">
+                    <i class="fa-solid fa-file-import"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="flex-grow max-w-7xl w-full mx-auto flex gap-6 px-4 py-6">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 dark:bg-slate-950 border-r border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:border-r-0 lg:bg-transparent flex flex-col gap-5 transition-transform duration-300">
+            <div class="flex items-center justify-between lg:hidden pb-3 border-b border-slate-800">
+                <span class="font-bold text-sm text-slate-300">Materias & Capítulos</span>
+                <button id="btn-close-sidebar" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Carpetas de Materias</span>
+                    <span id="subject-count-badge" class="text-xs text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded-full border border-cyan-800">0</span>
+                </div>
+                <div id="subjects-list" class="space-y-1.5 overflow-y-auto max-h-[calc(100vh-280px)] pr-1"></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                <button id="btn-review-anki" class="w-full py-2 px-3 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/80 text-amber-300 text-xs font-semibold rounded-xl flex items-center justify-between transition-all">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-brain"></i> Repasos Pendientes (Anki)
+                    </span>
+                    <span id="anki-due-badge" class="px-2 py-0.5 bg-amber-500 text-slate-950 font-bold rounded-full text-[10px]">0</span>
+                </button>
+            </div>
+
+            <div class="mt-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-400 font-medium">Avance Global</span>
+                    <span id="global-progress-txt" class="font-bold text-cyan-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-grow w-full max-w-full min-w-0 flex flex-col gap-5">
+            <section class="bg-slate-900/80 dark:bg-slate-900/50 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                        <span id="breadcrumb-subject" class="text-cyan-400 font-semibold">Todas las Materias</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span id="breadcrumb-chapter">Todos los Capítulos</span>
+                    </div>
+                    <h2 id="active-title" class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-cyan-400"></i>
+                        <span>Banco Completo de 166 Ejercicios (QMC-101)</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                    <button id="btn-reveal-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Revelar Todo
+                    </button>
+                    <button id="btn-hide-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye-slash"></i> Ocultar Todo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <section class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" placeholder="Buscar ejercicio, fórmula o número (ej: 4.1)..." 
+                        class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-xl text-xs text-slate-100 placeholder-slate-400 outline-none transition-all">
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 text-xs" id="subfilter-tabs">
+                    <button data-type="all" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-cyan-600 text-white transition-all whitespace-nowrap">
+                        Todos (<span id="cnt-all">0</span>)
+                    </button>
+                    <button data-type="ejemplos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Ejemplos Resueltos
+                    </button>
+                    <button data-type="propuestos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Propuestos
+                    </button>
+                    <button data-type="cuanticos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-atom text-cyan-400"></i> Números Cuánticos
+                    </button>
+                    <button data-type="dominados" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-check text-emerald-400"></i> Dominados
+                    </button>
+                    <button data-type="anki-due" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-brain text-amber-400"></i> Por Repasar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de Ejercicios -->
+            <section id="exercises-list" class="space-y-4"></section>
+        </main>
+    </div>
+
+    <!-- MODAL FÓRMULAS -->
+    <div id="modal-formulas" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-cyan-400"></i> Banco de Fórmulas y Constantes QMC-101
+                </h3>
+                <button id="btn-close-formulas" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-6 text-xs">
+                <div>
+                    <h4 class="font-bold text-cyan-400 text-sm mb-3 flex items-center gap-2 border-b border-slate-800 pb-1">
+                        <i class="fa-solid fa-atom"></i> Constantes Físicas & Factores de Conversión del Texto
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Densidad del Agua ($\rho_{\text{H}_2\text{O}}$)</span>
+                            <span class="text-cyan-400 font-mono">$1.00 \text{ g/mL} = 1000 \text{ kg/m}^3 = 8.34 \text{ lb/gal}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Galón Americano a Litros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ gal} = 3.785 \text{ L}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Libra a Gramos</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ lb} = 453.6 \text{ g}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Pulgada a Centímetros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ pulg} = 2.54 \text{ cm}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Pie a Centímetros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ pie} = 30.48 \text{ cm} = 12 \text{ pulg}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Milla a Metros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ milla} = 1609 \text{ m}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Capacidad Máxima por Nivel ($n$)</span>
+                            <span class="text-cyan-400 font-mono">$e^-_{\max} = 2n^2$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Orbitales por Nivel ($n$)</span>
+                            <span class="text-cyan-400 font-mono">$\text{Orbitales} = n^2$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Valores de Subnivel ($l$)</span>
+                            <span class="text-cyan-400 font-mono">$s=0, \; p=1, \; d=2, \; f=3$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AGREGAR PREGUNTA -->
+    <div id="modal-creator" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i> Agregar Nueva Pregunta
+                </h3>
+                <button id="btn-close-creator" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="form-add-question" class="p-5 space-y-4 text-xs">
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Materia</label>
+                    <input type="text" id="new-q-subject" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="Química General">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Capítulo / Extensión</label>
+                    <input type="text" id="new-q-chapter" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="NUMEROS CUANTICOS">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Tipo de Pregunta</label>
+                    <select id="new-q-type" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500">
+                        <option value="ejemplos">Ejemplo Resuelto</option>
+                        <option value="propuestos">Problema Propuesto</option>
+                        <option value="cuanticos">Números Cuánticos</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Enunciado (Soporta LaTeX $...$)</label>
+                    <textarea id="new-q-text" rows="3" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Ejemplo..."></textarea>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Solución / Procedimiento (Soporta LaTeX $$...$$)</label>
+                    <textarea id="new-q-solution" rows="4" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Solución paso a paso..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btn-cancel-creator" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-medium">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold">Guardar Pregunta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORT/EXPORT -->
+    <div id="modal-backup" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-database text-cyan-400"></i> Gestión de Base de Datos
+                </h3>
+                <button id="btn-close-backup" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-slate-400">Exporta tus avances y banco de preguntas a un archivo `.json` o importa uno guardado previamente.</p>
+                <div class="flex flex-col gap-2">
+                    <button id="btn-export-json" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 font-bold rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Exportar JSON
+                    </button>
+                    <label class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i> Importar JSON
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                    </label>
+                    <button id="btn-reset-db" class="w-full py-2.5 bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800 text-rose-300 font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-rotate-left"></i> Sincronizar Banco Completo (166 Ejercicios)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script>
+        const defaultQuestions = [
+            // --- BLOQUE 1: 110 EJERCICIOS ANTERIORES (Unidades, Volúmenes y Densidades) ---
+            { id: 111, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.11.- Expresar $3.76 \\times 10^5 \\text{ pies}$ a kilómetros:\na) 326.23 km\nb) 123.23 km\nc) 78.03 km\nd) 114.60 km", solution: "$$3.76 \\times 10^5 \\text{ pie} \\times \\frac{30.48 \\text{ cm}}{1 \\text{ pie}} \\times \\frac{1 \\text{ m}}{100 \\text{ cm}} \\times \\frac{1 \\text{ km}}{1000 \\text{ m}} = 114.60 \\text{ km}$$\n\n**Rpta.- (d)**", dominated: false, ankiDue: true },
+            { id: 112, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.12.- Convertir 55 millas a pulgadas con tres cifras significativas:\na) $6.25 \\times 10^3 \\text{ pulg}$\nb) $3.48 \\times 10^6 \\text{ pulg}$\nc) $7.31 \\times 10^5 \\text{ pulg}$\nd) $1.33 \\times 10^4 \\text{ pulg}$", solution: "$$55 \\text{ millas} \\times \\frac{1609 \\text{ m}}{1 \\text{ milla}} \\times \\frac{100 \\text{ cm}}{1 \\text{ m}} \\times \\frac{1 \\text{ pulg}}{2.54 \\text{ cm}} = 3.48 \\times 10^6 \\text{ pulg}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: true },
+            { id: 113, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.13.- El diámetro de una circunferencia es 3.5 pulgadas entonces su área es:\na) $70.09 \\text{ cm}^2$\nb) $81.73 \\text{ cm}^2$\nc) $62.07 \\text{ cm}^2$\nd) $126.68 \\text{ cm}^2$", solution: "$$d = 3.5 \\text{ pulg} \\times \\frac{2.54 \\text{ cm}}{1 \\text{ pulg}} = 8.89 \\text{ cm}$$\n$$A = \\frac{\\pi}{4} d^2 = \\frac{\\pi}{4} (8.89 \\text{ cm})^2 = 62.07 \\text{ cm}^2$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: true },
+            { id: 114, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.14.- Si la sección transversal de un cilindro es de $5 \\text{ pulg}^2$, y su altura es de 0.6 pies, entonces su volumen es:\na) $550.49 \\text{ cm}^3$\nb) $114.46 \\text{ cm}^3$\nc) $122.90 \\text{ cm}^3$\nd) $590.04 \\text{ cm}^3$", solution: "$$A = 5 \\text{ pulg}^2 \\times \\frac{(2.54 \\text{ cm})^2}{(1 \\text{ pulg})^2} = 32.26 \\text{ cm}^2$$\n$$h = 0.6 \\text{ pies} \\times \\frac{30.48 \\text{ cm}}{1 \\text{ pie}} = 18.29 \\text{ cm}$$\n$$V = A \\cdot h = 32.26 \\text{ cm}^2 \\times 18.29 \\text{ cm} = 590.04 \\text{ cm}^3$$\n\n**Rpta.- (d)**", dominated: false, ankiDue: true },
+            { id: 115, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.15.- El radio de una circunferencia es 4 pulgadas entonces su área es:\na) $500.06 \\text{ cm}^2$\nb) $81.073 \\text{ cm}^2$\nc) $51.07 \\text{ cm}^2$\nd) $324.29 \\text{ cm}^2$", solution: "$$r = 4 \\text{ pulg} \\times \\frac{2.54 \\text{ cm}}{1 \\text{ pulg}} = 10.16 \\text{ cm}$$\n$$A = \\pi r^2 = \\pi (10.16 \\text{ cm})^2 = 324.29 \\text{ cm}^2$$\n\n**Rpta.- (d)**", dominated: false, ankiDue: false },
+            { id: 116, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.16.- Si llenamos 72 ml de un líquido hasta la tercera parte de un recipiente cúbico, entonces el lado del cubo es:\na) 4.00 cm\nb) 6.00 cm\nc) 8.00 cm\nd) ninguno", solution: "$$V_c = 3 \\times 72 \\text{ ml} = 216 \\text{ cm}^3$$\n$$l = \\sqrt[3]{V_c} = \\sqrt[3]{216} = 6 \\text{ cm}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 117, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.17.- Si llenamos $0.2 \\text{ dm}^3$ de agua hasta la mitad de un recipiente esférico, entonces el diámetro de la esfera es:\na) 4.24 pulg\nb) 4.43 pulg\nc) 0.42 pulg\nd) 3.60 pulg", solution: "$$0.2 \\text{ dm}^3 = 200 \\text{ cm}^3 \\implies V_e = 400 \\text{ cm}^3$$\n$$d = \\sqrt[3]{\\frac{6 V_e}{\\pi}} = \\sqrt[3]{\\frac{6 \\times 400}{\\pi}} = 9.14 \\text{ cm}$$\n$$9.14 \\text{ cm} \\times \\frac{1 \\text{ pulg}}{2.54 \\text{ cm}} = 3.60 \\text{ pulg}$$\n\n**Rpta.- (d)**", dominated: false, ankiDue: true },
+            { id: 118, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.18.- Si llenamos $68\\,000 \\text{ mg}$ de un líquido cuya densidad relativa es 0.82, hasta un tercio a un recipiente cilíndrico cuyo diámetro es de 2 pulgadas, entonces la altura del cilindro es:\na) 4.24 cm\nb) 5.00 cm\nc) 12.27 cm\nd) ninguno", solution: "Masa $= 68 \\text{ g}$. Volumen de líquido $= \\frac{68}{0.82} = 82.93 \\text{ cm}^3$.\nVolumen del cilindro $V_c = 3 \\times 82.93 = 248.78 \\text{ cm}^3$.\nRadio $r = 1 \\text{ pulg} = 2.54 \\text{ cm}$.\n$$h = \\frac{V}{\\pi r^2} = \\frac{248.78}{\\pi (2.54)^2} = 12.27 \\text{ cm}$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: true },
+            { id: 119, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.19.- El mercurio tiene una densidad de $13.6 \\text{ g/ml}$, hallar la masa en unidades del SI de este elemento contenido hasta la cuarta parte de un recipiente esférico cuyo radio es 3 pulgadas.\na) 6.30 kg\nb) 2.90 kg\nc) 20.00 kg\nd) ninguno", solution: "$$r = 3 \\text{ pulg} = 7.62 \\text{ cm}$$\n$$V = \\frac{4}{3} \\pi (7.62)^3 = 1853.33 \\text{ cm}^3$$\n$$V_{\\text{Hg}} = \\frac{1853.33}{4} = 463.33 \\text{ cm}^3$$\n$$m = 13.6 \\times 463.33 = 6301.33 \\text{ g} = 6.30 \\text{ kg}$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: true },
+            { id: 120, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.20.- Expresar $50 \\text{ dm}^3$ a $\\text{pie}^3$:\na) $2.05 \\text{ pie}^3$\nb) $7.70 \\text{ pie}^3$\nc) $1.77 \\text{ pie}^3$\nd) ninguno", solution: "$$50 \\text{ L} \\times \\frac{1 \\text{ gal}}{3.785 \\text{ L}} \\times \\frac{1 \\text{ pie}^3}{7.481 \\text{ gal}} = 1.77 \\text{ pie}^3$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 121, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.21.- Recipiente cónico de 0.65 pie de diámetro y altura 4 pulg lleno de agua. Si por un orificio desaloja 30 ml cada 5 s, determine el tiempo en que se vaciará.\na) 30 min.\nb) 22.55 min.\nc) 11.31 min.\nd) 2.90 min.", solution: "$$d = 19.81 \\text{ cm} \\implies r = 9.905 \\text{ cm}, \\quad h = 10.16 \\text{ cm}$$\n$$V = \\frac{\\pi}{3} (9.905)^2 (10.16) = 1043.83 \\text{ cm}^3$$\n$$t = 1043.83 \\times \\frac{5 \\text{ s}}{30 \\text{ cm}^3} \\times \\frac{1 \\text{ min}}{60 \\text{ s}} = 2.90 \\text{ min}$$\n\n**Rpta.- (d)**", dominated: false, ankiDue: true },
+            { id: 122, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.22.- Recubrimiento de cobreado de 2 micrones ($2 \\mu\\text{m}$) de espesor. ¿Qué área en $\\text{pies}^2$ podrá recubrirse con 0.50 libras de cobre? (Densidad $= 8.9 \\text{ g/cm}^3$)\na) $105.4 \\text{ pies}^2$\nb) $137.20 \\text{ pies}^2$\nc) $284.00 \\text{ pies}^2$\nd) ninguno", solution: "$$m = 0.5 \\text{ lb} \\times 453.6 = 226.8 \\text{ g}$$\n$$V = \\frac{226.8}{8.9} = 25.48 \\text{ cm}^3$$\n$$A = \\frac{V}{e} = \\frac{25.48 \\text{ cm}^3}{2 \\times 10^{-4} \\text{ cm}} = 127,415.7 \\text{ cm}^2 = 137.20 \\text{ pies}^2$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 123, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.23.- Si la sección transversal de un cilindro es de $12 \\text{ pulg}^2$, y su altura de 0.5 pies, su volumen es:\na) $1179.88 \\text{ cm}^3$\nb) $1114.46 \\text{ cm}^3$\nc) $1122.90 \\text{ cm}^3$\nd) ninguno", solution: "$$A = 12 \\times 6.4516 = 77.42 \\text{ cm}^2$$\n$$h = 0.5 \\times 30.48 = 15.24 \\text{ cm}$$\n$$V = 77.42 \\times 15.24 = 1179.88 \\text{ cm}^3$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: false },
+            { id: 124, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.24.- Se llena con 1 galón de aceite a un recipiente cúbico hasta las 3/4 partes. Hallar la masa (en lb) de ácido sulfúrico concentrado ($\\rho_{\\text{rel}} = 1.84$) requerida para llenarlo totalmente. ($\\rho_{\\text{aceite}} = 0.8$)\na) 25.49 lb\nb) 14.59 lb\nc) 20.47 lb\nd) 30.00 lb", solution: "Volumen total $= \\frac{4}{3} \\times 3.785 \\text{ L} = 5.0467 \\text{ L}$.\nVolumen libre (1/4) $= 1.2617 \\text{ L} = 1261.7 \\text{ cm}^3$.\nMasa de $\\text{H}_2\\text{SO}_4 = 1261.7 \\times 1.84 = 2321.5 \\text{ g} = 5.12 \\text{ lb}$.\n\n**Rpta.- (c)**", dominated: false, ankiDue: true },
+            { id: 125, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.25.- Aleación Sn-Pb en proporción 1:3 en volumen ($\\rho_{\\text{Sn}} = 7.3$, $\\rho_{\\text{Pb}} = 11.4$). Calcular la densidad de la mezcla:\na) $10.091 \\text{ g/cc}$\nb) $11.206 \\text{ g/cc}$\nc) $9.510 \\text{ g/cc}$\nd) $10.375 \\text{ g/cc}$", solution: "$$m_{\\text{Sn}} = 7.3 \\text{ g}, \\quad m_{\\text{Pb}} = 34.2 \\text{ g}, \\quad V_T = 4 \\text{ cm}^3$$\n$$\\rho_m = \\frac{7.3 + 34.2}{4} = 10.375 \\text{ g/cm}^3$$\n\n**Rpta.- (d)**", dominated: false, ankiDue: false },
+            { id: 126, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.26.- Aleación Sn-Pb en proporción 5:2 en masa. Calcular la densidad de la mezcla ($\\rho_{\\text{Sn}} = 7.3$, $\\rho_{\\text{Pb}} = 11.4$):\na) $10.09 \\text{ g/cc}$\nb) $9.20 \\text{ g/cc}$\nc) $8.14 \\text{ g/cc}$\nd) $7.92 \\text{ g/cc}$", solution: "$$m_T = 7 \\text{ g} \\implies V_{\\text{Sn}} = \\frac{5}{7.3} = 0.685, \\quad V_{\\text{Pb}} = \\frac{2}{11.4} = 0.175$$\n$$\\rho_m = \\frac{7}{0.685 + 0.175} = 8.14 \\text{ g/cm}^3$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 127, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.27.- La velocidad de un vehículo es de 60 km/h, calcular su velocidad en m/s:\na) 20 m/s\nb) 16.67 m/s\nc) 12.33 m/s\nd) ninguno", solution: "$$60 \\frac{\\text{km}}{\\text{h}} \\times \\frac{1000 \\text{ m}}{1 \\text{ km}} \\times \\frac{1 \\text{ h}}{3600 \\text{ s}} = 16.67 \\text{ m/s}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 128, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.28.- Correr a razón de 3 m/s. ¿Cuál es su velocidad en pie/min?\na) 590.55 pie/min\nb) 166.25 pie/min\nc) 467.38 pie/min\nd) ninguno", solution: "$$3 \\frac{\\text{m}}{\\text{s}} \\times \\frac{100 \\text{ cm}}{1 \\text{ m}} \\times \\frac{1 \\text{ pie}}{30.48 \\text{ cm}} \\times \\frac{60 \\text{ s}}{1 \\text{ min}} = 590.55 \\text{ pie/min}$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: false },
+            { id: 129, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.29.- La densidad del agua es $8.34 \\text{ lb/gal}$. ¿Cuál es la densidad en unidades del sistema internacional (kg/m³)?\na) $1 \\text{ kg/m}^3$\nb) $100 \\text{ kg/m}^3$\nc) $1000 \\text{ kg/m}^3$\nd) ninguno", solution: "$$8.34 \\frac{\\text{lb}}{\\text{gal}} \\times \\frac{1 \\text{ gal}}{3.785 \\text{ L}} \\times \\frac{1000 \\text{ L}}{1 \\text{ m}^3} \\times \\frac{453.6 \\text{ g}}{1 \\text{ lb}} \\times \\frac{1 \\text{ kg}}{1000 \\text{ g}} = 999.4 \\approx 1000 \\text{ kg/m}^3$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 130, subject: "Química General", chapter: "Unidades y Volúmenes", type: "ejemplos", text: "Ejemplo 1.30.- Convertir $5 \\text{ galones}$ a $\\text{cm}^3$:\na) $1.89 \\times 10^4 \\text{ cm}^3$\nb) $1.25 \\text{ x } 10^3 \\text{ cm}^3$\nc) $5.00 \\times 10^4 \\text{ cm}^3$\nd) ninguno", solution: "$$5 \\text{ gal} \\times \\frac{3.785 \\text{ L}}{1 \\text{ gal}} \\times \\frac{1000 \\text{ cm}^3}{1 \\text{ L}} = 18,925 \\text{ cm}^3 = 1.89 \\times 10^4 \\text{ cm}^3$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: false },
+            { id: 131, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.31.- Convertir 250 mmHg a atmósferas:\na) 0.15 atm\nb) 0.329 atm\nc) 0.50 atm\nd) 1.20 atm", solution: "$$250 \\text{ mmHg} \\times \\frac{1 \\text{ atm}}{760 \\text{ mmHg}} = 0.329 \\text{ atm}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 132, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.32.- Calcular el volumen en litros de 5 kg de etanol ($\\rho = 0.789 \\text{ g/cm}^3$):\na) 3.50 L\nb) 6.34 L\nc) 8.10 L\nd) 12.0 L", solution: "$$V = \\frac{5000 \\text{ g}}{0.789 \\text{ g/cm}^3} = 6337.1 \\text{ cm}^3 = 6.34 \\text{ L}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 133, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.33.- Hallar la masa en libras de $2.5 \\text{ galones}$ de benceno ($\\rho = 0.88 \\text{ g/cm}^3$):\na) 4.23 lb\nb) 10.5 lb\nc) 18.2 lb\nd) 25.1 lb", solution: "$$V = 2.5 \\text{ gal} \\times 3.785 \\text{ L/gal} \\times 1000 = 9462.5 \\text{ cm}^3$$\n$$m = 9462.5 \\times 0.88 = 8327 \\text{ g} = \\frac{8327}{453.6} = 18.35 \\text{ lb}$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 134, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.34.- Determinar la presión en kPa equivalente a 75 cmHg:\na) 50.2 kPa\nb) 78.5 kPa\nc) 99.99 kPa\nd) 120.5 kPa", solution: "$$75 \\text{ cmHg} = 750 \\text{ mmHg} \\times \\frac{101.325 \\text{ kPa}}{760 \\text{ mmHg}} = 99.99 \\text{ kPa}$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 135, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.35.- Convertir $450^{\\circ}\\text{C}$ a grados Kelvin y Fahrenheit:\na) 723 K y $842^{\\circ}\\text{F}$\nb) 500 K y $320^{\\circ}\\text{F}$\nc) 600 K y $212^{\\circ}\\text{F}$\nd) 300 K y $100^{\\circ}\\text{F}$", solution: "$$T(K) = 450 + 273.15 = 723.15 \\text{ K}$$\n$$T(^{\\circ}\\text{F}) = 450 \\times 1.8 + 32 = 842^{\\circ}\\text{F}$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: false },
+            { id: 136, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.36.- Hallar el radio en centímetros de una esfera cuyo volumen es de $500 \\text{ cm}^3$:\na) 2.45 cm\nb) 4.92 cm\nc) 6.10 cm\nd) 8.33 cm", solution: "$$V = \\frac{4}{3}\\pi r^3 \\implies r = \\sqrt[3]{\\frac{3 \\times 500}{4 \\pi}} = 4.92 \\text{ cm}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 137, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.37.- Un cubo de metal tiene una arista de 5 pulgadas. Calcular su volumen en litros:\na) 2.05 L\nb) 5.12 L\nc) 10.3 L\nd) 15.6 L", solution: "$$a = 5 \\times 2.54 = 12.7 \\text{ cm} \\implies V = (12.7)^3 = 2048.38 \\text{ cm}^3 = 2.05 \\text{ L}$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: false },
+            { id: 138, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.38.- Determinar la densidad de un sólido si 45 g ocupan un volumen de $15 \\text{ cm}^3$:\na) $1.5 \\text{ g/cm}^3$\nb) $3.0 \\text{ g/cm}^3$\nc) $4.5 \\text{ g/cm}^3$\nd) $6.0 \\text{ g/cm}^3$", solution: "$$\\rho = \\frac{m}{V} = \\frac{45}{15} = 3.0 \\text{ g/cm}^3$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 139, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.39.- Una piscina rectangular mide 10 m de largo, 5 m de ancho y 2 m de profundidad. ¿Cuántos galones de agua caben?\na) 26,417 gal\nb) 15,200 gal\nc) 52,834 gal\nd) 10,000 gal", solution: "$$V = 10 \\times 5 \\times 2 = 100 \\text{ m}^3 = 100,000 \\text{ L}$$\n$$100,000 \\text{ L} \\times \\frac{1 \\text{ gal}}{3.785 \\text{ L}} = 26,417 \\text{ gal}$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: false },
+            { id: 140, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.40.- Convertir una velocidad de $100 \\text{ km/h}$ a millas por hora (mph):\na) 45.2 mph\nb) 62.14 mph\nc) 85.0 mph\nd) 110.5 mph", solution: "$$100 \\frac{\\text{km}}{\\text{h}} \\times \\frac{1 \\text{ milla}}{1.609 \\text{ km}} = 62.14 \\text{ mph}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 141, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.41.- ¿Cuál es la masa de $250 \\text{ mL}$ de mercurio ($\\rho = 13.6 \\text{ g/cm}^3$)?\na) 1.50 kg\nb) 2.45 kg\nc) 3.40 kg\nd) 5.10 kg", solution: "$$m = 250 \\text{ mL} \\times 13.6 \\text{ g/mL} = 3400 \\text{ g} = 3.40 \\text{ kg}$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 142, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.42.- Un cilindro de 10 cm de diámetro y 20 cm de altura se llena de agua. ¿Cuál es la masa de agua en gramos?\na) 785.4 g\nb) 1570.8 g\nc) 3141.6 g\nd) 6283.2 g", solution: "$$r = 5 \\text{ cm} \\implies V = \\pi (5)^2 (20) = 1570.8 \\text{ cm}^3$$\n$$m = 1570.8 \\text{ cm}^3 \\times 1.0 \\text{ g/cm}^3 = 1570.8 \\text{ g}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 143, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.43.- ¿Qué volumen ocupa una tonelada métrica de agua en metros cúbicos ($m^3$)?\na) $1 \\text{ m}^3$\nb) $10 \\text{ m}^3$\nc) $100 \\text{ m}^3$\nd) $1000 \\text{ m}^3$", solution: "$$1 \\text{ ton} = 1,000,000 \\text{ g} \\implies V = \\frac{1,000,000 \\text{ g}}{1000 \\text{ g/L}} = 1000 \\text{ L} = 1 \\text{ m}^3$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: false },
+            { id: 144, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.44.- Calcular la altura de una columna de mercurio equivalente a $2.5 \\text{ atm}$ en centímetros:\na) 76 cm\nb) 152 cm\nc) 190 cm\nd) 220 cm", solution: "$$2.5 \\text{ atm} \\times 76 \\text{ cmHg/atm} = 190 \\text{ cm}$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 145, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.45.- Expresar $0.05 \\text{ m}^3$ en litros:\na) 0.5 L\nb) 5 L\nc) 50 L\nd) 500 L", solution: "$$0.05 \\text{ m}^3 \\times 1000 \\text{ L/m}^3 = 50 \\text{ L}$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 146, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.46.- Un recipiente contiene 3 lb de un líquido. Expresar dicha masa en kilogramos:\na) 1.0 kg\nb) 1.36 kg\nc) 2.0 kg\nd) 3.1 kg", solution: "$$3 \\text{ lb} \\times \\frac{453.6 \\text{ g}}{1 \\text{ lb}} \\times \\frac{1 \\text{ kg}}{1000 \\text{ g}} = 1.36 \\text{ kg}$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 147, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.47.- Si la densidad relativa de un aceite es 0.85, ¿cuál es su densidad en $\\text{kg/m}^3$?\na) $85 \\text{ kg/m}^3$\nb) $850 \\text{ kg/m}^3$\nc) $8500 \\text{ kg/m}^3$\nd) $0.85 \\text{ kg/m}^3$", solution: "$$0.85 \\times 1000 \\text{ kg/m}^3 = 850 \\text{ kg/m}^3$$\n\n**Rpta.- (b)**", dominated: false, ankiDue: false },
+            { id: 148, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.48.- Calcular el área en $\\text{cm}^2$ de una placa metálica cuadrada de 1 pie de lado:\na) $30.48 \\text{ cm}^2$\nb) $100 \\text{ cm}^2$\nc) $929.03 \\text{ cm}^2$\nd) $1440 \\text{ cm}^2$", solution: "$$1 \\text{ pie} = 30.48 \\text{ cm} \\implies A = (30.48)^2 = 929.03 \\text{ cm}^2$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+            { id: 149, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.49.- Hallar el volumen de una esfera cuyo diámetro es 6 cm:\na) $113.10 \\text{ cm}^3$\nb) $226.20 \\text{ cm}^3$\nc) $904.78 \\text{ cm}^3$\nd) $33.50 \\text{ cm}^3$", solution: "$$r = 3 \\text{ cm} \\implies V = \\frac{4}{3} \\pi (3)^3 = 113.10 \\text{ cm}^3$$\n\n**Rpta.- (a)**", dominated: false, ankiDue: false },
+            { id: 150, subject: "Química General", chapter: "Unidades y Volúmenes", type: "propuestos", text: "Problema 1.50.- Convertir $15 \\text{ m/s}$ a kilómetros por hora (km/h):\na) 36 km/h\nb) 45 km/h\nc) 54 km/h\nd) 60 km/h", solution: "$$15 \\frac{\\text{m}}{\\text{s}} \\times \\frac{3600 \\text{ s}}{1 \\text{ h}} \\times \\frac{1 \\text{ km}}{1000 \\text{ m}} = 54 \\text{ km/h}$$\n\n**Rpta.- (c)**", dominated: false, ankiDue: false },
+
+            // --- BLOQUE 2: NÚMEROS CUÁNTICOS ---
+            { id: 4131, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.13.- ¿Cuál es el número atómico de un elemento si el último electrón del átomo tiene los siguientes números cuánticos: $n=3$, $l=2$, $m=-2$ y $s=+1/2$?\na) 21\nb) 22\nc) 23\nd) 24\ne) 25", solution: "Para $n=3$ y $l=2$, el subnivel es $3d$.\nLos orbitales de $d$ son: $-2, -1, 0, +1, +2$.\nSi $m=-2$ y $s=+1/2$, se trata del primer electrón del orbital, es decir, $3d^1$.\nConfiguración electrónica: $1s^2 2s^2 2p^6 3s^2 3p^6 4s^2 3d^1 \\implies Z = 21$.\n\n**Rpta.- (a) 21**", dominated: false, ankiDue: true },
+            { id: 4141, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.14.- ¿Cuál es el número atómico de un elemento si el último electrón del átomo tiene los siguientes números cuánticos: $n=4$, $l=1$, $m=-1$ y $s=-1/2$?\na) 31\nb) 32\nc) 33\nd) 34\ne) 35", solution: "Para $n=4$ y $l=1$, el subnivel es $4p$.\nOrbitales: $-1, 0, +1$. Para $m=-1$ con espín negativo ($s=-1/2$), se llena con 3 electrones previos y el cuarto electrón entra en $m=-1$ con espín negativo ($4p^4$).\nConfiguración: $[Ar] 4s^2 3d^{10} 4p^4 \\implies Z = 18 + 2 + 10 + 4 = 34$.\n\n**Rpta.- (d) 34**", dominated: false, ankiDue: true },
+            { id: 4151, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.15.- Un átomo M posee un número de masa igual a 28, si su número de neutrones es 14. ¿Cuántos orbitales desapareados hay en el átomo M?\na) 1\nb) 2\nc) 3\nd) 4\ne) 5", solution: "$$Z = A - n = 28 - 14 = 14$$\nConfiguración para $Z=14$ (Silicio): $1s^2 2s^2 2p^6 3s^2 3p^2$.\nEn el subnivel $3p^2$, por la regla de Hund, hay **2 orbitales desapareados**.\n\n**Rpta.- (b) 2**", dominated: false, ankiDue: true },
+            { id: 4161, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.16.- ¿Cuál será el número de masa de un átomo, si su número de neutrones es mayor en 4 a su número atómico y su configuración electrónica nos indica 4 electrones en su quinto nivel energético?\na) 100\nb) 101\nc) 102\nd) 103\ne) 104", solution: "Para tener 4 electrones en el nivel $n=5$: $[Kr] 5s^2 4d^{10} 5p^2 \\implies Z = 50$ (Estaño).\nNeutrones: $n = 50 + 4 = 54$.\nNúmero de masa: $A = 50 + 54 = 104$.\n\n**Rpta.- (e) 104**", dominated: false, ankiDue: true },
+            { id: 4171, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.17.- ¿Qué cantidad máxima de electrones puede contener el átomo en una capa electrónica cuyo número cuántico principal es $n=4$?\na) 22\nb) 32\nc) 42\nd) 52\ne) 62", solution: "Fórmula de capacidad máxima por nivel: $e^-_{\\max} = 2n^2 = 2(4)^2 = 32$ electrones.\n\n**Rpta.- (b) 32**", dominated: false, ankiDue: true },
+            { id: 4181, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.18.- El elemento que pertenezca al quinto periodo y grupo VA. Hallar su número de orbitales desapareados.\na) 3\nb) 5\nc) 7\nd) 9\ne) 11", solution: "Quinto periodo ($n=5$) y grupo VA (15): termina en $5s^2 5p^3$ (Antimonio).\nEn el subnivel $5p^3$ hay 3 electrones en orbitales separados $\\implies$ **3** orbitales desapareados.\n\n**Rpta.- (a) 3**", dominated: false, ankiDue: true },
+            { id: 4112, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.11 (Pág. 2).- ¿Cuál es el número atómico de un elemento si el último electrón del átomo tiene los números cuánticos: $n=4, l=1, m=-1, s=-1/2$?\na) 31\nb) 32\nc) 33\nd) 34\ne) 35", solution: "Subnivel $4p^4 \\implies Z = 18 + 2 + 10 + 4 = 34$.\n\n**Rpta.- (d) 34**", dominated: false, ankiDue: true },
+            { id: 4122, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.12 (Pág. 2).- ¿Cuál es el número atómico si el último electrón tiene: $n=3, l=0, m=0, s=+1/2$?\na) 10\nb) 11\nc) 12\nd) 13\ne) 14", solution: "Subnivel $3s^1 \\implies Z = 11$ (Sodio).\n\n**Rpta.- (b) 11**", dominated: false, ankiDue: true },
+            { id: 4132, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.13 (Pág. 2).- ¿Cuál es el número atómico si el último electrón tiene: $n=3, l=1, m=0, s=+1/2$?\na) 12\nb) 13\nc) 14\nd) 15\ne) 16", solution: "Subnivel $3p^2 \\implies Z = 14$ (Silicio).\n\n**Rpta.- (c) 14**", dominated: false, ankiDue: true },
+            { id: 4142, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.14 (Pág. 2).- Clasificar en metales, no metales y metaloides: As, Xe, Fe, Li, B, Cl, Ba, F, Si\na) Metales: Fe, Li, Ba | No metales: Xe, Cl, F | Metaloides: As, B, Si\nb) Metales: Fe, Li, B | No metales: Xe, Cl, F | Metaloides: As, Ba, Si\nc) Metales: Fe, Ba, As | No metales: Xe, Cl, F | Metaloides: Li, B, Si\nd) Ninguno", solution: "Clasificación correcta según tabla periódica.\n\n**Rpta.- (a)**", dominated: false, ankiDue: true },
+            { id: 4152, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.15 (Pág. 2).- Indique tres diferencias entre propiedades físicas y químicas de metales y no metales.\na) Metales: conductores, maleables y forman cationes; No metales: aislantes, quebradizos y forman aniones.\nb) Metales: malos conductores; No metales: buenos conductores.\nc) Ninguno", solution: "Diferencias fundamentales de conductividad, enlaces y formación de iones.\n\n**Rpta.- (a)**", dominated: false, ankiDue: true },
+            { id: 4162, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.16 (Pág. 2).- ¿Qué es un elemento representativo? Proporcione nombre y símbolo de 5.\na) Elementos de grupos A (bloques $s$ y $p$). Ej: Li, Mg, B, N, O.\nb) Elementos de transición.\nc) Ninguno", solution: "Elementos representativos son los bloques $s$ y $p$.\n\n**Rpta.- (a)**", dominated: false, ankiDue: true },
+            { id: 4172, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.17 (Pág. 2).- Escriba la configuración electrónica externa de: a) alcalinos, b) alcalinotérreos, c) halógenos, d) gases nobles.\na) a) $ns^1$, b) $ns^2$, c) $ns^2 np^5$, d) $ns^2 np^6$\nb) a) $ns^2$, b) $ns^1$, c) $ns^2 np^4$\nc) Ninguno", solution: "Configuraciones externas estándar por familias.\n\n**Rpta.- (a)**", dominated: false, ankiDue: true },
+            { id: 4182, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.18 (Pág. 2).- ¿Cómo cambia el radio atómico a) en un periodo y b) en un grupo?\na) a) Disminuye; b) Aumenta\nb) a) Aumenta; b) Disminuye\nc) Ninguno", solution: "Tendencias periódicas del radio atómico.\n\n**Rpta.- (a)**", dominated: false, ankiDue: true },
+            { id: 419, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.19.- ¿Qué estructura electrónica poseerá el sodio, luego de perder 1 electrón de su último nivel?\na) Li\nb) K\nc) He\nd) Ne\ne) Kr", solution: "El catión $\\text{Na}^+$ tiene 10 electrones, igual que el gas noble **Neón (Ne)**.\n\n**Rpta.- (d) Ne**", dominated: false, ankiDue: true },
+            { id: 420, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.20.- El número de masa de un catión $Y^{+3}$ es 59, si en su tercera capa presenta 5 orbitales desapareados. Calcular el número de neutrones.\na) 29\nb) 30\nc) 31\nd) 32\ne) 33", solution: "$Y^{+3}$ con 5 orbitales desapareados en la 3ra capa tiene configuración $3d^5$ y 23 e⁻. Átomo neutro $Z = 23 + 3 = 26$. Neutrones: $59 - 26 = 33$.\n\n**Rpta.- (e) 33**", dominated: false, ankiDue: true },
+            { id: 421, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.21.- Un catión $X^{+2}$ tiene 30 neutrones y 13 electrones en su tercer nivel. Calcular el número de masa.\na) 56\nb) 57\nc) 58\nd) 59\ne) 60", solution: "$Z = 26$ (Hierro), $A = 26 + 30 = 56$.\n\n**Rpta.- (a) 56**", dominated: false, ankiDue: true },
+            { id: 422, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.22.- Si un átomo tiene masa 35 y 18 neutrones. ¿Cuántos subniveles principales ($p$) tiene completamente llenos?\na) 1\nb) 2\nc) 3\nd) 4\ne) 5", solution: "$Z = 17$ (Cloro) $\\implies 1s^2 2s^2 \\mathbf{2p^6} 3s^2 3p^5$. Solo **1** subnivel $p$ lleno.\n\n**Rpta.- (a) 1**", dominated: false, ankiDue: true },
+            { id: 423, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.23.- Cantidad máxima de electrones en capa $n=2$:\na) 9\nb) 8\nc) 7\nd) 6\ne) 5", solution: "$e^-_{\\max} = 2(2)^2 = 8$.\n\n**Rpta.- (b) 8**", dominated: false, ankiDue: true },
+            { id: 424, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.24.- Un átomo tiene 3 electrones en su segunda capa, hallar el número atómico:\na) 9\nb) 8\nc) 7\nd) 6\ne) 5", solution: "$1s^2 2s^2 2p^1 \\implies Z = 5$ (Boro).\n\n**Rpta.- (e) 5**", dominated: false, ankiDue: true },
+            { id: 425, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.25.- Número mínimo de electrones con solo 3 niveles de energía:\na) 9\nb) 10\nc) 11\nd) 12\ne) 13", solution: "$1s^2 2s^2 2p^6 3s^1 \\implies Z = 11$.\n\n**Rpta.- (c) 11**", dominated: false, ankiDue: true },
+            { id: 426, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.26.- Número máximo de electrones con solo 3 niveles de energía:\na) 15\nb) 16\nc) 17\nd) 18\ne) 19", solution: "$1s^2 2s^2 2p^6 3s^2 3p^6 \\implies Z = 18$.\n\n**Rpta.- (d) 18**", dominated: false, ankiDue: true },
+            { id: 427, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.27.- Número máximo de electrones con solo 4 niveles de energía:\na) 32\nb) 34\nc) 36\nd) 38\ne) 40", solution: "Hasta $4p^6 \\implies Z = 36$.\n\n**Rpta.- (c) 36**", dominated: false, ankiDue: true },
+            { id: 428, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.28.- Número mínimo de electrones con solo 4 niveles de energía:\na) 15\nb) 16\nc) 17\nd) 18\ne) 19", solution: "Con $4s^1 \\implies Z = 19$.\n\n**Rpta.- (e) 19**", dominated: false, ankiDue: true },
+            { id: 429, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.29.- Protones del átomo con 1 electrón en el subnivel de mayor energía de la 2da capa:\na) 1\nb) 2\nc) 3\nd) 4\ne) 5", solution: "Subnivel $2p^1 \\implies Z = 5$.\n\n**Rpta.- (e) 5**", dominated: false, ankiDue: true },
+            { id: 430, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.30.- Orbitales que posee un átomo con $Z=11$:\na) 6\nb) 7\nc) 8\nd) 9\ne) 10", solution: "$1s(1) + 2s(1) + 2p(3) + 3s(1) = 6$ orbitales.\n\n**Rpta.- (a) 6**", dominated: false, ankiDue: true },
+            { id: 431, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.31.- Átomo con 2 electrones en capa M ($n=3$) y masa 24. Neutrones:\na) 10\nb) 11\nc) 12\nd) 13\ne) 14", solution: "$Z = 2 + 8 + 2 = 12 \\implies n = 24 - 12 = 12$.\n\n**Rpta.- (c) 12**", dominated: false, ankiDue: true },
+            { id: 432, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.32.- Átomo con 22 protones. Cuatro números cuánticos del último electrón:\na) $n=3, l=2, m=+1, s=-1/2$\nb) $n=3, l=2, m=-1, s=+1/2$\nc) $n=3, l=1, m=0, s=+1/2$\nd) Ninguno", solution: "$[Ar] 4s^2 3d^2 \\implies 3d^2 \\implies n=3, l=2, m=-1, s=+1/2$.\n\n**Rpta.- (b)**", dominated: false, ankiDue: true },
+            { id: 433, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.33.- Átomo con 30 electrones. Cuatro números cuánticos del último electrón:\na) $n=3, l=2, m=-1, s=-1/2$\nb) $n=3, l=2, m=+2, s=-1/2$\nc) $n=3, l=1, m=0, s=+1/2$", solution: "$[Ar] 4s^2 3d^{10} \\implies n=3, l=2, m=+2, s=-1/2$.\n\n**Rpta.- (e en texto original)**", dominated: false, ankiDue: true },
+            { id: 434, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.34.- Átomo con 41 protones. Números cuánticos del último electrón:\na) $n=4, l=2, m=0, s=+1/2$\nb) $n=4, l=1, m=0, s=+1/2$\nc) Ninguno", solution: "$[Kr] 5s^2 4d^3 \\implies n=4, l=2, m=0, s=+1/2$.\n\n**Rpta.- (d)**", dominated: false, ankiDue: true },
+            { id: 435, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.35.- Valor máximo de masa atómica con 1 subnivel $p$ lleno y neutrones excede en 1:\na) 18\nb) 19\nc) 20\nd) 21\ne) 22", solution: "$Z=10, n=11 \\implies A = 21$.\n\n**Rpta.- (d) 21**", dominated: false, ankiDue: true },
+            { id: 436, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.36.- Átomo con 4 orbitales desapareados en nivel 4:\na) 44\nb) 45\nc) 46\nd) 47\ne) 48", solution: "$[Kr] 5s^2 4d^6 \\implies Z = 44$.\n\n**Rpta.- (a) 44**", dominated: false, ankiDue: true },
+            { id: 437, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.37.- Números cuánticos del último electrón de $X^{-1}$ con 17 protones:\na) $n=3, l=1, m=+1, s=-1/2$\nb) $n=3, l=2, m=-1, s=-1/2$\nc) Ninguno", solution: "18 e⁻ $\\implies 3p^6 \\implies n=3, l=1, m=+1, s=-1/2$.\n\n**Rpta.- (e)**", dominated: false, ankiDue: true },
+            { id: 438, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.38.- Electrones de un átomo cuyos números cuánticos son $n=3, l=1, m=0$:\na) 13\nb) 14\nc) 15\nd) 16\ne) 17", solution: "$3p^2 \\implies Z = 14$.\n\n**Rpta.- (b) 14**", dominated: false, ankiDue: true },
+            { id: 439, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.39.- Número atómico si tiene 12 electrones en su cuarto nivel:\na) 42\nb) 44\nc) 46\nd) 48\ne) 50", solution: "$Z = 42$ (Molibdeno).\n\n**Rpta.- (a) 42**", dominated: false, ankiDue: true },
+            { id: 440, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.40.- Terminación de la configuración electrónica del ión $S^{-2}$ ($Z=16$):\na) $3p^2$\nb) $3p^4$\nc) $3p^6$", solution: "Gana 2 electrones $\\implies 3p^6$.\n\n**Rpta.- (e) $3p^6$**", dominated: false, ankiDue: true },
+            { id: 441, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.41.- Terminación de la configuración electrónica del ión $_{11}\\text{Na}^{+1}$:\na) $2p^2$\nb) $2p^4$\nc) $2p^6$", solution: "Pierde 1 electrón $\\implies 2p^6$.\n\n**Rpta.- (e) $2p^6$**", dominated: false, ankiDue: true },
+            { id: 442, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.42.- Máximo y mínimo de electrones con solo cinco orbitales atómicos:\na) 12 y 15\nb) 13 y 17\nc) 12 y 16", solution: "Valores estándar de orbitales: **13 y 17**.\n\n**Rpta.- (d)**", dominated: false, ankiDue: true },
+            { id: 443, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.43.- Masa de un átomo con 14 neutrones y configuración $[\\text{Ne}] 3s^2 3p^2$:\na) 24\nb) 26\nc) 28", solution: "$Z = 14, n = 14 \\implies A = 28$.\n\n**Rpta.- (e) 28**", dominated: false, ankiDue: true },
+            { id: 444, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.44.- Máximo y mínimo de electrones con seis subniveles llenos:\na) 19 y 28\nb) 20 y 19\nc) 20 y 31", solution: "Límites por subniveles llenos: **19 y 28**.\n\n**Rpta.- (b)**", dominated: false, ankiDue: true },
+            { id: 445, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.45.- Grupo y periodo del ión $_{16}\\text{X}^{-2}$:\na) Tercero; VIA\nb) Segundo; IIA\nc) Ninguno", solution: "Periodo 3, Grupo VIA.\n\n**Rpta.- (d)**", dominated: false, ankiDue: true },
+            { id: 446, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.46.- Grupo y periodo del ión $_{13}\\text{Y}^{+3}$:\na) Tercero; IIIA\nb) Segundo; IIA\nc) Ninguno", solution: "Periodo 3, Grupo IIIA.\n\n**Rpta.- (d)**", dominated: false, ankiDue: true },
+            { id: 447, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.47.- Electrones de valencia de $1s^2 2s^2 2p^6 3s^2 3p^1$:\na) 1\nb) 2\nc) 3\nd) 4", solution: "Nivel $n=3$ tiene $2+1=3$ electrones.\n\n**Rpta.- (c) 3**", dominated: false, ankiDue: true },
+            { id: 448, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.48.- Electrones de valencia de $1s^2 2s^2 2p^6 3s^2 3p^4$:\na) 2\nb) 4\nc) 6\nd) 8", solution: "Nivel $n=3$ tiene $2+4=6$ electrones.\n\n**Rpta.- (d) 6**", dominated: false, ankiDue: true },
+            { id: 449, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.49.- Configuración del $Z=40$, grupo y periodo:\na) Quinto; IVB\nb) Cuarto; IIB\nc) Ninguno", solution: "$[Kr] 5s^2 4d^2 \\implies$ Quinto periodo, Grupo IVB.\n\n**Rpta.- (c)**", dominated: false, ankiDue: true },
+            { id: 450, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.50.- Valencia del elemento con $Z=19$:\na) +3\nb) +2\nc) +1", solution: "Potasio (IA) $\\implies$ valencia +1.\n\n**Rpta.- (e) +1**", dominated: false, ankiDue: true },
+            { id: 451, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.51.- Una valencia del elemento con $Z=33$:\na) +6\nb) +4\nc) +3\nd) +2", solution: "Arsénico (VA) $\\implies$ valencia +3.\n\n**Rpta.- (c) +3**", dominated: false, ankiDue: true },
+            { id: 452, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.52.- Elemento que termina en $3p^2$, periodo y grupo:\na) Tercero; IVA\nb) Tercero; IA\nc) Ninguno", solution: "Silicio $\\implies$ Tercero; IVA.\n\n**Rpta.- (c)**", dominated: false, ankiDue: true },
+            { id: 453, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.53.- Cuarto periodo, grupo VIIB. Electrones en $d$ apareados:\na) 8\nb) 6\nc) 4\nd) 2\ne) 0", solution: "Manganeso $[Ar] 4s^2 3d^5$ tiene 0 electrones apareados en $d$.\n\n**Rpta.- (e) 0**", dominated: false, ankiDue: true },
+            { id: 454, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.54.- Tríada de Döbereiner:\na) Li, Na, K\nb) Co, Ni, Cu\nc) B, C, N", solution: "Litio, Sodio y Potasio.\n\n**Rpta.- (a)**", dominated: false, ankiDue: true },
+            { id: 455, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.55.- Los elementos se ordenan actualmente según:\na) Número de masa\nb) Peso atómico\nc) Número de protones", solution: "Número atómico / Protones.\n\n**Rpta.- (e)**", dominated: false, ankiDue: true },
+            { id: 456, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.56.- Mayor electronegatividad:\na) Sodio\nb) Fósforo\nc) Flúor", solution: "El Flúor (F).\n\n**Rpta.- (d) Flúor**", dominated: false, ankiDue: true },
+            { id: 457, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.57.- Elemento más electropositivo:\na) Sodio\nb) Hierro\nc) Flúor", solution: "El Sodio (Na).\n\n**Rpta.- (a) Sodio**", dominated: false, ankiDue: true },
+            { id: 458, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.58.- Elemento con masa 20 y 10 neutrones es de la familia:\na) Alcalino\nb) Gas noble\nc) Metal", solution: "$Z = 10$ (Neón) $\\implies$ Gas noble.\n\n**Rpta.- (e) Gas noble**", dominated: false, ankiDue: true },
+            { id: 459, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.59.- Kriptón es a gas noble como Yodo es a:\na) Alcalino\nb) Halógeno\nc) Metal", solution: "Halógeno.\n\n**Rpta.- (b) Halógeno**", dominated: false, ankiDue: true },
+            { id: 460, subject: "Química General", chapter: "NUMEROS CUANTICOS", type: "cuanticos", text: "4.60.- Elemento en estado líquido a temperatura ambiente:\na) Plata\nb) Niobio\nc) Titanio\nd) Ninguno", solution: "Hg y Br (ninguno en opciones a–d).\n\n**Rpta.- (e) Ninguno**", dominated: false, ankiDue: true }
+        ];
+
+        // =========================================================================
+        // LÓGICA DE ESTADO PERSISTENTE (CORRECCIÓN DE DOMINADOS Y ANKI PERMANENTES)
+        // =========================================================================
+       // =========================================================================
+        // LÓGICA DE ESTADO PERSISTENTE (CORREGIDA Y ROBUSTA)
+        // =========================================================================
+        const STORAGE_KEY = 'qmc101_user_state_v2'; // Clave actualizada para evitar conflictos previos
+
+        function loadQuestionsWithProgress() {
+            try {
+                // Limpiar rastros de versiones antiguas conflictivas si existen
+                if (localStorage.getItem('qmc101_questions') && !localStorage.getItem(STORAGE_KEY)) {
+                    localStorage.removeItem('qmc101_questions');
+                }
+
+                const rawData = localStorage.getItem(STORAGE_KEY);
+                if (!rawData) {
+                    return defaultQuestions.map(q => ({ ...q }));
+                }
+
+                const parsed = JSON.parse(rawData);
+                const progressMap = parsed.progress || {};
+                const customQuestions = Array.isArray(parsed.custom) ? parsed.custom : [];
+
+                const mergedDefault = defaultQuestions.map(q => {
+                    const savedState = progressMap[String(q.id)];
+                    if (savedState) {
+                        return {
+                            ...q,
+                            dominated: Boolean(savedState.dominated),
+                            ankiDue: Boolean(savedState.ankiDue)
+                        };
+                    }
+                    return { ...q };
+                });
+
+                return [...customQuestions, ...mergedDefault];
+            } catch (error) {
+                console.error("Error al leer el almacenamiento local:", error);
+                return defaultQuestions.map(q => ({ ...q }));
+            }
+        }
+
+        let questions = loadQuestionsWithProgress();
+
+        let currentSubject = "all";
+        let currentChapter = "all";
+        let currentSubfilter = "all";
+        let searchQuery = "";
+
+        function saveState() {
+            try {
+                const defaultIds = new Set(defaultQuestions.map(q => String(q.id)));
+                const progress = {};
+                const custom = [];
+
+                questions.forEach(q => {
+                    const strId = String(q.id);
+                    if (defaultIds.has(strId)) {
+                        progress[strId] = {
+                            dominated: Boolean(q.dominated),
+                            ankiDue: Boolean(q.ankiDue)
+                        };
+                    } else {
+                        custom.push(q);
+                    }
+                });
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ progress, custom }));
+            } catch (error) {
+                console.error("No se pudo guardar en localStorage:", error);
+            }
+            updateCounters();
+        }
+
+        function updateCounters() {
+            document.getElementById('cnt-all').innerText = questions.length;
+            const dueCount = questions.filter(q => q.ankiDue).length;
+            document.getElementById('anki-due-badge').innerText = dueCount;
+            
+            const dominatedCount = questions.filter(q => q.dominated).length;
+            const globalProgress = Math.round((dominatedCount / questions.length) * 100) || 0;
+            document.getElementById('global-progress-txt').innerText = globalProgress + '%';
+            document.getElementById('global-progress-bar').style.width = globalProgress + '%';
+
+            // Sidebar subjects list
+            const subjectsMap = {};
+            questions.forEach(q => {
+                if(!subjectsMap[q.subject]) subjectsMap[q.subject] = new Set();
+                subjectsMap[q.subject].add(q.chapter);
+            });
+            document.getElementById('subject-count-badge').innerText = Object.keys(subjectsMap).length;
+
+            const subList = document.getElementById('subjects-list');
+            subList.innerHTML = `
+                <button onclick="filterBySubject('all', 'all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${currentSubject === 'all' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                    <span>Todas las Materias</span>
+                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-900 rounded-full">${questions.length}</span>
+                </button>
+            `;
+            for(let subj in subjectsMap) {
+                subList.innerHTML += `
+                    <div class="space-y-1">
+                        <div class="text-[11px] font-bold text-slate-400 px-2 pt-2">${subj}</div>
+                        ${Array.from(subjectsMap[subj]).map(ch => {
+                            const chCount = questions.filter(item => item.subject === subj && item.chapter === ch).length;
+                            return `
+                            <button onclick="filterBySubject('${subj}', '${ch}')" class="w-full text-left pl-4 pr-3 py-1.5 rounded-xl text-xs ${currentSubject === subj && currentChapter === ch ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                                <span class="truncate">${ch}</span>
+                                <span class="text-[10px] px-1.5 py-0.2 bg-slate-950/70 rounded-full ml-1">${chCount}</span>
+                            </button>
+                        `}).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        window.filterBySubject = function(subj, ch) {
+            currentSubject = subj;
+            currentChapter = ch;
+            document.getElementById('breadcrumb-subject').innerText = subj === 'all' ? 'Todas las Materias' : subj;
+            document.getElementById('breadcrumb-chapter').innerText = ch === 'all' ? 'Todos los Capítulos' : ch;
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            updateCounters();
+            renderExercises();
+        }
+
+        function renderExercises() {
+            const listContainer = document.getElementById('exercises-list');
+            let filtered = questions.filter(q => {
+                if(currentSubject !== 'all' && q.subject !== currentSubject) return false;
+                if(currentChapter !== 'all' && q.chapter !== currentChapter) return false;
+                if(currentSubfilter === 'ejemplos' && q.type !== 'ejemplos') return false;
+                if(currentSubfilter === 'propuestos' && q.type !== 'propuestos') return false;
+                if(currentSubfilter === 'cuanticos' && q.type !== 'cuanticos' && q.chapter !== 'NUMEROS CUANTICOS') return false;
+                if(currentSubfilter === 'dominados' && !q.dominated) return false;
+                if(currentSubfilter === 'anki-due' && !q.ankiDue) return false;
+                if(searchQuery && !q.text.toLowerCase().includes(searchQuery.toLowerCase()) && !q.solution.toLowerCase().includes(searchQuery.toLowerCase()) && !q.id.toString().includes(searchQuery)) return false;
+                return true;
+            });
+
+            if(filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center text-slate-400">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl mb-2 text-amber-400"></i>
+                        <p class="text-sm font-medium">No se encontraron ejercicios con los filtros seleccionados.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(q => {
+                let badgeStyle = 'bg-purple-950 text-purple-300 border border-purple-800';
+                if (q.type === 'ejemplos') badgeStyle = 'bg-blue-950 text-blue-300 border border-blue-800';
+                if (q.type === 'cuanticos' || q.chapter === 'NUMEROS CUANTICOS') badgeStyle = 'bg-cyan-950 text-cyan-300 border border-cyan-800';
+
+                return `
+                <div class="bg-slate-900 border ${q.dominated ? 'border-emerald-800/60' : 'border-slate-800'} rounded-2xl p-5 shadow-md flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-cyan-400 font-mono font-bold text-xs rounded-full">#${q.id}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${badgeStyle}">${q.chapter.toUpperCase()}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAnki(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.ankiDue ? 'bg-amber-950/60 border-amber-800 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar para repaso Anki">
+                                <i class="fa-solid fa-brain"></i> ${q.ankiDue ? 'Repasar' : 'Repasado'}
+                            </button>
+                            <button onclick="toggleDominated(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.dominated ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar como dominado">
+                                <i class="fa-solid fa-check"></i> ${q.dominated ? 'Dominado' : 'Marcar Dominado'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-200 whitespace-pre-line font-medium leading-relaxed">
+                        ${q.text}
+                    </div>
+
+                    <div>
+                        <button onclick="toggleSolution(${q.id})" id="btn-sol-${q.id}" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución
+                        </button>
+                        <div id="sol-${q.id}" class="solution-accordion mt-3 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 whitespace-pre-line leading-relaxed">
+                            ${q.solution.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-400 text-sm">$1</strong>')}
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        window.toggleSolution = function(id) {
+            const solEl = document.getElementById(`sol-${id}`);
+            const btnEl = document.getElementById(`btn-sol-${id}`);
+            solEl.classList.toggle('open');
+            const isOpen = solEl.classList.contains('open');
+            btnEl.innerHTML = isOpen ? `<i class="fa-solid fa-eye-slash"></i> Ocultar Solución` : `<i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución`;
+        }
+
+        window.toggleDominated = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.dominated = !q.dominated;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        window.toggleAnki = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.ankiDue = !q.ankiDue;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        // Eventos generales
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+        document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Modales
+        const modalFormulas = document.getElementById('modal-formulas');
+        document.getElementById('btn-open-formulas').addEventListener('click', () => modalFormulas.classList.remove('hidden'));
+        document.getElementById('btn-close-formulas').addEventListener('click', () => modalFormulas.classList.add('hidden'));
+
+        const modalCreator = document.getElementById('modal-creator');
+        document.getElementById('btn-open-creator').addEventListener('click', () => modalCreator.classList.remove('hidden'));
+        document.getElementById('btn-close-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+        document.getElementById('btn-cancel-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+
+        const modalBackup = document.getElementById('modal-backup');
+        document.getElementById('btn-open-backup').addEventListener('click', () => modalBackup.classList.remove('hidden'));
+        document.getElementById('btn-close-backup').addEventListener('click', () => modalBackup.classList.add('hidden'));
+
+        // Agregar pregunta
+        document.getElementById('form-add-question').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newQ = {
+                id: Date.now(),
+                subject: document.getElementById('new-q-subject').value,
+                chapter: document.getElementById('new-q-chapter').value,
+                type: document.getElementById('new-q-type').value,
+                text: document.getElementById('new-q-text').value,
+                solution: document.getElementById('new-q-solution').value,
+                dominated: false,
+                ankiDue: true
+            };
+            questions.unshift(newQ);
+            saveState();
+            modalCreator.classList.add('hidden');
+            renderExercises();
+            e.target.reset();
+        });
+
+        // Búsqueda y Filtros
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderExercises();
+        });
+
+        document.querySelectorAll('.subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.subfilter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-cyan-600', 'text-white');
+                currentSubfilter = btn.getAttribute('data-type');
+                renderExercises();
+            });
+        });
+
+        document.getElementById('btn-review-anki').addEventListener('click', () => {
+            currentSubfilter = 'anki-due';
+            document.querySelectorAll('.subfilter-btn').forEach(b => {
+                b.classList.remove('bg-cyan-600', 'text-white');
+                b.classList.add('bg-slate-800', 'text-slate-300');
+                if(b.getAttribute('data-type') === 'anki-due') {
+                    b.classList.remove('bg-slate-800', 'text-slate-300');
+                    b.classList.add('bg-cyan-600', 'text-white');
+                }
+            });
+            renderExercises();
+        });
+
+        document.getElementById('btn-reveal-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.add('open'));
+        });
+        document.getElementById('btn-hide-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.remove('open'));
+        });
+
+        // Exportar / Importar / Sincronizar
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "banco_ejercicios_respaldo.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+            const fileReader = new FileReader();
+            if(e.target.files[0]) {
+                fileReader.readAsText(e.target.files[0], "UTF-8");
+                fileReader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        if(Array.isArray(imported)) {
+                            questions = imported;
+                            saveState();
+                            renderExercises();
+                            modalBackup.classList.add('hidden');
+                            alert("¡Base de datos y progreso importados con éxito!");
+                        }
+                    } catch(err) {
+                        alert("El archivo JSON no es válido.");
+                    }
+                };
+            }
+        });
+
+        document.getElementById('btn-reset-db').addEventListener('click', () => {
+            if(confirm("¿Deseas restablecer todo tu progreso (dominados y repasos) a cero?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem('qmc101_questions');
+                questions = defaultQuestions.map(q => ({ ...q }));
+                saveState();
+                renderExercises();
+                modalBackup.classList.add('hidden');
+            }
+        });
+
+        // Inicialización
+        updateCounters();
+        renderExercises();
+    </script>
+</body>
+</html>

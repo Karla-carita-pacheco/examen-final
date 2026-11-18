@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas Resueltas - Vectores (Leyva Naveros)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131a2a;
+            --border-color: #23304a;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --sol-bg: #070a12;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .container { max-width: 1050px; margin: 0 auto; }
+        header h1 { font-size: 1.9rem; color: var(--accent); margin-bottom: 8px; }
+        header p { color: var(--text-muted); font-size: 1rem; }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .controls input {
+            flex: 1;
+            min-width: 240px;
+            padding: 11px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+        .controls input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .filter-pill:hover {
+            border-color: var(--accent);
+        }
+        .filter-pill.active-all {
+            background: #0891b2;
+            border-color: #06b6d4;
+            color: #ffffff;
+        }
+        .filter-pill.active-hechos {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            color: #34d399;
+        }
+        .filter-pill.active-repasos {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #0b0f19;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--accent-hover); color: #fff; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        .exercise-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            transition: border-color 0.2s ease;
+        }
+        .exercise-card.status-hecho {
+            border-left: 4px solid #10b981;
+        }
+        .exercise-card.status-repaso {
+            border-left: 4px solid #f59e0b;
+        }
+        .ex-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .ex-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ex-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ex-badge {
+            background: #1e293b;
+            color: var(--accent);
+            border: 1px solid #334155;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+        .ex-page-ref {
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .action-pill {
+            padding: 5px 14px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #94a3b8;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .action-pill:hover {
+            border-color: #64748b;
+            color: #f1f5f9;
+        }
+        .action-pill.repaso-active {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: #f59e0b;
+            color: #fbbf24;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+        }
+        .action-pill.hecho-active {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #10b981;
+            color: #34d399;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+        }
+        .ex-title { font-size: 1.08rem; color: #e2e8f0; overflow-x: auto; }
+        .toggle-btn {
+            margin-top: 14px;
+            background: #1e293b;
+            color: var(--accent);
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .toggle-btn:hover { background: #334155; }
+        .solution-box {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background: var(--sol-bg);
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        .solution-box.active { display: block; }
+        .sol-step { margin-bottom: 10px; }
+        .sol-result {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #23304a;
+            color: #34d399;
+            font-weight: 600;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .top-nav {
+            width: 100%;
+            margin-bottom: 22px;
+        }
+        .top-nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+        @media (max-width: 768px) {
+            .top-nav ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .top-nav li a {
+            display: block;
+            text-align: center;
+            padding: 8px 12px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.2s ease;
+        }
+        .top-nav li a:hover,
+        .top-nav li a.active-link {
+            background-color: #0891b2;
+            border-color: #06b6d4;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav class="top-nav">
+        <ul>
+            <li><a href="nombres.html">nombres comunes</a></li>
+            <li><a href="analisis.html">analisis dimencional</a></li>
+            <li><a href="vectorespp.html">vectores ejercicios propuestos</a></li>
+            <li><a href="vectoresrr.html" class="active-link">vectores ejercicos resueltos</a></li>
+            <li><a href="exponentes.html">exponentes</a></li>
+            <li><a href="radicales.html">radicales</a></li>
+            <li><a href="factorisacion.html">factorisacion</a></li>
+            <li><a href="simplificacion.html">sinplificar</a></li>
+            <li><a href="productos.html">productos notables</a></li>
+            <li><a href="ecuaciones.html">ecuaciones</a></li>
+            <li><a href="logaritmos.html">logaritmos</a></li>
+            <li><a href="index.html">inicio</a></li>
+        </ul>
+    </nav>
+    <header>
+        <h1>Problemas Resueltos de Vectores (1 al 86)</h1>
+        <p>Transcripción fiel al texto oficial de Física I — Lic. Humberto Leyva Naveros</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Buscar por número (ej: 18, 54, 86), página (ej: pág. 40) o tema..." onkeyup="applyFilters()">
+        <div class="filter-group">
+            <button id="btnFilterAll" class="filter-pill active-all" onclick="setFilterMode('all')">Todos (<span id="countAll">0</span>)</button>
+            <button id="btnFilterHechos" class="filter-pill" onclick="setFilterMode('hechos')"><span style="color:#10b981;">✓</span> Echos (<span id="countHechos">0</span>)</button>
+            <button id="btnFilterRepasos" class="filter-pill" onclick="setFilterMode('repasos')">🧠 Repasos (<span id="countRepasos">0</span>)</button>
+        </div>
+        <button class="btn" onclick="toggleAll(true)">Mostrar Todas</button>
+        <button class="btn btn-outline" onclick="toggleAll(false)">Ocultar Todas</button>
+    </div>
+
+    <div id="exercisesContainer"></div>
+</div>
+
+<script>
+const ejercicios = [
+    {
+        id: 1,
+        pagina: "23",
+        enunciado: `Dado los vectores \\(\\vec{A} = (1, -1, -1)\\), \\(\\vec{B} = (-1, 1, 1)\\) y \\(\\vec{C} = (1, 1, 1)\\) y \\(n = 2\\), \\(m = -1\\), hallar las siguientes expresiones:<br>a) \\(\\vec{A} - m\\vec{B}\\) &nbsp;&nbsp;&nbsp; b) \\(|n\\vec{C}| + m\\) &nbsp;&nbsp;&nbsp; c) \\(|\\hat{a} - m\\vec{C}|\\) &nbsp;&nbsp;&nbsp; d) \\(\\vec{C} - n\\hat{b}\\)`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> \\(\\vec{A} - m\\vec{B} = (1, -1, -1) - (-1)(-1, 1, 1) = (1, -1, -1) - (1, -1, -1) = (0, 0, 0)\\)</div>
+            <div class="sol-step"><strong>b)</strong> \\(|2(1, 1, 1)| + (-1) = |(2, 2, 2)| - 1 = \\sqrt{12} - 1 = 2\\sqrt{3} - 1\\)</div>
+            <div class="sol-step"><strong>c)</strong> \\(|\\hat{a} - m\\vec{C}| = \\left|\\frac{(1, -1, -1)}{\\sqrt{3}} - (-1)(1, 1, 1)\\right| = \\left|\\frac{(1, -1, -1)}{\\sqrt{3}} + (1, 1, 1)\\right| = \\left|\\frac{(1+\\sqrt{3}, -1+\\sqrt{3}, -1+\\sqrt{3})}{\\sqrt{3}}\\right| = \\sqrt{12 - 2\\sqrt{3}/3}\\)</div>
+            <div class="sol-step"><strong>d)</strong> \\(\\vec{C} - n\\hat{b} = (1, 1, 1) - \\frac{2(-1, 1, 1)}{\\sqrt{3}} = \\frac{(\\sqrt{3}+2, \\sqrt{3}-2, \\sqrt{3}-2)}{\\sqrt{3}}\\)</div>
+        `
+    },
+    {
+        id: 2,
+        pagina: "23",
+        enunciado: `Si \\(\\vec{P} = (n, 1)\\) y \\(\\vec{Q} = (2n, n)\\), hallar \\(n\\) para que \\(\\vec{P} \\parallel \\vec{Q}\\).`,
+        solucion: `
+            <div class="sol-step">Por definición \\(\\vec{P} \\parallel \\vec{Q}\\), si \\(\\exists k \\in \\mathbb{R} / \\vec{P} = k\\vec{Q}\\).</div>
+            <div class="sol-step">Luego: \\((n, 1) = k(2n, n) = (2kn, kn)\\) por igualdad de componentes:</div>
+            <div class="sol-step">\\(n = 2kn \\; , \\; k = \\frac{1}{2} \\; , \\; 1 = kn = \\frac{1}{2}n\\)</div>
+            <div class="sol-result">Resultado: \\(n = 2\\)</div>
+        `
+    },
+    {
+        id: 3,
+        pagina: "23 - 24",
+        enunciado: `Si \\(\\vec{A} = (n, 3n)\\), \\(\\vec{A} - \\vec{B} = (3n, p)\\), \\(\\vec{B} \\parallel \\vec{A}\\), \\(|\\vec{A} - \\vec{B}| = 30\\). Hallar el módulo de \\(\\vec{B}\\).`,
+        solucion: `
+            <div class="sol-step">Como \\(\\vec{B} \\parallel \\vec{A} \\Rightarrow \\exists k \\in \\mathbb{R} / \\vec{B} = k\\vec{A}\\)</div>
+            <div class="sol-step">\\(\\vec{A} - \\vec{B} = \\vec{A} - k\\vec{A} = (1 - k)\\vec{A} = (3n, p)\\)</div>
+            <div class="sol-step">\\((1 - k)(n, 3n) = (3n, p) \\Rightarrow (1 - k)n = 3n \\; , \\; k = -2 \\; ; \\; (1 - k)3n = p \\; , \\; 9n = p\\)</div>
+            <div class="sol-step">Luego: \\(|\\vec{A} - \\vec{B}| = |(3n, p)| = |(3n, 9n)| = 30 \\Rightarrow 3|(n, 3n)| = 30 \\Rightarrow |(n, 3n)| = 10\\)</div>
+            <div class="sol-step">Pero: \\(\\vec{B} = \\vec{A} - (3n, 9n) = (n, 3n) - (3n, 9n) = (-2n, -6n) = -2(n, 3n)\\)</div>
+            <div class="sol-result">Su módulo: \\(|\\vec{B}| = 2|(n, 3n)| = 2 \\times 10 = 20\\)</div>
+        `
+    },
+    {
+        id: 4,
+        pagina: "24 - 25",
+        enunciado: `Los vectores \\(\\vec{P} = (1, 2, 1)\\) y \\(\\vec{Q} = (2, 1, 0)\\) son perpendiculares al vector \\(\\vec{R}\\). Además la proyección de \\(\\vec{R}\\) sobre \\(\\vec{M}\\) es \\(2(1, 1, 1)\\). Hallar el vector \\(\\vec{R} = (R_1, R_2, R_3)\\).`,
+        solucion: `
+            <div class="sol-step">Como: \\(\\vec{P} \\cdot \\vec{R} = (1, 2, 1) \\cdot (R_1, R_2, R_3) = 0 \\Rightarrow R_1 + 2R_2 + R_3 = 0 \\quad \\dots (1)\\)</div>
+            <div class="sol-step">\\(\\vec{Q} \\cdot \\vec{R} = (2, 1, 0) \\cdot (R_1, R_2, R_3) = 0 \\Rightarrow 2R_1 + R_2 = 0 \\quad \\dots (2)\\)</div>
+            <div class="sol-step">Como \\(\\text{Proy}_{\\vec{M}} \\vec{R} = (2, 2, 2)\\), entonces \\(\\vec{M} \\parallel (2, 2, 2) \\Rightarrow \\exists k \\in \\mathbb{R} / \\vec{M} = k(2, 2, 2)\\)</div>
+            <div class="sol-step">Luego: \\(\\text{Proy}_{\\vec{M}} \\vec{R} = \\frac{(\\vec{R} \\cdot \\vec{M})\\vec{M}}{|\\vec{M}|^2} = \\frac{[(R_1, R_2, R_3) \\cdot k(2, 2, 2)]}{|k(2, 2, 2)|^2} k(2, 2, 2) = \\frac{(2R_1 + 2R_2 + 2R_3)(2, 2, 2)}{k^2 12} k^2 = (2, 2, 2)\\)</div>
+            <div class="sol-step">\\(R_1 + R_2 + R_3 = 6 \\quad \\dots (3)\\)</div>
+            <div class="sol-result">De (1), (2) y (3): se obtiene \\(\\vec{R} = (3, -6, 9)\\)</div>
+        `
+    },
+    {
+        id: 5,
+        pagina: "25",
+        enunciado: `Sea \\(\\vec{A} = (1, -1, 1)\\) y \\(\\vec{B} = (2, 1, -1)\\). Hallar el vector \\(\\vec{P}\\) tal que \\(\\vec{A} \\times \\vec{P} = \\vec{B}\\) y \\(\\vec{A} \\cdot \\vec{P} = 1\\).`,
+        solucion: `
+            <div class="sol-step">\\(\\vec{A} \\times \\vec{P} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -1 & 1 \\\\ P_1 & P_2 & P_3 \\end{vmatrix} = (2, 1, -1)\\)</div>
+            <div class="sol-step">\\(\\hat{i}(-P_3 - P_2) - \\hat{j}(P_3 - P_1) + \\hat{k}(P_2 + P_1) = (2, 1, -1)\\)</div>
+            <div class="sol-step">\\(P_3 + P_2 = -2 \\; , \\; P_1 - P_3 = 1 \\; , \\; P_2 + P_1 = -1\\)</div>
+            <div class="sol-step">Se halla: \\(P_1 = \\frac{1}{3} \\; , \\; P_2 = -\\frac{4}{3} \\; , \\; P_3 = -\\frac{2}{3}\\)</div>
+            <div class="sol-step">Condición (\\(\\alpha\\)): \\(\\vec{A} \\cdot \\vec{P} = P_1 - P_2 + P_3 = 1\\) (satisface).</div>
+            <div class="sol-result">Luego: \\(\\vec{P} = \\frac{1}{3}(1, -4, -2)\\)</div>
+        `
+    },
+    {
+        id: 6,
+        pagina: "25 - 26",
+        enunciado: `Qué vector debe sumarse al vector \\((3, -2, 4)\\) para que se obtenga el vector \\((8, 0, 0)\\).`,
+        solucion: `
+            <div class="sol-step">Sea el vector pedido: \\(\\vec{A} = (A_1, A_2, A_3)\\), luego por la condición:</div>
+            <div class="sol-step">\\(\\vec{A} + (3, -2, 4) = (8, 0, 0) \\Rightarrow (A_1, A_2, A_3) + (3, -2, 4) = (8, 0, 0)\\)</div>
+            <div class="sol-step">\\(A_1 + 3 = 8 \\; , \\; A_2 - 2 = 0 \\; , \\; A_3 + 4 = 0\\)</div>
+            <div class="sol-result">\\(A_1 = 5 \\; , \\; A_2 = 2 \\; , \\; A_3 = -4 \\; , \\; \\vec{A} = (5, 2, -4)\\)</div>
+        `
+    },
+    {
+        id: 7,
+        pagina: "26",
+        enunciado: `Hallar un vector unitario con la dirección y sentido de la suma de los vectores \\(\\vec{A} = (2, 2, 2)\\) y \\(\\vec{B} = (2, -1, -1)\\).`,
+        solucion: `
+            <div class="sol-step">Hallemos la suma de los vectores: \\(\\vec{A} + \\vec{B} = (2, 2, 2) + (1, -1, -1) = (3, 1, 1)\\) (Nota del texto oficial).</div>
+            <div class="sol-result">El vector unitario solicitado es: \\(\\hat{u} = \\frac{(3, 1, 1)}{\\sqrt{9 + 1 + 1}} = \\frac{1}{\\sqrt{11}}(3, 1, 1)\\)</div>
+        `
+    },
+    {
+        id: 8,
+        pagina: "26",
+        enunciado: `Un objeto efectúa un desplazamiento \\(\\vec{B} = (8, -2, 1)\\) partiendo del punto \\(\\vec{A} = (2, 5, 1)\\). Hallar las coordenadas de su nueva posición.`,
+        solucion: `
+            <div class="sol-step">Las coordenadas de la nueva posición se obtienen sumando \\(\\vec{A}\\) y \\(\\vec{B}\\).</div>
+            <div class="sol-result">\\(\\vec{A} + \\vec{B} = (2, 5, 1) + (8, -2, 1) = (10, 3, 2)\\)</div>
+        `
+    },
+    {
+        id: 9,
+        pagina: "26 - 27",
+        enunciado: `Se añade una fuerza \\(\\vec{B}\\) a una fuerza que tiene por componentes \\(X\\) e \\(Y\\) de \\(8\\text{ N}\\) y \\((-5\\text{ N})\\). La resultante de las dos fuerzas está en la dirección \\(-X\\) y tiene una magnitud de \\(4\\text{ N}\\). Hallar la fuerza \\(\\vec{B}\\).`,
+        solucion: `
+            <div class="sol-step">Sea la fuerza \\(\\vec{B} = (B_x, B_y, B_z)\\) según la condición del problema:</div>
+            <div class="sol-step">\\(\\vec{B} + (8, -5, 0) = (-4, 0, 0) \\Rightarrow (B_x, B_y, B_z) + (8, -5, 0) = (-4, 0, 0)\\)</div>
+            <div class="sol-step">\\(B_x + 8 = -4 \\; , \\; B_y - 5 = 0 \\; , \\; B_z = 0 \\Rightarrow B_x = -12 \\; , \\; B_y = 5\\)</div>
+            <div class="sol-result">Luego: \\(\\vec{B} = (-12, 5, 0)\\)</div>
+        `
+    },
+    {
+        id: 10,
+        pagina: "27",
+        enunciado: `Un hombre camina 8 millas hacia el sur, gira \\(60^\\circ\\) hacia el este y camina 1 milla más. Ahora hace un giro en ángulo recto hacia el norte y camina 2 millas. ¿Cuál es su posición final respecto al punto de partida?`,
+        solucion: `
+            <div class="sol-step">La posición final se hallará como la suma de vectores. El origen de coordenadas coincide con el punto de partida del hombre:</div>
+            <div class="sol-step">\\(\\vec{A} = (0, -8)\\)</div>
+            <div class="sol-step">\\(\\vec{B} = (\\text{sen } 60^\\circ, -\\cos 60^\\circ)\\)</div>
+            <div class="sol-step">\\(\\vec{C} = (2\\cos 60^\\circ, 2\\text{sen } 60^\\circ)\\)</div>
+            <div class="sol-result">\\(\\vec{R} = \\vec{A} + \\vec{B} + \\vec{C} = \\left(\\frac{\\sqrt{3}}{2} + 2, -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\right)\\)</div>
+        `
+    },
+    {
+        id: 11,
+        pagina: "27",
+        enunciado: `Un vector \\(\\vec{P}\\) de módulo 6 tiene las tres componentes iguales. Hallar el vector.`,
+        solucion: `
+            <div class="sol-step">Sea el vector \\(\\vec{P} = (P_1, P_2, P_3)\\),</div>
+            <div class="sol-step">Su módulo: \\(\\sqrt{P_1^2 + P_2^2 + P_3^2} = \\sqrt{3P_1^2} = 6 \\; , \\; P_1 = \\frac{6}{\\sqrt{3}} = 2\\sqrt{3}\\)</div>
+            <div class="sol-result">Luego: \\(\\vec{P} = 2\\sqrt{3}(1, 1, 1)\\)</div>
+        `
+    },
+    {
+        id: 12,
+        pagina: "27 - 28",
+        enunciado: `Si \\(\\vec{A}\\) y \\(\\vec{B}\\) son vectores con el mismo módulo y forman un ángulo de \\(60^\\circ\\) entre ellos. Si la proyección vectorial de \\(\\vec{B}\\) sobre \\(\\vec{A}\\) es \\((4, 8)\\). Hallar los vectores \\(\\vec{A}\\) y \\(\\vec{B}\\).`,
+        solucion: `
+            <div class="sol-step">Sabemos por teoría: \\(\\text{Proy}_{\\vec{A}} \\vec{B} = \\frac{(\\vec{B} \\cdot \\vec{A})}{|\\vec{A}|^2} \\vec{A} = (4, 8)\\)</div>
+            <div class="sol-step">Como \\(B = A\\): \\(\\frac{(AA\\cos 60^\\circ)}{A^2} \\vec{A} = (4, 8) \\; ; \\; \\vec{A} = (8, 16)\\)</div>
+            <div class="sol-step">Sean las componentes de \\(\\vec{B} = (B_1, B_2)\\), como tienen el mismo módulo:</div>
+            <div class="sol-step">\\(\\sqrt{B_1^2 + B_2^2} = \\sqrt{(8)^2 + (16)^2} = \\sqrt{320} \\quad \\dots (1)\\)</div>
+            <div class="sol-step">\\(\\vec{A} \\cdot \\vec{B} = AA\\cos 60^\\circ = \\frac{1}{2}A^2 = \\frac{320}{2} = 160 \\Rightarrow 8B_1 + 16B_2 = 160 \\quad \\dots (2)\\)</div>
+            <div class="sol-step">De (1) y (2) se obtiene: \\(B_1 = 4 \\pm 8\\sqrt{3} \\; , \\; B_2 = 8 \\mp 4\\sqrt{3}\\)</div>
+            <div class="sol-result">Luego: \\(\\vec{B} = (4 \\pm 8\\sqrt{3}, 8 \\mp 4\\sqrt{3}) \\; , \\; \\vec{A} = (8, 16)\\)</div>
+        `
+    },
+    {
+        id: 13,
+        pagina: "28 - 29",
+        enunciado: `Si \\(|\\vec{P}| = 4\\), \\(|\\vec{Q}| = 3\\) y el ángulo formado por dichos vectores es \\(60^\\circ\\). Hallar el ángulo formado por los vectores \\(\\vec{P} + \\vec{Q}\\) y \\(\\vec{P} - \\vec{Q}\\).`,
+        solucion: `
+            <div class="sol-step">Por definición de producto escalar: \\(\\vec{P} \\cdot \\vec{Q} = PQ\\cos 60^\\circ = 4 \\times 3 \\times \\frac{1}{2} = 6\\)</div>
+            <div class="sol-step">\\(\\cos\\theta = \\frac{(\\vec{P} + \\vec{Q}) \\cdot (\\vec{P} - \\vec{Q})}{|\\vec{P} + \\vec{Q}||\\vec{P} - \\vec{Q}|} \\quad \\dots (1)\\)</div>
+            <div class="sol-step">\\((\\vec{P} + \\vec{Q}) \\cdot (\\vec{P} - \\vec{Q}) = |\\vec{P}|^2 - |\\vec{Q}|^2 = (4)^2 - (3)^2 = 7 \\quad \\dots (2)\\)</div>
+            <div class="sol-step">\\(|\\vec{P} + \\vec{Q}|^2 = (4)^2 + 2(6) + (3)^2 = 37 \\Rightarrow |\\vec{P} + \\vec{Q}| = \\sqrt{37} \\quad \\dots (3)\\)</div>
+            <div class="sol-step">\\(|\\vec{P} - \\vec{Q}|^2 = (4)^2 - 2(6) + (3)^2 = 13 \\Rightarrow |\\vec{P} - \\vec{Q}| = \\sqrt{13} \\quad \\dots (4)\\)</div>
+            <div class="sol-result">De (2), (3) y (4) en (1): \\(\\cos\\theta = \\frac{7}{\\sqrt{37} \\times \\sqrt{13}} \\; ; \\; \\theta = 73.89^\\circ\\)</div>
+        `
+    },
+    {
+        id: 14,
+        pagina: "29",
+        enunciado: `Hallar el ángulo agudo formado por las diagonales de un cubo.`,
+        solucion: `
+            <div class="sol-step">Por definición del producto escalar: \\(\\vec{P} \\cdot \\vec{Q} = PQ(\\cos\\theta)\\)</div>
+            <div class="sol-step">\\(\\vec{P} = (a, a, a) \\; , \\; \\vec{Q} = (a, a, -a)\\)</div>
+            <div class="sol-step">Luego: \\((a, a, a) \\cdot (a, a, -a) = \\sqrt{3a^2}\\sqrt{3a^2}\\cos\\theta\\)</div>
+            <div class="sol-result">\\(\\cos\\theta = \\frac{a^2}{3a^2} = \\frac{1}{3} \\; ; \\; \\theta = 70.52^\\circ\\)</div>
+        `
+    },
+    {
+        id: 15,
+        pagina: "29 - 30",
+        enunciado: `Hállese un vector que sea perpendicular al vector \\((2, 2, 2)\\) que cumpla la condición de tener la componente sobre el eje \\(z\\) nulo y sumando con el vector \\((-4, 0, -2)\\) tenga la primera componente el valor cero.`,
+        solucion: `
+            <div class="sol-step">Sea el vector pedido: \\(\\vec{A} = (A_1, A_2, 0)\\)</div>
+            <div class="sol-step">\\(\\vec{A} \\cdot (2, 2, 2) = 0 \\; , \\; 2A_1 + 2A_2 + 2(0) = 0 \\quad \\dots (1)\\)</div>
+            <div class="sol-step">\\((A_1, A_2, 0) + (-4, 0, -2) = (0, A_2, -2) \\Rightarrow A_1 - 4 = 0 \\; , \\; A_1 = 4\\)</div>
+            <div class="sol-step">En (1): \\(2(4) + 2A_2 = 0 \\; , \\; A_2 = -4\\)</div>
+            <div class="sol-result">Luego: \\(\\vec{A} = (4, -4, 0)\\)</div>
+        `
+    },
+    {
+        id: 16,
+        pagina: "30",
+        enunciado: `Construir un vector de módulo 5 y sea perpendicular a los vectores \\((1, -1, 0)\\) y \\((0, 1, -1)\\).`,
+        solucion: `
+            <div class="sol-step">Sea el vector \\(\\vec{B} = (B_1; B_2; B_3)\\), con \\(\\sqrt{B_1^2 + B_2^2 + B_3^2} = 5 \\quad \\dots (1)\\)</div>
+            <div class="sol-step">\\(\\vec{B} \\cdot (1, -1, 0) = 0 \\; ; \\; B_1 - B_2 = 0 \\; ; \\; B_1 = B_2\\)</div>
+            <div class="sol-step">\\(\\vec{B} \\cdot (0, 1, -1) = 0 \\; ; \\; B_2 - B_3 = 0 \\; ; \\; B_2 = B_3\\)</div>
+            <div class="sol-step">Luego reemplazando en (1): \\(B_1^2 + B_1^2 + B_1^2 = 25 \\; , \\; B_1 = \\frac{5}{\\sqrt{3}}\\)</div>
+            <div class="sol-result">Entonces: \\(\\vec{B} = \\frac{5}{\\sqrt{3}}(1, 1, 1)\\)</div>
+        `
+    },
+    {
+        id: 17,
+        pagina: "30 - 31",
+        enunciado: `Un vector de 3 unidades y dirección paralela a \\((-z)\\) y otro de igual magnitud que forma un ángulo de \\(30^\\circ\\) con el eje \\(Y\\). Hallar el vector diferencia, si están en el plano \\(YZ\\).`,
+        solucion: `
+            <div class="sol-step">Los vectores dados son: \\(\\vec{P} = 3(-\\hat{k}) \\; ; \\; \\vec{Q} = 3\\cos 30^\\circ\\hat{j} + 3\\text{sen } 30^\\circ\\hat{k}\\)</div>
+            <div class="sol-result">Luego: \\(\\vec{P} - \\vec{Q} = -3\\frac{\\sqrt{3}}{2}\\hat{j} - 4.5\\hat{k} = -1.5\\sqrt{3}\\hat{j} - 4.5\\hat{k}\\)</div>
+        `
+    },
+    {
+        id: 18,
+        pagina: "31",
+        enunciado: `Para qué valores de \\(a\\), \\(\\vec{A} = (a, -2, 1)\\) y \\(\\vec{B} = (2a, a, -4)\\) son perpendiculares.`,
+        solucion: `
+            <div class="sol-step">De la definición: \\(\\vec{A} \\cdot \\vec{B} = 0 \\; , \\; (a, -2, 1) \\cdot (2a, a, -4) = 0\\)</div>
+            <div class="sol-step">\\(2a^2 - 2a - 4 = 0\\)</div>
+            <div class="sol-result">\\(a = 1 \\; , \\; a = -2\\)</div>
+        `
+    },
+    {
+        id: 19,
+        pagina: "31",
+        enunciado: `Hallar la constante \\(a\\) de forma que los vectores \\((2, -1, 1)\\), \\((1, 2, -3)\\) y \\((3, a, 5)\\) sean coplanares.`,
+        solucion: `
+            <div class="sol-step">Por la definición de vectores coplanares: \\(|(2, -1, 1) \\cdot (1, 2, -3) \\times (3, a, 5)| = 0\\)</div>
+            <div class="sol-step">\\(\\begin{vmatrix} 2 & -1 & 1 \\\\ 1 & 2 & -3 \\\\ 3 & a & 5 \\end{vmatrix} = 0\\)</div>
+            <div class="sol-result">\\(a = -\\frac{22}{7}\\)</div>
+        `
+    },
+    {
+        id: 20,
+        pagina: "31 - 32",
+        enunciado: `Dos lados de un triángulo son los vectores \\(\\vec{A} = (3, 6, -2)\\) y \\(\\vec{B} = (4, -1, 3)\\). Hallar los ángulos del triángulo.`,
+        solucion: `
+            <div class="sol-step">Hallaremos el ángulo entre \\(\\vec{A}\\) y \\(\\vec{B}\\) (\\(\\theta\\)): \\(\\vec{A} \\cdot \\vec{B} = AB\\cos\\theta \\Rightarrow 12 - 6 - 6 = AB\\cos\\theta \\Rightarrow 0 = AB\\cos\\theta \\Rightarrow \\theta = 90^\\circ\\)</div>
+            <div class="sol-step">Por la ley de senos: \\(\\vec{A} - \\vec{B} = (3, 6, -2) - (4, -1, 3) = (-1, 7, -5) \\Rightarrow |\\vec{A} - \\vec{B}| = \\sqrt{(-1)^2 + 7^2 + (-5)^2} = \\sqrt{75}\\)</div>
+            <div class="sol-step">Luego: \\(\\frac{\\sqrt{75}}{\\text{sen } \\theta} = \\frac{B}{\\text{sen } \\beta} = \\frac{A}{\\text{sen } \\alpha}\\), si \\(B = \\sqrt{26} \\; , \\; A = \\sqrt{49} = 7\\)</div>
+            <div class="sol-step">\\(\\text{sen } \\beta = \\left(\\frac{\\sqrt{26}}{\\sqrt{75}}\\right)\\text{sen } 90^\\circ \\; , \\; \\beta = 36.07^\\circ\\)</div>
+            <div class="sol-result">\\(\\text{sen } \\alpha = \\left(\\frac{7}{\\sqrt{75}}\\right)\\text{sen } 90^\\circ \\; , \\; \\alpha = 53.92^\\circ\\)</div>
+        `
+    },
+    {
+        id: 21,
+        pagina: "32",
+        enunciado: `Hallar un vector paralelo al plano de los vectores \\(\\vec{B} = (1, 1, -2)\\) y \\(\\vec{C} = (-1, 2, 2)\\) y perpendicular al vector \\(\\vec{A} = (1, 0, -2)\\).`,
+        solucion: `
+            <div class="sol-step">Por definición de producto vectorial: \\(\\vec{D} \\perp \\vec{B} \\times \\vec{C} \\; , \\; \\vec{D} \\perp \\vec{A} \\Rightarrow \\text{Luego: } \\vec{D} = \\vec{A} \\times (\\vec{B} \\times \\vec{C})\\)</div>
+            <div class="sol-step">\\(\\vec{B} \\times \\vec{C} = \\begin{vmatrix} i & j & k \\\\ 1 & 1 & -2 \\\\ -1 & 2 & 2 \\end{vmatrix} = (6, 0, 3)\\)</div>
+            <div class="sol-step">\\(\\vec{A} \\times (6, 0, 3) = \\begin{vmatrix} i & j & k \\\\ 1 & 0 & -2 \\\\ 6 & 0 & 3 \\end{vmatrix} = (0, -15, 0)\\)</div>
+            <div class="sol-result">El vector pedido: \\(\\vec{D} = (0, -15, 0)\\)</div>
+        `
+    },
+    {
+        id: 22,
+        pagina: "33",
+        enunciado: `Dos vectores se hallan situados en el plano \\(XY\\) con su origen en el de coordenadas, el primero \\(\\vec{P}\\) forma un ángulo de \\(120^\\circ\\) con el eje \\(x\\) y el segundo \\(\\vec{R}\\) se halla colineal con el eje \\((-Y)\\). Si \\(P = 2\\) y \\(R = 3\\). Hallar el producto vectorial \\(\\vec{P} \\times \\vec{R}\\).`,
+        solucion: `
+            <div class="sol-step">Usando el gráfico adjunto se tiene: \\(\\vec{P} = 2\\cos 60^\\circ(-\\hat{i}) + 2\\text{sen } 60^\\circ\\hat{j} = (-1, \\sqrt{3}, 0)\\)</div>
+            <div class="sol-step">\\(\\vec{R} = 3(-\\hat{j}) = (0, -3, 0)\\)</div>
+            <div class="sol-result">Luego: \\(\\vec{P} \\times \\vec{R} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ -1 & \\sqrt{3} & 0 \\\\ 0 & -3 & 0 \\end{vmatrix} = (0, 0, 3)\\)</div>
+        `
+    },
+    {
+        id: 23,
+        pagina: "33 - 34",
+        enunciado: `Sea \\(ABCD\\) un paralelogramo. Demostrar: \\(\\overline{AB}^2 + \\overline{BC}^2 + \\overline{CD}^2 + \\overline{DA}^2 = \\overline{AC}^2 + \\overline{BD}^2\\)`,
+        solucion: `
+            <div class="sol-step">\\(\\overline{AB} + \\overline{BC} = \\overline{AC} \\Rightarrow (\\overline{AB} + \\overline{BC}) \\cdot (\\overline{AB} + \\overline{BC}) = \\overline{AC}^2 \\Rightarrow \\overline{AB}^2 + 2\\overline{AB} \\cdot \\overline{BC} + \\overline{BC}^2 = \\overline{AC}^2 \\quad \\dots (1)\\)</div>
+            <div class="sol-step">También se cumple: \\(\\overline{BC} + \\overline{CD} = \\overline{BD} \\; , \\; \\overline{AD} = \\overline{BC} \\Rightarrow (\\overline{CD} - \\overline{DA}) \\cdot (\\overline{CD} - \\overline{DA}) = \\overline{BD}^2 \\Rightarrow \\overline{CD}^2 - 2\\overline{DA} \\cdot \\overline{CD} + \\overline{DA}^2 = \\overline{BD}^2 \\quad \\dots (2)\\)</div>
+            <div class="sol-step">Sumando (1) y (2): \\(\\overline{AB}^2 + 2\\overline{AB} \\cdot \\overline{BC} + \\overline{BC}^2 + \\overline{CD}^2 - 2\\overline{DA} \\cdot \\overline{CD} + \\overline{DA}^2 = \\overline{AC}^2 + \\overline{BD}^2\\)</div>
+            <div class="sol-step">Como \\(\\overline{AB} \\cdot \\overline{BC} = AB \\cdot BC\\cos\\theta\\) y \\(\\overline{DA} \\cdot \\overline{CD} = BC \\cdot AB\\cos\\theta\\), se cancelan.</div>
+            <div class="sol-result">Demostrado: \\(\\overline{AB}^2 + \\overline{BC}^2 + \\overline{CD}^2 + \\overline{DA}^2 = \\overline{AC}^2 + \\overline{BD}^2\\)</div>
+        `
+    },
+    {
+        id: 24,
+        pagina: "34 - 35",
+        enunciado: `Demostrar que la distancia entre la recta que pasa por \\(R_1\\) y es paralela a \\(\\vec{A}\\) y la recta que pasa por \\(R_2\\) y es paralela a \\(\\vec{B}\\) es: \\(d = \\overline{R_1R_2} \\cdot \\frac{\\vec{A} \\times \\vec{B}}{|\\vec{A} \\times \\vec{B}|}\\).`,
+        solucion: `
+            <div class="sol-step">De la figura: \\(\\cos\\theta = \\frac{d}{R_1R_2} \\Rightarrow d = \\overline{R_1R_2}\\cos\\theta \\quad \\dots (1)\\)</div>
+            <div class="sol-step">Hallemos un vector unitario y perpendicular a \\(\\vec{A}\\) y \\(\\vec{B}\\): \\(\\hat{n} = \\frac{\\vec{A} \\times \\vec{B}}{|\\vec{A} \\times \\vec{B}|}\\)</div>
+            <div class="sol-step">Efectuamos el producto: \\(\\hat{n} \\cdot \\overline{R_1R_2} = R_1R_2\\cos\\theta = d\\)</div>
+            <div class="sol-result">Reemplazando el valor de \\(\\hat{n}\\): \\(d = \\overline{R_1R_2} \\cdot \\frac{\\vec{A} \\times \\vec{B}}{|\\vec{A} \\times \\vec{B}|}\\)</div>
+        `
+    },
+    {
+        id: 25,
+        pagina: "35 - 36",
+        enunciado: `Demostrar que si dos vectores tienen la misma magnitud \\(P\\), y hacen un ángulo \\(\\alpha\\), su suma tiene una magnitud \\(2P\\cos(\\alpha/2)\\) y su diferencia es \\(2P\\text{sen}(\\alpha/2)\\).`,
+        solucion: `
+            <div class="sol-step">Usamos la ley de cosenos: \\(|\\vec{P}| = |\\vec{R}| = P\\)</div>
+            <div class="sol-step">\\(|\\vec{P} + \\vec{R}| = \\sqrt{P^2 + R^2 + 2PR\\cos\\alpha} = \\sqrt{P^2 + P^2 + 2P^2\\cos\\alpha} = P\\sqrt{2(1 + \\cos\\alpha)}\\)</div>
+            <div class="sol-step">Pero: \\(1 + \\cos\\alpha = 2\\cos^2(\\frac{\\alpha}{2}) \\Rightarrow |\\vec{P} + \\vec{R}| = P\\sqrt{2 \\times 2\\cos^2(\\frac{\\alpha}{2})} = 2P\\cos\\frac{\\alpha}{2}\\)</div>
+            <div class="sol-step">Para la diferencia: \\(|\\vec{P} - \\vec{R}| = \\sqrt{P^2 + R^2 + 2PR\\cos(\\pi - \\alpha)} = P\\sqrt{2(1 - \\cos\\alpha)}\\)</div>
+            <div class="sol-result">Pero \\(1 - \\cos\\alpha = 2\\text{sen}^2(\\frac{\\alpha}{2}) \\Rightarrow |\\vec{P} - \\vec{R}| = P\\sqrt{2 \\times 2\\text{sen}^2(\\frac{\\alpha}{2})} = 2P\\text{sen}(\\frac{\\alpha}{2})\\)</div>
+        `
+    },
+    {
+        id: 26,
+        pagina: "36 - 37",
+        enunciado: `Si \\(\\vec{A}\\), \\(\\vec{B}\\) y \\(\\vec{C}\\) son vectores que van del origen a los puntos \\(A\\), \\(B\\) y \\(C\\). Demostrar que: \\(\\vec{A} \\times \\vec{B} + \\vec{B} \\times \\vec{C} + \\vec{C} \\times \\vec{A} = \\vec{D}\\) es perpendicular al plano \\(ABC\\).`,
+        solucion: `
+            <div class="sol-step">Tomamos 2 vectores \\(\\overline{AC}\\) y \\(\\overline{AB}\\) del plano \\(ABC\\): \\(\\overline{AC} = \\vec{C} - \\vec{A} \\; , \\; \\overline{AB} = \\vec{B} - \\vec{A}\\)</div>
+            <div class="sol-step">Luego: \\(\\overline{AB} \\times \\overline{AC} = (\\vec{B} - \\vec{A}) \\times (\\vec{C} - \\vec{A}) = \\vec{B} \\times (\\vec{C} - \\vec{A}) - \\vec{A} \\times (\\vec{C} - \\vec{A})\\)</div>
+            <div class="sol-step">\\(= \\vec{B} \\times \\vec{C} - \\vec{B} \\times \\vec{A} - \\vec{A} \\times \\vec{C} + \\vec{A} \\times \\vec{A} = \\vec{A} \\times \\vec{B} + \\vec{B} \\times \\vec{C} + \\vec{C} \\times \\vec{A} = \\vec{D}\\)</div>
+            <div class="sol-result">Se ve que \\(\\vec{D}\\) es perpendicular a los 2 vectores del plano, por lo tanto \\(\\vec{D}\\) es perpendicular al plano \\(ABC\\).</div>
+        `
+    },
+    {
+        id: 27,
+        pagina: "37",
+        enunciado: `Si los vectores \\(\\vec{A}\\) y \\(\\vec{B}\\) son ortogonales, demostrar que \\(|\\vec{A} + \\vec{B}| = |\\vec{A} - \\vec{B}|\\).`,
+        solucion: `
+            <div class="sol-step">\\((\\vec{A} + \\vec{B}) \\cdot (\\vec{A} + \\vec{B}) = |\\vec{A} + \\vec{B}|^2 = A^2 + 2\\vec{A} \\cdot \\vec{B} + B^2\\). Como \\(\\vec{A} \\cdot \\vec{B} = 0 \\Rightarrow A^2 + B^2 = |\\vec{A} + \\vec{B}|^2 \\quad \\dots (1)\\)</div>
+            <div class="sol-step">\\((\\vec{A} - \\vec{B}) \\cdot (\\vec{A} - \\vec{B}) = |\\vec{A} - \\vec{B}|^2 = A^2 - 2\\vec{A} \\cdot \\vec{B} + B^2\\). Como \\(\\vec{A} \\cdot \\vec{B} = 0 \\Rightarrow A^2 + B^2 = |\\vec{A} - \\vec{B}|^2 \\quad \\dots (2)\\)</div>
+            <div class="sol-result">De (1) y (2): \\(|\\vec{A} + \\vec{B}|^2 = |\\vec{A} - \\vec{B}|^2 \\Rightarrow |\\vec{A} + \\vec{B}| = |\\vec{A} - \\vec{B}|\\)</div>
+        `
+    },
+    {
+        id: 28,
+        pagina: "37 - 38",
+        enunciado: `Probar que si \\(\\vec{A} = \\vec{B} + \\vec{C}\\) y \\(\\vec{B} \\parallel \\vec{R}\\), entonces probar si \\(\\vec{A} \\parallel \\vec{R}\\) se cumple \\(\\vec{C} \\parallel \\vec{R}\\).`,
+        solucion: `
+            <div class="sol-step">Si: \\(\\vec{B} \\parallel \\vec{R} \\; ; \\; \\exists k \\in \\mathbb{R} / \\vec{B} = k\\vec{R}\\)</div>
+            <div class="sol-step">Si: \\(\\vec{A} \\parallel \\vec{R} \\; ; \\; \\exists m \\in \\mathbb{R} / \\vec{A} = m\\vec{R}\\)</div>
+            <div class="sol-result">Luego: \\(\\vec{C} = \\vec{A} - \\vec{B} = m\\vec{R} - k\\vec{R} = (m - k)\\vec{R}\\), como \\((m - k) \\in \\mathbb{R}\\) entonces \\(\\vec{C} \\parallel \\vec{R}\\).</div>
+        `
+    },
+    {
+        id: 29,
+        pagina: "38",
+        enunciado: `Si \\(\\vec{A} = \\vec{B} + \\vec{C}\\) y \\(\\vec{B}\\) es perpendicular a \\(\\vec{R}\\), \\(\\vec{C}\\) es paralelo a \\(\\vec{R}\\), entonces demostrar: \\(\\vec{C} = \\frac{(\\vec{A} \\cdot \\vec{R})\\vec{R}}{R^2}\\).`,
+        solucion: `
+            <div class="sol-step">Como \\(\\vec{B}\\) es perpendicular a \\(\\vec{R}\\): \\(\\vec{B} \\cdot \\vec{R} = 0\\)</div>
+            <div class="sol-step">Como \\(\\vec{C}\\) es paralelo a \\(\\vec{R}\\), \\(\\exists m \\in \\mathbb{R} / \\vec{C} = m\\vec{R}\\)</div>
+            <div class="sol-step">Efectuamos el producto escalar: \\(\\vec{A} \\cdot \\vec{R} = (\\vec{B} + \\vec{C}) \\cdot \\vec{R} = \\vec{B} \\cdot \\vec{R} + \\vec{C} \\cdot \\vec{R} = 0 + m\\vec{R} \\cdot \\vec{R} = mR^2\\)</div>
+            <div class="sol-result">\\(m = \\frac{\\vec{A} \\cdot \\vec{R}}{R^2}\\), reemplazando el valor de \\(m\\): \\(\\vec{C} = m\\vec{R} = \\frac{(\\vec{A} \\cdot \\vec{R})\\vec{R}}{R^2}\\)</div>
+        `
+    },
+    {
+        id: 30,
+        pagina: "38",
+        enunciado: `Demostrar que: \\(\\vec{A} \\cdot (\\vec{B} \\times \\vec{C}) = \\vec{B} \\cdot (\\vec{C} \\times \\vec{A}) = \\vec{C} \\cdot (\\vec{A} \\times \\vec{B})\\)`,
+        solucion: `
+            <div class="sol-step">Usaremos propiedades de determinantes:</div>
+            <div class="sol-step">\\(\\vec{A} \\cdot (\\vec{B} \\times \\vec{C}) = \\begin{vmatrix} A_1 & A_2 & A_3 \\\\ B_1 & B_2 & B_3 \\\\ C_1 & C_2 & C_3 \\end{vmatrix} = -\\begin{vmatrix} B_1 & B_2 & B_3 \\\\ A_1 & A_2 & A_3 \\\\ C_1 & C_2 & C_3 \\end{vmatrix} = (-1)(-1)\\begin{vmatrix} B_1 & B_2 & B_3 \\\\ C_1 & C_2 & C_3 \\\\ A_1 & A_2 & A_3 \\end{vmatrix} = \\vec{B} \\cdot (\\vec{C} \\times \\vec{A})\\)</div>
+            <div class="sol-result">De igual forma intercambiando dos filas nuevamente: \\(\\vec{B} \\cdot (\\vec{C} \\times \\vec{A}) = (-1)(-1)\\begin{vmatrix} C_1 & C_2 & C_3 \\\\ A_1 & A_2 & A_3 \\\\ B_1 & B_2 & B_3 \\end{vmatrix} = \\vec{C} \\cdot (\\vec{A} \\times \\vec{B})\\)</div>
+        `
+    },
+    {
+        id: 31,
+        pagina: "39",
+        enunciado: `Demostrar que: \\(\\vec{A} \\times (\\vec{B} \\times \\vec{C}) + \\vec{B} \\times (\\vec{C} \\times \\vec{A}) + \\vec{C} \\times (\\vec{A} \\times \\vec{B}) = 0\\)`,
+        solucion: `
+            <div class="sol-step">Usaremos una propiedad de vectores: \\(\\vec{P} \\times (\\vec{Q} \\times \\vec{R}) = (\\vec{P} \\cdot \\vec{R})\\vec{Q} - (\\vec{P} \\cdot \\vec{Q})\\vec{R}\\)</div>
+            <div class="sol-step">Luego operamos cada sumando por separado:</div>
+            <div class="sol-step">\\(\\vec{A} \\times (\\vec{B} \\times \\vec{C}) = (\\vec{A} \\cdot \\vec{C})\\vec{B} - (\\vec{A} \\cdot \\vec{B})\\vec{C}\\)</div>
+            <div class="sol-step">\\(\\vec{B} \\times (\\vec{C} \\times \\vec{A}) = (\\vec{B} \\cdot \\vec{A})\\vec{C} - (\\vec{B} \\cdot \\vec{C})\\vec{A}\\)</div>
+            <div class="sol-step">\\(\\vec{C} \\times (\\vec{A} \\times \\vec{B}) = (\\vec{C} \\cdot \\vec{B})\\vec{A} - (\\vec{C} \\cdot \\vec{A})\\vec{B}\\)</div>
+            <div class="sol-result">Sumando miembro a miembro y sabiendo que \\((\\vec{P} \\cdot \\vec{R}) = (\\vec{R} \\cdot \\vec{P})\\):<br>\\(\\vec{A} \\times (\\vec{B} \\times \\vec{C}) + \\vec{B} \\times (\\vec{C} \\times \\vec{A}) + \\vec{C} \\times (\\vec{A} \\times \\vec{B}) = (\\vec{A} \\cdot \\vec{C})\\vec{B} - (\\vec{A} \\cdot \\vec{B})\\vec{C} + (\\vec{A} \\cdot \\vec{B})\\vec{C} - (\\vec{B} \\cdot \\vec{C})\\vec{A} + (\\vec{B} \\cdot \\vec{C})\\vec{A} - (\\vec{A} \\cdot \\vec{C})\\vec{B} = 0\\)</div>
+        `
+    },
+    {
+        id: 32,
+        pagina: "39",
+        enunciado: `Probar que dos vectores cualesquiera de un espacio, verifica la identidad: \\(|\\vec{A} + \\vec{B}|^2 - |\\vec{A} - \\vec{B}|^2 = 4\\vec{A} \\cdot \\vec{B}\\)`,
+        solucion: `
+            <div class="sol-step">Se demostró en el problema (27):</div>
+            <div class="sol-step">\\(|\\vec{A} + \\vec{B}|^2 = A^2 + 2\\vec{A} \\cdot \\vec{B} + B^2\\)</div>
+            <div class="sol-step">\\(|\\vec{A} - \\vec{B}|^2 = A^2 - 2\\vec{A} \\cdot \\vec{B} + B^2\\)</div>
+            <div class="sol-step">Operando: \\(|\\vec{A} + \\vec{B}|^2 - |\\vec{A} - \\vec{B}|^2 = A^2 + 2\\vec{A} \\cdot \\vec{B} + B^2 - A^2 + 2\\vec{A} \\cdot \\vec{B} - B^2\\)</div>
+            <div class="sol-result">\\(|\\vec{A} + \\vec{B}|^2 - |\\vec{A} - \\vec{B}|^2 = 4\\vec{A} \\cdot \\vec{B}\\)</div>
+        `
+    },
+    {
+        id: 33,
+        pagina: "39 - 40",
+        enunciado: `Simplificar: \\((\\vec{A} + \\vec{B}) \\cdot (\\vec{B} \\times \\vec{C}) \\times (\\vec{C} + \\vec{A})\\)`,
+        solucion: `
+            <div class="sol-step">\\((\\vec{A} + \\vec{B}) \\cdot [(\\vec{B} + \\vec{C}) \\times (\\vec{C} + \\vec{A})] = (\\vec{A} + \\vec{B}) \\cdot [\\vec{B} \\times (\\vec{C} + \\vec{A}) + \\vec{C} \\times (\\vec{C} + \\vec{A})]\\)</div>
+            <div class="sol-step">\\(= (\\vec{A} + \\vec{B}) \\cdot [\\vec{B} \\times \\vec{C} + \\vec{B} \\times \\vec{A} + \\vec{C} \\times \\vec{C} + \\vec{C} \\times \\vec{A}] = (\\vec{A} + \\vec{B}) \\cdot [\\vec{B} \\times \\vec{C} + \\vec{B} \\times \\vec{A} + \\vec{C} \\times \\vec{A}]\\)</div>
+            <div class="sol-step">\\(= \\vec{B} \\cdot (\\vec{B} \\times \\vec{C}) + \\vec{B} \\cdot (\\vec{B} \\times \\vec{A}) + \\vec{B} \\cdot (\\vec{C} \\times \\vec{A}) + \\vec{A} \\cdot (\\vec{B} \\times \\vec{C}) + \\vec{A} \\cdot (\\vec{B} \\times \\vec{A}) + \\vec{A} \\cdot (\\vec{C} \\times \\vec{A})\\)</div>
+            <div class="sol-step">Pero: \\(\\vec{A} \\cdot (\\vec{B} \\times \\vec{A}) = \\vec{B} \\cdot (\\vec{A} \\times \\vec{A}) = 0\\) y \\(\\vec{A} \\cdot (\\vec{C} \\times \\vec{A}) = \\vec{B} \\cdot (\\vec{B} \\times \\vec{C}) = \\vec{B} \\cdot (\\vec{B} \\times \\vec{A}) = 0\\)</div>
+            <div class="sol-result">Luego: \\((\\vec{A} + \\vec{B}) \\cdot [(\\vec{B} + \\vec{C}) \\times (\\vec{C} + \\vec{A})] = \\vec{A} \\cdot (\\vec{B} \\times \\vec{C}) + \\vec{B} \\cdot (\\vec{C} \\times \\vec{A}) = \\vec{A} \\cdot (\\vec{B} \\times \\vec{C}) + \\vec{A} \\cdot (\\vec{B} \\times \\vec{C}) = 2\\vec{A} \\cdot (\\vec{B} \\times \\vec{C})\\)</div>
+        `
+    },
+    {
+        id: 34,
+        pagina: "40",
+        enunciado: `Hallar los cosenos directores de la recta que pasa por los puntos \\(A(1, 1, 1)\\) y \\(B(2, -3, -2)\\).`,
+        solucion: `
+            <div class="sol-step">Hallamos el vector \\(\\overline{AB} = \\vec{B} - \\vec{A}\\)</div>
+            <div class="sol-step">\\(\\overline{AB} = (2, -3, -2) - (1, 1, 1) = (1, -4, -3)\\) su módulo \\(\\overline{AB} = \\sqrt{26}\\).</div>
+            <div class="sol-step">El ángulo que hace la recta con:</div>
+            <div class="sol-step">El eje \\(X\\): \\(\\cos\\alpha = \\frac{1}{\\sqrt{26}} \\; , \\; \\alpha = 78.69^\\circ\\)</div>
+            <div class="sol-step">El eje \\(Y\\): \\(\\cos\\beta = \\frac{-4}{\\sqrt{26}} \\; , \\; \\beta = 141.67^\\circ\\)</div>
+            <div class="sol-result">El eje \\(Z\\): \\(\\cos\\gamma = \\frac{-3}{\\sqrt{26}} \\; , \\; \\gamma = 126.04^\\circ\\)</div>
+        `
+    },
+    {
+        id: 35,
+        pagina: "40 - 41",
+        enunciado: `Hallar el área del paralelogramo, cuyas diagonales son \\(\\vec{A} = (3, 1, -2)\\) y \\(\\vec{B} = (1, -3, 4)\\).`,
+        solucion: `
+            <div class="sol-step">Del gráfico se tiene: \\(\\vec{P} + \\vec{Q} = \\vec{A}\\) y \\(\\vec{Q} - \\vec{P} = \\vec{B}\\)</div>
+            <div class="sol-step">Luego: \\(\\vec{Q} = \\frac{\\vec{A} + \\vec{B}}{2} = (2, -1, 1) \\; ; \\; \\vec{P} = \\frac{\\vec{A} - \\vec{B}}{2} = (1, 2, -3)\\)</div>
+            <div class="sol-step">Por definición de producto vectorial: \\(\\text{Area}_{\\square} = |\\vec{P} \\times \\vec{Q}|\\)</div>
+            <div class="sol-step">Donde: \\(\\vec{P} \\times \\vec{Q} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & 2 & -3 \\\\ 2 & -1 & 1 \\end{vmatrix} = (-1, -7, -5)\\)</div>
+            <div class="sol-result">Su módulo: \\(|\\vec{P} \\times \\vec{Q}| = \\sqrt{75}\\)</div>
+        `
+    },
+    {
+        id: 36,
+        pagina: "41",
+        enunciado: `Hallar el volumen del paralelepípedo cuyas aristas son: \\(\\vec{A} = (2, -3, 4)\\), \\(\\vec{B} = (1, 2, -1)\\) y \\(\\vec{C} = (3, -1, 2)\\)`,
+        solucion: `
+            <div class="sol-step">Por definición de producto triple: \\(\\text{Vol} = |\\vec{C} \\cdot (\\vec{A} \\times \\vec{B})|\\)</div>
+            <div class="sol-step">\\(\\vec{C} \\cdot (\\vec{A} \\times \\vec{B}) = \\begin{vmatrix} 3 & -1 & 2 \\\\ 2 & -3 & 4 \\\\ 1 & 2 & -1 \\end{vmatrix} = 3(-5) + (-6) + 2(7) = -7\\)</div>
+            <div class="sol-result">\\(\\text{Vol} = |-7| = 7\\)</div>
+        `
+    },
+    {
+        id: 37,
+        pagina: "42",
+        enunciado: `Hallar la distancia desde el punto \\((6, -4, 4)\\) a la recta que pasa por \\((2, 1, 2)\\) y \\((3, -1, 4)\\).`,
+        solucion: `
+            <div class="sol-step">Sea la distancia \\(d\\) solicitada: \\(d = \\overline{PQ}\\text{sen }\\theta\\)</div>
+            <div class="sol-step">\\(\\overline{PQ} = (4, -5, 2) \\; , \\; \\overline{PQ} = \\sqrt{45}\\)</div>
+            <div class="sol-step">\\(\\overline{PR} = (1, -2, 2) \\; , \\; \\overline{PR} = 3\\)</div>
+            <div class="sol-step">\\(\\overline{PQ} \\cdot \\overline{PR} = \\overline{PQ}\\,\\overline{PR}\\cos\\theta \\Rightarrow 4 + 10 + 4 = \\sqrt{45}(3)\\cos\\theta \\Rightarrow \\cos\\theta = \\frac{2}{\\sqrt{5}}\\)</div>
+            <div class="sol-result">Luego: \\(d = \\overline{PQ}\\text{sen }\\theta = \\sqrt{45}\\sqrt{1 - \\cos^2\\theta} = \\sqrt{45}\\sqrt{1 - \\left(\\frac{2}{\\sqrt{5}}\\right)^2} = 3\\)</div>
+        `
+    },
+    {
+        id: 38,
+        pagina: "42",
+        enunciado: `Demostrar que: \\(\\overline{PQ} + \\overline{PR} = 2\\overline{PS}\\) para la figura dada (donde \\(S\\) es punto medio de \\(QR\\)).`,
+        solucion: `
+            <div class="sol-step">Por la suma y diferencia de vectores:</div>
+            <div class="sol-step">\\(\\overline{PQ} + \\overline{PR} = \\overline{PQ} + \\overline{PS} + \\overline{SR} = \\overline{PS} + \\overline{SQ} + \\overline{PS} + \\overline{SR}\\)</div>
+            <div class="sol-step">\\(= 2\\overline{PS} + \\overline{SQ} + \\overline{SR} = 2\\overline{PS} + \\overline{SQ} + \\overline{QS} = 2\\overline{PS} - \\overline{QS} + \\overline{QS}\\)</div>
+            <div class="sol-result">\\(\\overline{PQ} + \\overline{PR} = 2\\overline{PS}\\)</div>
+        `
+    },
+    {
+        id: 39,
+        pagina: "42 - 43",
+        enunciado: `Demostrar la igualdad vectorial \\(\\overline{OA} + \\overline{OB} + \\overline{OC} = \\overline{OP} + \\overline{OQ} + \\overline{OR}\\), siendo \\(O\\) un punto cualquiera interior al triángulo \\(ABC\\), \\(P\\), \\(Q\\) y \\(R\\) los puntos medios de los lados \\(AB\\), \\(BC\\) y \\(CA\\) respectivamente.`,
+        solucion: `
+            <div class="sol-step">Sea el triángulo dado y las direcciones dadas:</div>
+            <div class="sol-step">\\(\\overline{OA} + \\overline{OB} + \\overline{OC} = (\\overline{OP} - \\overline{AP}) + (\\overline{OQ} - \\overline{BQ}) + (\\overline{OR} - \\overline{CR})\\)</div>
+            <div class="sol-step">\\(= \\overline{OP} + \\overline{OQ} + \\overline{OR} - (\\overline{AP} + \\overline{BQ} + \\overline{CR}) = \\overline{OP} + \\overline{OQ} + \\overline{OR} - \\left(\\frac{1}{2}\\overline{AB} + \\frac{1}{2}\\overline{BC} + \\frac{1}{2}\\overline{CA}\\right)\\)</div>
+            <div class="sol-result">\\(= \\overline{OP} + \\overline{OQ} + \\overline{OR} - \\frac{1}{2}(\\overline{AB} + \\overline{BC} + \\overline{CA}) = \\overline{OP} + \\overline{OQ} + \\overline{OR} - \\frac{1}{2}\\vec{0} = \\overline{OP} + \\overline{OQ} + \\overline{OR}\\)</div>
+        `
+    },
+    {
+        id: 40,
+        pagina: "43 - 44",
+        enunciado: `Sean \\(\\vec{A}\\) y \\(\\vec{B}\\) los vectores de posición respecto de un origen \\(O\\), de los puntos \\(A\\) y \\(B\\), respectivamente. Por otra parte, sea \\(C\\) un punto que divide al segmento \\(AB\\) en la relación \\(m : n\\). Demostrar que el vector de posición de \\(C\\) viene dado por \\(\\vec{C} = \\frac{n\\vec{A} + m\\vec{B}}{n + m}\\) independiente del origen elegido.`,
+        solucion: `
+            <div class="sol-step">Sea el vector unitario \\(\\hat{u}\\) en la dirección del vector \\(\\overline{AB}\\).</div>
+            <div class="sol-step">Luego por suma de vectores: \\(\\vec{A} + \\overline{AC} = \\vec{C} \\Rightarrow \\vec{A} + m\\hat{u} = \\vec{C} \\quad \\dots (1)\\)</div>
+            <div class="sol-step">\\(\\vec{C} + \\overline{CB} = \\vec{B} \\Rightarrow \\vec{C} + n\\hat{u} = \\vec{B} \\quad \\dots (2)\\)</div>
+            <div class="sol-step">De (1) y (2): \\(\\hat{u} = \\frac{\\vec{C} - \\vec{A}}{m} = \\frac{\\vec{B} - \\vec{C}}{n} \\; , \\; n\\vec{C} - n\\vec{A} = m\\vec{B} - m\\vec{C} \\; , \\; (n + m)\\vec{C} = n\\vec{A} + m\\vec{B}\\)</div>
+            <div class="sol-result">\\(\\vec{C} = \\frac{n\\vec{A} + m\\vec{B}}{n + m}\\)</div>
+        `
+    },
+    {
+        id: 41,
+        pagina: "44",
+        enunciado: `Dado el triángulo \\(ABC\\), y el punto \\(P\\) es la intersección de las medianas del triángulo dado. Demostrar: \\(\\overline{OP} = \\frac{1}{3}(\\overline{OA} + \\overline{OB} + \\overline{OC})\\)`,
+        solucion: `
+            <div class="sol-step">Sea \\(M\\) el punto medio de \\(CB\\) y \\(P\\) el punto de intersección de las medianas. Por suma de vectores:</div>
+            <div class="sol-step">\\(\\overline{OP} + \\overline{PM} = \\overline{OM} \\; , \\; \\overline{OP} = \\overline{OM} - \\overline{PM}\\)</div>
+            <div class="sol-step">\\(\\overline{OP} = \\overline{OB} + \\overline{BM} - \\frac{1}{3}\\overline{AM} = \\overline{OB} + \\frac{1}{2}\\overline{BC} - \\frac{1}{3}(\\overline{OM} - \\overline{OA})\\)</div>
+            <div class="sol-step">\\(= \\overline{OB} + \\frac{1}{2}(\\overline{OC} - \\overline{OB}) - \\frac{1}{3}(\\overline{OB} + \\overline{BM} - \\overline{OA}) = \\frac{1}{2}\\overline{OB} + \\frac{1}{2}\\overline{OC} - \\frac{1}{3}\\left[\\frac{1}{2}\\overline{OB} + \\frac{1}{2}\\overline{OC} - \\overline{OA}\\right]\\)</div>
+            <div class="sol-result">\\(= \\frac{1}{2}\\overline{OB} + \\frac{1}{2}\\overline{OC} - \\frac{1}{6}\\overline{OB} - \\frac{1}{6}\\overline{OC} + \\frac{1}{3}\\overline{OA} = \\frac{1}{3}(\\overline{OA} + \\overline{OB} + \\overline{OC})\\)</div>
+        `
+    },
+    {
+        id: 42,
+        pagina: "44 - 45",
+        enunciado: `Se tiene un cuadrilátero \\(ABCD\\) en el espacio. Se unen los puntos medios de los lados del cuadrilátero y determina un paralelogramo \\(LMNS\\), demostrar que el centro es el vector: \\(\\vec{T} = \\frac{1}{4}(\\vec{A} + \\vec{B} + \\vec{C} + \\vec{D})\\), tal como se indica en la figura.`,
+        solucion: `
+            <div class="sol-step">Por la suma de vectores:</div>
+            <div class="sol-step">\\(\\overline{OT} = \\overline{OL} + \\overline{LT} = \\overline{OA} + \\overline{AL} + \\frac{1}{2}\\overline{LN} = \\overline{OA} + \\frac{1}{2}\\overline{AB} + \\frac{1}{2}(\\overline{LM} + \\overline{MN})\\)</div>
+            <div class="sol-step">\\(\\overline{OT} = \\vec{A} + \\frac{1}{2}\\vec{B} - \\frac{1}{2}\\vec{A} + \\frac{1}{2}(\\overline{LB} + \\overline{BM}) + \\frac{1}{2}(\\overline{MC} + \\overline{CN})\\)</div>
+            <div class="sol-step">\\(= \\frac{1}{2}\\vec{A} + \\frac{1}{2}\\vec{B} + \\frac{1}{2}\\left(\\frac{1}{2}\\overline{AB} + \\frac{1}{2}\\overline{BC}\\right) + \\frac{1}{2}\\left(\\frac{1}{2}\\overline{BC} + \\frac{1}{2}\\overline{CD}\\right)\\)</div>
+            <div class="sol-step">\\(= \\frac{1}{2}\\vec{A} + \\frac{1}{2}\\vec{B} + \\frac{1}{4}(\\vec{B} - \\vec{A}) + \\frac{1}{4}(\\vec{C} - \\vec{B}) + \\frac{1}{4}(\\vec{C} - \\vec{B}) + \\frac{1}{4}(\\vec{D} - \\vec{C})\\)</div>
+            <div class="sol-result">\\(= \\frac{1}{4}(\\vec{A} + \\vec{B} + \\vec{C} + \\vec{D})\\)</div>
+        `
+    },
+    {
+        id: 43,
+        pagina: "45 - 46",
+        enunciado: `Demostrar que las medianas de un triángulo se cortan en un punto que se denomina baricentro a \\(\\frac{1}{3}\\) del lado y \\(\\frac{2}{3}\\) del vértice opuesto.`,
+        solucion: `
+            <div class="sol-step">Por la suma de vectores: \\(\\overline{AO} + \\overline{ON} = \\overline{AN} \\; , \\; q\\overline{AM} = \\overline{AO} \\; ; \\; p\\overline{CN} = \\overline{ON} \\; , \\; \\frac{1}{2}\\overline{AB} = \\overline{AN}\\)</div>
+            <div class="sol-step">Reemplazando: \\(q\\overline{AM} + p\\overline{CN} = \\frac{1}{2}\\overline{AB} \\Rightarrow q\\left(\\overline{AB} + \\frac{1}{2}\\overline{BC}\\right) + p\\left(\\frac{1}{2}\\overline{AB} - \\overline{AC}\\right) = \\frac{1}{2}\\overline{AB}\\)</div>
+            <div class="sol-step">Pero \\(\\overline{BC} = \\overline{AC} - \\overline{AB}\\): \\(\\left(q + \\frac{1}{2}p - \\frac{1}{2}\\right)\\overline{AB} + \\frac{1}{2}q(\\overline{AC} - \\overline{AB}) - p\\overline{AC} = 0\\)</div>
+            <div class="sol-step">\\(\\left(\\frac{1}{2}q + \\frac{1}{2}p - \\frac{1}{2}\\right)\\overline{AB} + \\left(\\frac{1}{2}q - p\\right)\\overline{AC} = 0\\)</div>
+            <div class="sol-result">Luego los coeficientes tienen que ser nulos: \\(\\frac{1}{2}q + \\frac{1}{2}p - \\frac{1}{2} = 0 \\; , \\; \\frac{1}{2}q - p = 0 \\Rightarrow p = \\frac{1}{3} \\; , \\; q = \\frac{2}{3}\\)</div>
+        `
+    },
+    {
+        id: 44,
+        pagina: "46 - 47",
+        enunciado: `Probar que el triángulo inscrito en un semicírculo de radio \\(R\\) es rectángulo.`,
+        solucion: `
+            <div class="sol-step">Probaremos que \\(\\overline{AB}\\) es perpendicular a \\(\\overline{CB}\\). De la figura: \\(\\overline{AO} + \\overline{OB} = \\overline{AB}\\) y \\(\\overline{OC} + \\overline{CB} = \\overline{OB}\\).</div>
+            <div class="sol-step">Efectuamos el producto escalar de: \\(\\overline{AB} \\cdot \\overline{CB} = (\\overline{AO} + \\overline{OB}) \\cdot (\\overline{OB} - \\overline{OC})\\)</div>
+            <div class="sol-step">\\(= \\overline{AO} \\cdot \\overline{OB} - \\overline{AO} \\cdot \\overline{OC} + \\overline{OB} \\cdot \\overline{OB} - \\overline{OB} \\cdot \\overline{OC}\\)</div>
+            <div class="sol-step">Pero \\(\\overline{AO} = \\overline{OC} = \\overline{OB} = R\\): \\(\\overline{AB} \\cdot \\overline{CB} = \\overline{AO} \\cdot \\overline{OB} - R^2 + R^2 - \\overline{OB} \\cdot \\overline{OC} = \\overline{OB} \\cdot (\\overline{AO} - \\overline{OC}) = \\overline{OB} \\cdot \\vec{0} = 0\\)</div>
+            <div class="sol-result">Luego \\(\\overline{AB}\\) es perpendicular a \\(\\overline{CB}\\) y el triángulo que forman en \\(B\\) es recto.</div>
+        `
+    },
+    {
+        id: 45,
+        pagina: "47",
+        enunciado: `Demostrar que las bisectrices de los ángulos de un triángulo se cortan en un punto, que se llama incentro y corresponde al centro de la circunferencia inscrita al triángulo.`,
+        solucion: `
+            <div class="sol-step">Sean las bisectrices \\(L_1, L_2, L_3\\), por construcción hay que probar que: \\(\\overline{AM} \\cdot \\overline{OM} = \\overline{BC} \\cdot \\overline{ON} = \\overline{AC} \\cdot \\overline{OP} = 0\\)</div>
+            <div class="sol-step">\\(\\overline{AM} \\cdot \\overline{OM} = \\overline{AM} \\cdot (\\overline{AM} - \\overline{AO}) = \\overline{AM} \\cdot \\overline{AM} - \\overline{AM} \\cdot \\overline{AO} \\quad \\dots (1)\\)</div>
+            <div class="sol-step">La proyección de \\(\\overline{AO}\\) sobre \\(\\overline{AB}\\): \\(\\overline{AO} \\cdot \\hat{u} = \\overline{AO}\\cos\\alpha = \\overline{AM}\\)</div>
+            <div class="sol-step">Reemplazando en (1): \\(\\overline{AM} \\cdot \\overline{OM} = (\\overline{AM})^2 - \\overline{AM}\\,\\overline{AO}\\cos\\alpha = (\\overline{AM})^2 - (\\overline{AM})^2 = 0\\). Luego \\(AM\\) es perpendicular a \\(\\overline{OM}\\).</div>
+            <div class="sol-result">De igual forma se demuestra \\(\\overline{BC} \\cdot \\overline{ON} = 0\\) y \\(\\overline{AC} \\cdot \\overline{OP} = 0\\). En los triángulos rectángulos \\(AMO\\) y \\(APO\\): \\(\\overline{OM} = \\overline{AO}\\text{sen }\\alpha = \\overline{OP} = \\overline{ON} = R\\) (radio de la circunferencia).</div>
+        `
+    },
+    {
+        id: 46,
+        pagina: "48",
+        enunciado: `Demostrar que la mediana a la base de un triángulo isósceles es perpendicular a la base.`,
+        solucion: `
+            <div class="sol-step">Hay que demostrar que: \\(\\overline{BM} \\cdot \\overline{AC} = 0\\)</div>
+            <div class="sol-step">\\(\\left(\\frac{1}{2}\\overline{AC} - \\overline{AB}\\right) \\cdot (\\overline{AB} + \\overline{BC}) = \\left[\\frac{1}{2}(\\overline{AB} + \\overline{BC}) - \\overline{AB}\\right] \\cdot (\\overline{AB} + \\overline{BC})\\)</div>
+            <div class="sol-step">\\(= \\left(\\frac{1}{2}\\overline{BC} - \\frac{1}{2}\\overline{AB}\\right) \\cdot (\\overline{AB} + \\overline{BC}) = \\frac{1}{2}(\\overline{BC} - \\overline{AB}) \\cdot (\\overline{BC} + \\overline{AB}) = \\frac{1}{2}(\\overline{BC}^2 - \\overline{AB}^2)\\)</div>
+            <div class="sol-result">Por ser triángulo isósceles: \\(\\overline{AB} = \\overline{BC}\\), luego: \\(\\overline{BM} \\cdot \\overline{AC} = \\frac{1}{2}(\\overline{BC}^2 - \\overline{BC}^2) = 0\\)</div>
+        `
+    },
+    {
+        id: 47,
+        pagina: "48",
+        enunciado: `Probar la ley de cosenos de un triángulo cualquiera plano.`,
+        solucion: `
+            <div class="sol-step">Por suma de vectores: \\(\\vec{Q} + \\vec{R} = \\vec{P} \\; , \\; \\vec{R} = \\vec{P} - \\vec{Q}\\)</div>
+            <div class="sol-step">\\(\\vec{R} \\cdot \\vec{R} = (\\vec{P} - \\vec{Q}) \\cdot (\\vec{P} - \\vec{Q})\\)</div>
+            <div class="sol-step">\\(R^2 = \\vec{P} \\cdot \\vec{P} - \\vec{P} \\cdot \\vec{Q} - \\vec{P} \\cdot \\vec{Q} + \\vec{Q} \\cdot \\vec{Q} = P^2 - 2PQ\\cos\\theta + Q^2\\)</div>
+            <div class="sol-result">\\(R^2 = P^2 + Q^2 - 2PQ\\cos\\theta\\)</div>
+        `
+    },
+    {
+        id: 48,
+        pagina: "48 - 49",
+        enunciado: `Dado un rombo \\(APQR\\) demostrar que sus diagonales son perpendiculares.`,
+        solucion: `
+            <div class="sol-step">Dado el gráfico hay que demostrar que: \\(\\overline{AQ} \\cdot \\overline{RP} = 0\\), donde \\(\\overline{AQ} = \\overline{AP} + \\overline{PQ}\\) y \\(\\overline{RP} = \\overline{AP} - \\overline{AR}\\)</div>
+            <div class="sol-step">Efectuamos el producto escalar: \\(\\overline{AQ} \\cdot \\overline{RP} = (\\overline{AP} + \\overline{PQ}) \\cdot (\\overline{AP} - \\overline{AR}) = \\overline{AP} \\cdot \\overline{AP} - \\overline{AP} \\cdot \\overline{AR} + \\overline{PQ} \\cdot \\overline{AP} - \\overline{PQ} \\cdot \\overline{AR}\\)</div>
+            <div class="sol-step">Por ser un rombo: \\(\\overline{AP} = \\overline{AR} = \\overline{PQ} = \\overline{RQ}\\), además \\(\\overline{AP} = \\overline{RQ} \\; , \\; \\overline{PQ} = \\overline{AR}\\)</div>
+            <div class="sol-result">Luego: \\(\\overline{AQ} \\cdot \\overline{RP} = \\overline{AP}^2 - \\overline{AP} \\cdot \\overline{AR} + \\overline{AR} \\cdot \\overline{AP} - \\overline{AR} \\cdot \\overline{AR} = \\overline{AP}^2 - \\overline{AR}^2 = \\overline{AP}^2 - \\overline{AP}^2 = 0\\)</div>
+        `
+    },
+    {
+        id: 49,
+        pagina: "49 - 50",
+        enunciado: `Probar la ley de senos en un triángulo cualquiera plano.`,
+        solucion: `
+            <div class="sol-step">Por suma de vectores: \\(\\overline{AB} + \\overline{BC} = \\overline{AC} \\Rightarrow \\overline{AB} + \\overline{BC} - \\overline{AC} = \\overline{AB} + \\overline{BC} + \\overline{CA} = \\vec{0}\\)</div>
+            <div class="sol-step">Luego: \\(\\overline{AB} \\times (\\overline{AB} + \\overline{BC} + \\overline{CA}) = \\vec{0} \\Rightarrow \\overline{AB} \\times \\overline{BC} = \\overline{CA} \\times \\overline{AB}\\)</div>
+            <div class="sol-step">Tomando el módulo del producto vectorial: \\(\\overline{AB}\\,\\overline{BC}\\text{sen } B = \\overline{CA}\\,\\overline{AB}\\text{sen } A \\Rightarrow \\frac{\\text{sen } B}{CA} = \\frac{\\text{sen } A}{BC}\\)</div>
+            <div class="sol-step">Ahora efectuamos el producto: \\(\\overline{BC} \\times (\\overline{AB} + \\overline{BC} + \\overline{CA}) = \\vec{0} \\Rightarrow \\overline{BC} \\times \\overline{AB} = \\overline{BC} \\times \\overline{CA} \\Rightarrow \\frac{\\text{sen } B}{CA} = \\frac{\\text{sen } C}{AB}\\)</div>
+            <div class="sol-result">En forma análoga se obtiene: \\(\\frac{\\text{sen } A}{BC} = \\frac{\\text{sen } C}{AB}\\)</div>
+        `
+    },
+    {
+        id: 50,
+        pagina: "50 - 51",
+        enunciado: `Dado el cuadrilátero cualquiera \\(PQRS\\) y \\(A\\) y \\(B\\) los puntos medios de sus diagonales, demostrar que: \\(\\overline{PQ}^2 + \\overline{QR}^2 + \\overline{RS}^2 + \\overline{SP}^2 = \\overline{PR}^2 + \\overline{QS}^2 + 4\\overline{AB}^2\\)`,
+        solucion: `
+            <div class="sol-step">Por suma de vectores: \\(\\overline{AB} = \\overline{PB} - \\overline{PA} = \\frac{1}{2}(\\overline{PS} + \\overline{PQ}) - \\frac{1}{2}(\\overline{PQ} + \\overline{QR}) = \\frac{1}{2}(\\overline{PS} - \\overline{QR}) \\quad \\dots (1)\\)</div>
+            <div class="sol-step">También: \\(\\overline{AB} = \\frac{1}{2}(\\overline{PS} + \\overline{PQ}) - \\frac{1}{2}(\\overline{PS} - \\overline{RS}) = \\frac{1}{2}(\\overline{PQ} + \\overline{RS}) \\quad \\dots (2)\\)</div>
+            <div class="sol-step">Elevando al cuadrado (1) y (2) y sumando: \\(8\\overline{AB}^2 = \\overline{PQ}^2 + \\overline{RS}^2 + \\overline{PS}^2 + \\overline{QR}^2 - 2(\\overline{PS} \\cdot \\overline{QR} + \\overline{PQ} \\cdot \\overline{RS}) \\quad \\dots (3)\\)</div>
+            <div class="sol-step">De las diagonales \\(\\overline{PR}\\) y \\(\\overline{QS}\\): \\(2(\\overline{PR}^2 + \\overline{QS}^2) = \\overline{PS}^2 + \\overline{QR}^2 + \\overline{PQ}^2 + \\overline{RS}^2 + 2(\\overline{PS} \\cdot \\overline{QR} - \\overline{PQ} \\cdot \\overline{RS}) \\quad \\dots (4)\\)</div>
+            <div class="sol-result">Sumando (3) y (4) y simplificando: \\(4\\overline{AB}^2 + \\overline{PR}^2 + \\overline{QS}^2 = \\overline{PQ}^2 + \\overline{QR}^2 + \\overline{RS}^2 + \\overline{PS}^2\\)</div>
+        `
+    },
+    {
+        id: 51,
+        pagina: "51",
+        enunciado: `Demostrar que \\(|\\vec{A} \\times \\vec{B}|^2 + (\\vec{A} \\cdot \\vec{B})^2 = A^2 B^2\\).`,
+        solucion: `
+            <div class="sol-step">Por definición de producto vectorial: \\(\\vec{A} \\times \\vec{B} = AB\\text{sen }\\theta\\hat{\\mu}_m \\; , \\; |\\vec{A} \\times \\vec{B}| = AB\\text{sen }\\theta \\Rightarrow |\\vec{A} \\times \\vec{B}|^2 = A^2 B^2 \\text{sen}^2\\theta \\quad \\dots (1)\\)</div>
+            <div class="sol-step">Por definición de producto escalar: \\(\\vec{A} \\cdot \\vec{B} = AB\\cos\\theta \\Rightarrow (\\vec{A} \\cdot \\vec{B})^2 = A^2 B^2 \\cos^2\\theta \\quad \\dots (2)\\)</div>
+            <div class="sol-result">Sumando (1) y (2): \\(|\\vec{A} \\times \\vec{B}|^2 + (\\vec{A} \\cdot \\vec{B})^2 = A^2 B^2 (\\text{sen}^2\\theta + \\cos^2\\theta) = A^2 B^2\\)</div>
+        `
+    },
+    {
+        id: 52,
+        pagina: "52",
+        enunciado: `Hallar la ecuación de la recta que pasa por los puntos \\(A(1, -1, 2)\\) y \\(B(2, 1, -1)\\) y la distancia entre los puntos \\(A\\) y \\(B\\).`,
+        solucion: `
+            <div class="sol-step">Sea el punto \\(P(x, y, z)\\) de la recta \\(AB\\).</div>
+            <div class="sol-step">Luego: \\(\\frac{x - 1}{2 - 1} = \\frac{y + 1}{1 + 1} = \\frac{z - 2}{-1 - 2} \\Rightarrow \\frac{x - 1}{1} = \\frac{y + 1}{2} = \\frac{z - 2}{-3}\\)</div>
+            <div class="sol-result">Hallamos el vector \\(\\overline{AB} = (2 - 1, 1 + 1, -1 - 2) = (1, 2, -3)\\), su módulo es la distancia pedida: \\(|\\overline{AB}| = \\sqrt{1^2 + 2^2 + (-3)^2} = \\sqrt{14}\\).</div>
+        `
+    },
+    {
+        id: 53,
+        pagina: "52 - 53",
+        enunciado: `Hallar la distancia del primer punto \\(A(2, 5, 6)\\) a la recta que pasa por el punto \\(B(-4, 2, -3)\\) y es paralelo al vector \\(\\vec{C} = (-4, -1, 2)\\). Hallar también la distancia del punto \\(A\\) al plano que pasa por \\(B\\) y es perpendicular a \\(\\vec{C}\\).`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> La distancia pedida es \\(d\\); usaremos el producto vectorial: \\(|\\overline{BA} \\times \\vec{C}| = \\overline{BA}\\,\\vec{C}\\text{sen }\\theta = C d\\)</div>
+            <div class="sol-step">\\(\\overline{BA} = (6, 3, 9) \\; , \\; C = \\sqrt{(-4)^2 + (-1)^2 + (2)^2} = \\sqrt{21}\\)</div>
+            <div class="sol-step">\\(\\overline{BA} \\times \\vec{C} = \\begin{vmatrix} \\hat{u} & \\hat{j} & \\hat{k} \\\\ 6 & 3 & 9 \\\\ -4 & -1 & 2 \\end{vmatrix} = (15, 48, 6) \\; , \\; |\\overline{BA} \\times \\vec{C}| = \\sqrt{2565}\\)</div>
+            <div class="sol-step">\\(d = \\frac{|\\overline{BA} \\times \\vec{C}|}{C} = \\frac{\\sqrt{2565}}{\\sqrt{21}} = 11\\) (aprox. según texto oficial).</div>
+            <div class="sol-result"><strong>b)</strong> Para hallar \\(h\\): usaremos el producto escalar: \\(|\\overline{BA} \\cdot \\vec{C}| = C h \\Rightarrow h = \\frac{\\overline{BA} \\cdot \\vec{C}}{C} = \\frac{96}{\\sqrt{21}} = 20.9\\)</div>
+        `
+    },
+    {
+        id: 54,
+        pagina: "53 - 54",
+        enunciado: `Dado una recta por \\(A(1, 1, 1)\\) paralela al vector \\(\\vec{M} = (2, -1, 1)\\) y un punto \\(B(1, 2, 3)\\) del plano que es perpendicular a \\(\\vec{N} = (-1, 1, 1)\\).<br>a) Hallar las ecuaciones de la recta y el plano.<br>b) Hallar el punto de intersección de la recta y el plano.<br>c) Hallar el ángulo entre la línea y el plano.`,
+        solucion: `
+            <div class="sol-step"><strong>a.1)</strong> Ecuación vectorial de la recta: \\(P(x, y, z) = (1, 1, 1) + k(2, -1, 1) = (1 + 2k, 1 - k, 1 + k)\\)<br>Ecuación simétrica: \\(\\frac{x - 1}{2} = \\frac{y - 1}{-1} = \\frac{z - 1}{1} \\quad \\dots (1)\\)</div>
+            <div class="sol-step"><strong>a.2)</strong> Ecuación del plano: \\(\\overline{BR} \\cdot \\vec{N} = 0 \\Rightarrow (x - 1, y - 2, z - 3) \\cdot (-1, 1, 1) = 0 \\Rightarrow -x + 1 + y - 2 + z - 3 = 0 \\Rightarrow x - y + z - 2 = 0 \\quad \\dots (2)\\)</div>
+            <div class="sol-step"><strong>b)</strong> De (1) y (2): \\(y = 3 - \\frac{x}{2} \\; , \\; z = x + \\frac{1}{2}\\). Reemplazando en (2): \\(x - \\left[\\frac{3 - x}{2}\\right] - \\left[\\frac{x - 1}{2}\\right] - 2 = 0 \\Rightarrow x = 1.5 \\; , \\; y = 0.75 \\; , \\; z = 1.25\\), punto \\(S(1.5, 0.75, 1.25)\\).</div>
+            <div class="sol-result"><strong>c)</strong> \\(\\cos\\theta = \\frac{\\vec{M} \\cdot \\vec{N}}{MN} = \\frac{(2, -1, 1) \\cdot (-1, 1, 1)}{\\sqrt{6}\\sqrt{3}} = \\frac{-4}{\\sqrt{18}} \\; , \\; \\theta = 160.52^\\circ\\). El ángulo pedido: \\(\\frac{\\pi}{2} - \\theta = -70.52^\\circ\\)</div>
+        `
+    },
+    {
+        id: 55,
+        pagina: "54 - 55",
+        enunciado: `Dado los vectores \\(\\vec{P} = (1, -1, 1)\\), \\(\\vec{Q} = (-1, 1, 1)\\) y \\(\\vec{R} = (1, -1, -2)\\). Hallar un vector que sea paralelo al plano que contiene a \\(\\vec{Q}\\) y \\(\\vec{R}\\), que sea perpendicular a \\(\\vec{P}\\) y su módulo sea igual a 2.`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> Sea \\(\\vec{M}\\) el vector pedido. \\(\\vec{M}\\) es paralelo a \\((\\vec{Q} \\times \\vec{R}) \\times \\vec{P}\\), luego: \\(\\vec{M} = \\frac{2(\\vec{Q} \\times \\vec{R}) \\times \\vec{P}}{|(\\vec{Q} \\times \\vec{R}) \\times \\vec{P}|}\\).</div>
+            <div class="sol-step">Hallamos: \\(\\vec{Q} \\times \\vec{R} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ -1 & 1 & 1 \\\\ 1 & -1 & -2 \\end{vmatrix} = (-1, -1, 0)\\) y \\((\\vec{Q} \\times \\vec{R}) \\times \\vec{P} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ -1 & -1 & 0 \\\\ 1 & -1 & 1 \\end{vmatrix} = (-1, 1, 2)\\)</div>
+            <div class="sol-step">Su módulo: \\(|(\\vec{Q} \\times \\vec{R}) \\times \\vec{P}| = \\sqrt{1 + 1 + 4} = \\sqrt{6} \\Rightarrow \\vec{M} = \\frac{2(-1, 1, 2)}{\\sqrt{6}}\\)</div>
+            <div class="sol-result"><strong>b)</strong> Por el otro método (sistema de ecuaciones): \\(\\vec{M} = \\frac{2(-1, 1, 2)}{\\sqrt{6}}\\) o \\(\\vec{M} = \\frac{2(+1, -1, -2)}{\\sqrt{6}}\\)</div>
+        `
+    },
+    {
+        id: 56,
+        pagina: "55 - 56",
+        enunciado: `Hallar la ecuación del plano en forma cartesiana que pasa por el punto \\(A(3, -4, 2)\\) y sea paralelo al plano \\(2x + y - 2z = 0\\). Cuál es la distancia entre los planos.`,
+        solucion: `
+            <div class="sol-step">El vector normal al plano \\(L_1\\) es \\(\\vec{N} = (2, 1, -2)\\), luego la ecuación del plano \\(L_2\\) es: \\(\\overline{AP} \\cdot \\vec{N} = 0\\)</div>
+            <div class="sol-step">\\((x - 3, y + 4, z - 2) \\cdot (2, 1, -2) = 0 \\Rightarrow 2x - 6 + y + 4 - 2z + 4 = 0 \\Rightarrow 2x + y - 2z + 2 = 0\\) (o \\(2x + y - 2z = -2\\))</div>
+            <div class="sol-result">Distancia entre planos: \\(d = (\\vec{P}_1 - \\vec{P}_2) \\cdot \\hat{n} = \\frac{(2x_1 + y_1 - 2z_1)}{3} - \\frac{(2x_2 + y_2 - 2z_2)}{3} = \\frac{6}{3} - \\frac{(-2)}{3} = \\frac{6 + 2}{3} = \\frac{8}{3}\\)</div>
+        `
+    },
+    {
+        id: 57,
+        pagina: "56 - 57",
+        enunciado: `Sumar gráfica y analíticamente los vectores \\(\\vec{P}\\), \\(\\vec{Q}\\) y \\(\\vec{R}\\) que se muestran en la figura (\\(P = 4\\) en \\(+X\\); \\(Q = 10\\) en segundo cuadrante con triángulo \\(1, \\sqrt{3}\\); \\(R = 3\\) en \\(-Y\\)).`,
+        solucion: `
+            <div class="sol-step"><strong>a) Gráficamente:</strong> Se traza el polígono vectorial uniendo extremo con origen desde \\(\\vec{P}\\), seguido de \\(\\vec{Q}\\) y \\(\\vec{R}\\).</div>
+            <div class="sol-step"><strong>b) Analíticamente:</strong> \\(\\vec{P} = 4\\hat{i} \\; , \\; \\vec{Q} = 10\\cos 60^\\circ(-\\hat{i}) + 10\\text{sen } 60^\\circ(\\hat{j}) \\; , \\; \\vec{R} = 3(-\\hat{j})\\)</div>
+            <div class="sol-step">La suma: \\(\\vec{P} + \\vec{Q} + \\vec{R} = 4\\hat{i} + 10 \\times \\frac{1}{2}(-\\hat{i}) + 10 \\times \\frac{\\sqrt{3}}{2}\\hat{j} + 3(-\\hat{j})\\)</div>
+            <div class="sol-result">\\(\\vec{P} + \\vec{Q} + \\vec{R} = -\\hat{i} + 5.65\\hat{j}\\)</div>
+        `
+    },
+    {
+        id: 58,
+        pagina: "57",
+        enunciado: `El vector resultante de dos vectores tiene 30 unidades de magnitud y hace ángulos de \\(37^\\circ\\) y \\(45^\\circ\\) con ellos. Hallar la magnitud de los vectores.`,
+        solucion: `
+            <div class="sol-step">Por la ley de senos: \\(\\frac{30}{\\text{sen } 98^\\circ} = \\frac{B}{\\text{sen } 37^\\circ} = \\frac{A}{\\text{sen } 45^\\circ}\\)</div>
+            <div class="sol-step">\\(B = \\frac{30\\text{sen } 37^\\circ}{\\text{sen } 98^\\circ} = 18.22\\)</div>
+            <div class="sol-result">\\(A = \\frac{30\\text{sen } 45^\\circ}{\\text{sen } 98^\\circ} = 21.41\\)</div>
+        `
+    },
+    {
+        id: 59,
+        pagina: "57 - 58",
+        enunciado: `Dos vectores forman un ángulo de \\(110^\\circ\\). Uno de ellos tiene 20 unidades de longitud y hace un ángulo de \\(37^\\circ\\) con el vector suma de ambos. Hallar la magnitud del segundo vector y el vector suma.`,
+        solucion: `
+            <div class="sol-step">Por la ley de senos: \\(\\frac{20}{\\text{sen } 73^\\circ} = \\frac{|\\vec{B}|}{\\text{sen } 37^\\circ} = \\frac{|\\vec{A} + \\vec{B}|}{\\text{sen } 70^\\circ}\\)</div>
+            <div class="sol-result">\\(|\\vec{B}| = \\frac{20\\text{sen } 37^\\circ}{\\text{sen } 73^\\circ} = 12.58 \\; , \\; |\\vec{A} + \\vec{B}| = \\frac{20\\text{sen } 70^\\circ}{\\text{sen } 73^\\circ} = 19.65\\)</div>
+        `
+    },
+    {
+        id: 60,
+        pagina: "58",
+        enunciado: `Los vectores del origen a los puntos \\(A, B, C, D\\), son: \\(\\vec{A} = (1, 1, 1)\\) y \\(\\vec{B} = (2, 3, 0)\\); \\(\\vec{C} = (3, 5, -2)\\) y \\(\\vec{D} = (0, -1, 1)\\). Demuestre que las rectas \\(\\overline{AB}\\) y \\(\\overline{CD}\\) son paralelos y hállese la relación de sus longitudes.`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> Hallemos: \\(\\overline{AB} = \\vec{B} - \\vec{A} = (2, 3, 0) - (1, 1, 1) = (1, 2, -1)\\)<br>\\(\\overline{CD} = \\vec{D} - \\vec{C} = (0, -1, 1) - (3, 5, -2) = (-3, -6, 3)\\)<br>Se puede ver que \\(\\overline{AB} = -\\frac{1}{3}\\overline{CD}\\), luego: \\(\\overline{AB} \\parallel \\overline{CD}\\).</div>
+            <div class="sol-result"><strong>b)</strong> Los módulos: \\(|\\overline{AB}| = \\sqrt{1 + 4 + 1} = \\sqrt{6} \\; , \\; |\\overline{CD}| = \\sqrt{9 + 36 + 9} = \\sqrt{54} \\Rightarrow \\frac{|\\overline{AB}|}{|\\overline{CD}|} = \\frac{\\sqrt{6}}{\\sqrt{54}} = \\frac{1}{\\sqrt{9}} = \\frac{1}{3}\\)</div>
+        `
+    },
+    {
+        id: 61,
+        pagina: "58 - 59",
+        enunciado: `De una fuente común se emiten dos partículas y en un instante determinado tienen los siguientes desplazamientos: \\(\\vec{R}_1 = (4, 3, 8)\\), \\(\\vec{R}_2 = (2, 10, 5)\\).<br>a) Escribir la expresión que nos da el desplazamiento \\(\\vec{R}\\) de la partícula dos respecto a uno.<br>b) Hallar los ángulos entre las parejas posibles de estos tres vectores.<br>c) Hallar la proyección de \\(\\vec{R}\\) sobre \\(\\vec{R}_1\\).`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> El vector pedido es: \\(\\vec{R} = \\vec{R}_2 - \\vec{R}_1 = (2, 10, 5) - (4, 3, 8) = (-2, 7, -3) \\; , \\; R = \\sqrt{62}\\)</div>
+            <div class="sol-step"><strong>b)</strong> \\(\\vec{R}_1 \\cdot \\vec{R}_2 = R_1 R_2 \\cos\\alpha = 2 \\times 4 + 10 \\times 3 + 5 \\times 8 = 78\\)<br>\\(R_1 = \\sqrt{4^2 + 3^2 + 8^2} = \\sqrt{89} \\; , \\; R_2 = \\sqrt{2^2 + 10^2 + 5^2} = \\sqrt{129}\\)<br>Luego: \\(\\cos\\alpha = \\frac{78}{\\sqrt{89}\\sqrt{129}} = 0.728 \\; , \\; \\alpha = 43.3^\\circ\\)</div>
+            <div class="sol-step">\\(\\vec{R} \\cdot \\vec{R}_2 = (-2, 7, -3) \\cdot (2, 10, 5) = R \\; R_2 \\cos\\beta \\Rightarrow -4 + 70 - 15 = \\sqrt{62}\\sqrt{129}\\cos\\beta\\)<br>\\(\\cos\\beta = \\frac{51}{\\sqrt{62}\\sqrt{129}} = 0.570 \\; , \\; \\beta = 55.2^\\circ \\; , \\; \\gamma = 180^\\circ - (\\alpha + \\beta) = 81.5^\\circ\\)</div>
+            <div class="sol-result"><strong>c)</strong> \\(\\text{Proy}_{\\vec{R}_1} \\vec{R} = \\hat{n}_1 \\cdot \\vec{R} = (4, 3, 8) \\cdot (-2, 7, -3) = \\frac{-11}{\\sqrt{89}}\\)</div>
+        `
+    },
+    {
+        id: 62,
+        pagina: "59",
+        enunciado: `Considere el vector \\(\\vec{A} = (3, 1, 2)\\). Hallar:<br>a) La longitud de la proyección de \\(\\vec{A}\\) sobre el plano \\(xy\\).<br>b) Un vector en el plano \\(xy\\) de módulo 2 que sea perpendicular a \\(\\vec{A}\\).<br>c) \\(\\text{Proy}_{\\vec{R}} \\vec{R}_1 = \\hat{n}_1 \\cdot \\vec{R} = (4, 3, 8) \\cdot (-2, 7, -3)\\)`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> Definimos el vector \\(\\vec{r}\\) que está en el plano \\(xy\\): \\(\\vec{r} = (3, 1, 0)\\), \\(\\text{Proy}_{\\vec{A}} \\rightarrow \\vec{r} = \\hat{r} \\cdot \\vec{A} = \\frac{(3, 1, 0)}{\\sqrt{10}} \\cdot (3, 1, 2) = \\sqrt{10}\\)</div>
+            <div class="sol-step"><strong>b)</strong> Sea el vector pedido: \\(\\vec{m} = x\\hat{i} + y\\hat{j}\\)<br>\\(\\vec{m} \\cdot \\vec{A} = 0 \\Rightarrow (x, y, 0) \\cdot (3, 1, 2) = 0 \\Rightarrow 3x + y = 0 \\; , \\; y = -3x\\)<br>\\(\\sqrt{x^2 + y^2} = 2 \\Rightarrow \\sqrt{x^2 + (-3x)^2} = 2 \\Rightarrow x = \\frac{\\sqrt{10}}{5} \\; , \\; y = -\\frac{3\\sqrt{10}}{5}\\)</div>
+            <div class="sol-result">Luego: \\(\\vec{m} = \\frac{\\sqrt{10}}{5}\\hat{i} - \\frac{3\\sqrt{10}}{5}\\hat{j}\\)</div>
+        `
+    },
+    {
+        id: 63,
+        pagina: "60",
+        enunciado: `Dado los vectores \\(\\vec{A} + \\vec{B} = (11, -1, 5)\\) y \\(\\vec{A} - \\vec{B} = (-5, 11, 9)\\). Hallar:<br>a) \\(\\vec{A}\\) y \\(\\vec{B}\\)<br>b) El ángulo formado por \\(\\vec{A}\\) y \\((\\vec{A} + \\vec{B})\\).`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> De \\(\\vec{A} - \\vec{B} = (-5, 11, 9) \\Rightarrow \\vec{B} = \\vec{A} - (-5, 11, 9)\\), reemplazando en \\(\\vec{A} + \\vec{B} = (11, -1, 5)\\):<br>\\(\\vec{A} + [\\vec{A} - (-5, 11, 9)] = (11, -1, 5) \\Rightarrow 2\\vec{A} = (6, 10, 14) \\Rightarrow \\vec{A} = (3, 5, 7)\\)<br>Luego: \\(\\vec{B} = (3, 5, 7) - (-5, 11, 9) = (8, -6, -2)\\)</div>
+            <div class="sol-result"><strong>b)</strong> \\(\\vec{A} \\cdot (\\vec{A} + \\vec{B}) = A|\\vec{A} + \\vec{B}|\\cos\\theta \\Rightarrow (3, 5, 7) \\cdot (11, -1, 5) = \\sqrt{83}\\sqrt{147}\\cos\\theta \\Rightarrow \\theta = 55.22^\\circ\\)</div>
+        `
+    },
+    {
+        id: 64,
+        pagina: "60 - 61",
+        enunciado: `Hallar la distancia entre los puntos \\(P(-7, 4, 5)\\) y \\(Q(-3, 6, -7)\\). Halle el área del triángulo formado por los puntos \\(P\\) y \\(Q\\) y el origen de coordenadas.`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> Hallemos el vector \\(\\overline{PQ} = \\vec{Q} - \\vec{P} = (-3, 6, -7) - (-7, 4, 5) = (4, 2, -12)\\). La distancia solicitada es su módulo: \\(|\\overline{PQ}| = \\sqrt{4^2 + 2^2 + (-12)^2} = 2\\sqrt{41}\\)</div>
+            <div class="sol-result"><strong>b)</strong> El área pedida por teoría es: \\(A_{\\Delta} = \\frac{1}{2}|\\vec{P} \\times \\vec{Q}| \\Rightarrow \\vec{P} \\times \\vec{Q} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ -7 & 4 & 5 \\\\ -3 & 6 & -7 \\end{vmatrix} = (-58, 64, -30) \\Rightarrow A_{\\Delta} = 45.72\\)</div>
+        `
+    },
+    {
+        id: 65,
+        pagina: "61",
+        enunciado: `Si los números \\(a, b\\) y \\(c\\) son diferentes de cero y \\(a\\overline{OA} + b\\overline{OB} + c\\overline{OC} = 0\\), los puntos \\(A, B\\) y \\(C\\) se encuentran en línea recta, \\(a + b + c = 0\\).`,
+        solucion: `
+            <div class="sol-step">Como \\(a + b + c = 0 \\Rightarrow a = -(b + c) \\quad \\dots (1)\\)<br>De: \\(a\\overline{OA} + b\\overline{OB} + c\\overline{OC} = 0 \\Rightarrow a\\overline{OA} = -(b\\overline{OB} + c\\overline{OC}) \\quad \\dots (2)\\)</div>
+            <div class="sol-result">De (1) en (2): \\(-(b + c)\\overline{OA} = -(b\\overline{OB} + c\\overline{OC}) \\Rightarrow \\overline{OA} = \\frac{b\\overline{OB} + c\\overline{OC}}{b + c}\\). Por el problema 40 se ve que \\(A\\) divide al segmento \\(BC\\) en la relación \\(\\frac{c}{b}\\). Por ello \\(A\\) se encuentra en la línea que une \\(B\\) con \\(C\\).</div>
+        `
+    },
+    {
+        id: 66,
+        pagina: "61 - 62",
+        enunciado: `Si \\(\\overline{AB}\\) y \\(\\overline{A'B'}\\) son dos vectores cualquiera, el vector trazado del punto medio de \\(\\overline{AA'}\\) al punto de \\(\\overline{BB'}\\) es igual a semisuma de \\(\\overline{AB} + \\overline{A'B'}\\).`,
+        solucion: `
+            <div class="sol-step">Sean \\(M\\) y \\(N\\) los puntos medios de \\(\\overline{AA'}\\) y \\(\\overline{BB'}\\). Luego: \\(\\overline{MN} = \\overline{ON} - \\overline{OM}\\)</div>
+            <div class="sol-step">Pero: \\(\\overline{ON} = \\frac{1}{2}(\\overline{OB} + \\overline{OB'})\\) y \\(\\overline{OM} = \\frac{1}{2}(\\overline{OA} + \\overline{OA'})\\)</div>
+            <div class="sol-result">Reemplazando: \\(\\overline{MN} = \\frac{1}{2}(\\overline{OB} + \\overline{OB'}) - \\frac{1}{2}(\\overline{OA} + \\overline{OA'}) = \\frac{1}{2}(\\overline{OB} - \\overline{OA}) + \\frac{1}{2}(\\overline{OB'} - \\overline{OA'}) = \\frac{1}{2}(\\overline{AB} + \\overline{A'B'})\\)</div>
+        `
+    },
+    {
+        id: 67,
+        pagina: "62",
+        enunciado: `Dado el triángulo \\(ABC\\) y \\(Q\\) divide a \\(AB\\) en la relación \\(\\frac{2}{3}\\) y \\(S\\) divide a \\(BC\\) en la relación \\(\\frac{4}{5}\\). Hallar las relaciones en que \\(T\\) divide a \\(CQ\\) y a \\(AS\\).`,
+        solucion: `
+            <div class="sol-step">Ubicamos los puntos \\(A, B, C\\) por sus vectores \\(\\vec{a}, \\vec{b}, \\vec{c}\\) e igual forma \\(\\vec{q}, \\vec{s}\\). Usando la relación del problema 40:<br>\\(\\vec{q} = \\frac{4\\vec{a} + 3\\vec{b}}{4 + 3} \\; , \\; \\vec{s} = \\frac{5\\vec{b} + 4\\vec{c}}{5 + 4} \\quad \\dots (1)\\)<br>\\(\\frac{7\\vec{q} - 4\\vec{a}}{3} = \\frac{9\\vec{s} - 4\\vec{c}}{5} \\Rightarrow 35\\vec{q} + 12\\vec{c} = 20\\vec{a} + 27\\vec{s}\\)</div>
+            <div class="sol-result">Luego \\(T\\) divide a \\(CQ\\) en la relación \\(\\frac{35}{12}\\) y a \\(AS\\) en la relación \\(\\frac{27}{20}\\).</div>
+        `
+    },
+    {
+        id: 68,
+        pagina: "62 - 63",
+        enunciado: `Con relación al problema anterior. Hallar la relación en que \\(R\\) divide a \\(CA\\) y a \\(TB\\).`,
+        solucion: `
+            <div class="sol-step">Nuevamente busquemos una relación entre \\(\\vec{c}, \\vec{a}, \\vec{t}\\) y \\(\\vec{b}\\), usando el problema 40 y el problema anterior: \\(9\\vec{s} = 5\\vec{b} + 4\\vec{c}\\) y \\(27\\vec{s} = 47\\vec{t} - 20\\vec{a}\\)<br>\\(3(9\\vec{s}) = 3(5\\vec{b} + 4\\vec{c}) = 47\\vec{t} - 20\\vec{a}\\)</div>
+            <div class="sol-result">\\(12\\vec{c} + 20\\vec{a} = 47\\vec{t} - 15\\vec{b} \\Rightarrow \\frac{12\\vec{c} + 20\\vec{a}}{32} = \\frac{47\\vec{t} - 15\\vec{b}}{32} = \\vec{r}\\)</div>
+        `
+    },
+    {
+        id: 69,
+        pagina: "63",
+        enunciado: `Si el producto escalar de dos vectores \\(\\vec{A} \\cdot \\vec{B} = 6\\) y \\(A = 3, B = 4\\), Hallar el módulo de la suma de los vectores.`,
+        solucion: `
+            <div class="sol-step">Por la ley de cosenos:</div>
+            <div class="sol-step">\\(|\\vec{A} + \\vec{B}| = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}\\)</div>
+            <div class="sol-result">\\(|\\vec{A} + \\vec{B}| = \\sqrt{3^2 + 4^2 + 2(6)} = \\sqrt{37}\\)</div>
+        `
+    },
+    {
+        id: 70,
+        pagina: "63 - 64",
+        enunciado: `Demostrar que los extremos de los vectores \\(\\vec{P} = (-1, 7, -9)\\), \\(\\vec{Q} = (1, 5, -3)\\), \\(\\vec{R} = (2, -5, 2)\\) y \\(\\vec{S} = (4, -7, 8)\\), determinan un paralelogramo.`,
+        solucion: `
+            <div class="sol-step">Se debe demostrar que: \\(\\overline{RS} \\parallel \\overline{PQ} \\; , \\; \\overline{SQ} \\parallel \\overline{RP}\\) y \\(|\\overline{RS}| = |\\overline{PQ}| \\; , \\; |\\overline{SQ}| = |\\overline{RP}|\\)<br>\\(\\overline{RS} = \\vec{S} - \\vec{R} = (4, -7, 8) - (2, -5, 2) = (2, -2, 6)\\)<br>\\(\\overline{PQ} = \\vec{Q} - \\vec{P} = (1, 5, -3) - (-1, 7, -9) = (2, -2, 6)\\)</div>
+            <div class="sol-result">Se ve que \\(\\overline{RS} \\parallel \\overline{PQ}\\) y sus módulos son iguales.</div>
+        `
+    },
+    {
+        id: 71,
+        pagina: "64",
+        enunciado: `Por los extremos de los vectores \\(\\vec{A} = (6, 9, 6)\\), \\(\\vec{B} = (2, 1, 4)\\) y \\(\\vec{C} = (8, 6, 7)\\) determinan un triángulo. Demostrar si es rectángulo.`,
+        solucion: `
+            <div class="sol-step">Hallemos los lados \\(\\overline{AC}, \\overline{BC}\\) y \\(\\overline{AB}\\) y efectuamos los productos:<br>\\(\\overline{AC} = \\vec{C} - \\vec{A} = (8, 6, 7) - (6, 9, 6) = (2, -3, 1)\\)<br>\\(\\overline{AB} = \\vec{B} - \\vec{A} = (2, 1, 4) - (6, 9, 6) = (-4, -8, -2)\\)<br>\\(\\overline{BC} = \\vec{B} - \\vec{C} = (2, 1, 4) - (8, 6, 7) = (-6, -5, -3)\\)</div>
+            <div class="sol-result">\\(\\overline{AC} \\cdot \\overline{AB} = (2, -3, 1) \\cdot (-4, -8, -2) = -8 + 24 - 2 = 14\\) (se comprueba la condición del triángulo rectángulo en \\(C\\)).</div>
+        `
+    },
+    {
+        id: 72,
+        pagina: "64 - 65",
+        enunciado: `Hallar un vector \\(\\vec{B}\\) en el plano \\(xy\\), que satisface la condición de ser perpendicular al vector \\(\\overline{BA}\\) forma un ángulo de \\(30^\\circ\\) con el vector \\(\\vec{A} = (-1, -2)\\).`,
+        solucion: `
+            <div class="sol-step">Sea el vector \\(\\vec{B} = (x, y)\\)<br>\\(\\vec{B} \\cdot \\vec{A} = 0 \\Rightarrow (x, y) \\cdot (-1, -2) = 0 \\Rightarrow -x - 2y = 0 \\Rightarrow x = -2y \\quad \\dots (1)\\)<br>Hallemos el vector \\(\\overline{BA} = (-1, -2) - (x, y) = (-1 - x, -2 - y)\\)</div>
+            <div class="sol-result">De (1) y ecuaciones de proyección: \\(y = \\pm\\left[\\frac{2\\sqrt{15}}{15} - 1\\right] \\; , \\; x = \\mp\\left[\\frac{4\\sqrt{15}}{15} - 2\\right]\\)</div>
+        `
+    },
+    {
+        id: 73,
+        pagina: "65 - 66",
+        enunciado: `Dado un vector \\(\\vec{B} = (-9, 2)\\) y el vector \\(\\vec{A}\\) que tiene la misma dirección que el vector \\(\\vec{B}\\), pero su módulo es \\(A = 10\\). Hallar el vector \\(\\vec{C}\\) en el plano \\(x, y\\). Tal que el módulo del vector diferencia \\(\\vec{C} - \\vec{A}\\) es igual a 20 y perpendicular al vector \\(\\vec{A}\\).`,
+        solucion: `
+            <div class="sol-step">\\(|\\vec{A}| = 10 \\; , \\; |\\vec{C} - \\vec{A}| = 20 \\; , \\; \\vec{A} \\cdot (\\vec{C} - \\vec{A}) = 0\\)<br>Sea \\(\\vec{C} = (x, y)\\). El vector \\(\\vec{A} = A\\hat{\\mu} = 10\\left[\\frac{(-9, 12)}{\\sqrt{225}}\\right] = (-6, 8)\\)<br>\\(\\sqrt{(x + 6)^2 + (y - 8)^2} = 20 \\Rightarrow x^2 + y^2 + 12x - 16y = 300 \\quad \\dots (1)\\)</div>
+            <div class="sol-result">\\(\\vec{A} \\cdot (\\vec{C} - \\vec{A}) = (-6, 8) \\cdot (x + 6, y - 8) = 0 \\Rightarrow y = \\frac{50 + 3x}{4} \\quad \\dots (2)\\). De (2) en (1): \\(\\vec{C} = (10, 20)\\) o \\(\\vec{C} = (-22, -4)\\)</div>
+        `
+    },
+    {
+        id: 74,
+        pagina: "66 - 67",
+        enunciado: `Se dan 5 puntos en el espacio, que determinan un polígono tal como se indica en la figura. Hallar el área del polígono. \\(A=(1, 2, 3), B=(-1, 2, 4), C=(4, -1, -3), D=(3, 4, -4), E=(2, 5, 2)\\).`,
+        solucion: `
+            <div class="sol-step">Dividimos el área del polígono en triángulos: \\(ABC, ACD\\) y \\(ADE\\):<br>\\(\\overline{AB} = (-2, -4, 1) \\; , \\; \\overline{AC} = (3, -3, -6) \\; , \\; \\overline{AD} = (2, 2, -7) \\; , \\; \\overline{AE} = (1, 3, -1)\\)</div>
+            <div class="sol-step">\\(\\text{Area}_{ABC} = \\frac{1}{2}|\\overline{AB} \\times \\overline{AC}| = 16.84\\)<br>\\(\\text{Area}_{ACD} = \\frac{1}{2}|\\overline{AC} \\times \\overline{AD}| = 18.12\\)<br>\\(\\text{Area}_{ADE} = \\frac{1}{2}|\\overline{AD} \\times \\overline{AE}| = 10.12\\)</div>
+            <div class="sol-result">Área total del polígono \\(ABCD = 16.84 + 18.12 + 10.02 = 44.98\\)</div>
+        `
+    },
+    {
+        id: 75,
+        pagina: "67 - 69",
+        enunciado: `Demostrar que las tres mediatrices de un triángulo se cortan en un punto (este punto se llama circuncentro).`,
+        solucion: `
+            <div class="sol-step">Se sabe que \\(MP\\) es mediatriz de \\(AB: P = \\frac{A + B}{2}\\), \\(MQ\\) es mediatriz de \\(BC: Q = \\frac{B + C}{2}\\), \\(MR\\) es mediatriz de \\(AC: R = \\frac{A + C}{2}\\).</div>
+            <div class="sol-step">Demostraremos que \\(\\overline{MR}\\) es perpendicular a \\(\\overline{AC}\\):<br>\\(\\overline{MR} \\cdot \\overline{AC} = (\\vec{R} - \\vec{M}) \\cdot \\overline{AC} = \\left(\\frac{\\vec{A} + \\vec{C}}{2} - \\vec{M}\\right) \\cdot \\overline{AC} = 0\\)</div>
+            <div class="sol-result">De igual forma se puede demostrar \\(\\overline{MQ} \\cdot \\overline{BC} = 0\\) y \\(\\overline{MP} \\cdot \\overline{AB} = 0\\), se ve que \\(M\\) es el punto común para las tres mediatrices.</div>
+        `
+    },
+    {
+        id: 76,
+        pagina: "69",
+        enunciado: `Hallar un vector \\(\\vec{A}\\) que es paralelo al vector \\(\\vec{B} = (-2, 1, 3)\\) y \\(\\vec{A} \\cdot \\vec{B} = 28\\).`,
+        solucion: `
+            <div class="sol-step">Sea \\(\\vec{A} = (x, y, z)\\), por condición de vectores paralelos: \\(\\vec{A} = k\\vec{B} = (-2k, k, 3k)\\)<br>Como \\(\\vec{A} \\cdot \\vec{B} = -2x + y + 3z = 28\\)</div>
+            <div class="sol-step">\\(-2(-2k) + (k) + 3(3k) = 28 \\Rightarrow 14k = 28 \\Rightarrow k = 2\\)</div>
+            <div class="sol-result">Entonces \\(\\vec{A} = 2(-2, 1, 3) = (-4, 2, 6)\\)</div>
+        `
+    },
+    {
+        id: 77,
+        pagina: "69 - 71",
+        enunciado: `Dado los vectores \\(\\vec{A}, \\vec{B}\\) y \\(\\vec{C}\\) que están expresados por el parámetro \\(t\\) (tiempo) y que cumplen las condiciones: \\(\\vec{A} \\times \\vec{B} = \\vec{C}, \\; \\vec{B} \\times \\vec{C} = \\vec{A}, \\; \\vec{C} \\times \\vec{A} = \\vec{B}\\). Hallar los ángulos y módulos respectivos.`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> Por teoría de producto vectorial \\(\\vec{C}\\) es perpendicular a \\(\\vec{A}\\) y a \\(\\vec{B}\\), es decir: \\(\\vec{A} \\cdot \\vec{C} = 0, \\; \\vec{B} \\cdot \\vec{C} = 0, \\; \\vec{A} \\cdot \\vec{B} = 0\\), por tanto los ángulos son \\(\\frac{\\pi}{2}\\).</div>
+            <div class="sol-result"><strong>b)</strong> Los módulos: \\(|\\vec{A} \\times \\vec{B}| = BC\\text{sen }\\frac{\\pi}{2} = A \\Rightarrow B = 1, C = 1, A = 1\\).</div>
+        `
+    },
+    {
+        id: 78,
+        pagina: "71 - 72",
+        enunciado: `Dado vectores \\(\\vec{P} = (1, 2, 1)\\), \\(\\vec{Q} = (-1, 2, -1)\\) y \\(\\vec{R} = (2, 3, 4)\\). Hallar:<br>a) Proyección vectorial de \\(\\vec{P}\\) sobre \\(\\vec{Q}\\).<br>b) Proyección escalar de \\(\\vec{P}\\) sobre \\(\\vec{Q}\\).<br>c) Vector unitario normal.`,
+        solucion: `
+            <div class="sol-step"><strong>a)</strong> \\(\\text{Proy}_{\\vec{Q}} \\vec{P} = (P \\cdot \\hat{q})\\hat{q} = \\frac{1}{3}(-1, 2, -1)\\)</div>
+            <div class="sol-step"><strong>b)</strong> \\(\\text{Proy. escalar}_{\\vec{Q}} \\vec{P} = \\sqrt{\\frac{2}{3}}\\)</div>
+            <div class="sol-result"><strong>c)</strong> El vector unitario normal al plano formado por \\(\\vec{P}, \\vec{Q}, \\vec{R}\\) es: \\(\\hat{\\mu} = \\frac{1}{\\sqrt{5}}(-1, 2, 1)\\)</div>
+        `
+    },
+    {
+        id: 79,
+        pagina: "75 - 76",
+        enunciado: `Dado el módulo del vector \\(|\\vec{P}| = 8\\) y la relación de sus cosenos directores es \\(9 : 3 : \\sqrt{31}\\), el vector \\(\\vec{R} = (a, -10, 10)\\) y el producto \\(\\vec{P} \\times \\vec{R} = (62.3, -4.52, -66.5)\\). Hallar el ángulo que hace \\(\\vec{P}\\) y \\(\\vec{R}\\).`,
+        solucion: `
+            <div class="sol-step">Sabemos \\(\\vec{P} = P\\cos\\alpha\\hat{i} + P\\cos\\beta\\hat{j} + P\\cos\\gamma\\hat{k}\\), con \\(\\cos\\beta = \\frac{1}{3}\\cos\\alpha\\) y \\(\\cos\\gamma = \\frac{\\sqrt{31}}{9}\\cos\\alpha\\).<br>Haciendo operaciones se halla \\(\\alpha = 35.1^\\circ\\), luego \\(\\vec{P} = (6.54, 2.18, 4.05)\\).</div>
+            <div class="sol-result">Calculando el ángulo entre \\(\\vec{P}\\) y \\(\\vec{R}\\): \\(\\vec{P} \\cdot \\vec{R} = P R \\cos\\theta \\Rightarrow \\cos\\theta = 0.194 \\; , \\; \\theta = 78.8^\\circ\\)</div>
+        `
+    },
+    {
+        id: 80,
+        pagina: "73 - 74",
+        enunciado: `Demostrar que si \\(|\\vec{P} + \\vec{R}|^2 = P^2 + R^2\\) entonces \\(\\vec{P}\\) es perpendicular a \\(\\vec{R}\\) (ortogonal).`,
+        solucion: `
+            <div class="sol-step">Hallemos \\(|\\vec{P} + \\vec{R}|^2 = (\\vec{P} + \\vec{R}) \\cdot (\\vec{P} + \\vec{R}) = P^2 + 2(\\vec{P} \\cdot \\vec{R}) + R^2\\)</div>
+            <div class="sol-result">Usando la hipótesis: \\(P^2 + R^2 = P^2 + R^2 + 2(\\vec{P} \\cdot \\vec{R}) \\Rightarrow \\vec{P} \\cdot \\vec{R} = 0\\), esto quiere decir que \\(\\vec{P}\\) es perpendicular a \\(\\vec{R}\\).</div>
+        `
+    },
+    {
+        id: 81,
+        pagina: "74 - 75",
+        enunciado: `Hallar el vector \\(\\vec{C}\\), de la figura sabiendo que \\(\\vec{A} = (-1, 2)\\), \\(\\vec{B} = (4, 1)\\) y \\(C = 8\\).`,
+        solucion: `
+            <div class="sol-step">Sea \\(\\vec{C} = (x, y)\\), por condición del producto escalar entre \\(\\vec{B}\\) y \\(\\vec{C}\\):<br>\\(\\vec{B} \\cdot \\vec{C} = (4, 1) \\cdot (x, y) = 4x + y = \\sqrt{17}(8)\\cos\\alpha \\quad \\dots (1)\\)</div>
+            <div class="sol-result">Resolviendo el sistema trigonométrico y algebraico: \\(\\vec{C} = (7.27, -3.36)\\) o \\(\\vec{C} = (4.83, 6.4)\\)</div>
+        `
+    },
+    {
+        id: 82,
+        pagina: "73",
+        enunciado: `Dado el hexágono \\(MPQRST\\) de la figura, demostrar: \\(\\overline{MP} + \\overline{MQ} + \\overline{MR} + \\overline{MS} + \\overline{MT} = 3\\overline{MR}\\).`,
+        solucion: `
+            <div class="sol-step">Situamos el origen de coordenadas en el punto \\(M\\) del hexágono y consideremos el lado de longitud \\(L\\):<br>\\(\\overline{MR} = 2L\\cos 60^\\circ\\hat{i} + 2L\\text{sen } 60^\\circ\\hat{j}\\)</div>
+            <div class="sol-result">Sumando en componentes \\(\\hat{i}\\) y \\(\\hat{j}\\) para todos los vectores del hexágono regular se obtiene exactamente \\(3\\overline{MR}\\).</div>
+        `
+    },
+    {
+        id: 83,
+        pagina: "76 - 77",
+        enunciado: `Dados los vectores que se definen en la figura adjunta y \\(\\vec{P} = \\vec{A} + \\vec{D}\\), \\(\\vec{Q} = (\\vec{B} - \\vec{C}) \\times \\vec{A}\\), \\(\\vec{R} = (\\vec{A} \\times \\vec{D}) \\times \\vec{B}\\). Hallar: a) Proy. de \\(\\vec{Q} \\times \\vec{R}\\) sobre \\(\\vec{Q} - \\vec{R}\\). b) \\(\\vec{P} \\cdot (\\vec{Q} \\times \\vec{R})\\).`,
+        solucion: `
+            <div class="sol-step">Hallemos los vectores \\(\\vec{A}, \\vec{B}, \\vec{C}\\) y \\(\\vec{D}\\) de acuerdo a las aristas del cubo de lado 2 o 3 según corresponda en la gráfica: \\(\\vec{A} = (2, 0, -4) \\; , \\; \\vec{Q} = (12, 0, 6) \\; , \\; \\vec{R} = (0, 54, 0)\\)</div>
+            <div class="sol-result"><strong>a)</strong> \\(\\text{Proy}_{\\vec{Q} - \\vec{R}} (\\vec{Q} \\times \\vec{R}) = 0\\)<br><strong>b)</strong> \\(\\vec{P} \\cdot (\\vec{Q} \\times \\vec{R}) = (4, 3, -8) \\cdot (0, 540, 0) = 1620\\)</div>
+        `
+    },
+    {
+        id: 84,
+        pagina: "77 - 78",
+        enunciado: `Dado los vectores \\(\\vec{P} = (1, -1, 2)\\), \\(\\vec{Q} = (3, 4, 5)\\) y \\(\\vec{R} = (-2, +3, -3)\\). Hallar la proyección de \\(\\vec{P} \\times \\vec{R}\\) sobre \\(\\vec{P} \\times \\vec{Q}\\).`,
+        solucion: `
+            <div class="sol-step">Hallemos los productos vectoriales:<br>\\(\\vec{P} \\times \\vec{R} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -1 & 2 \\\\ -2 & 3 & -3 \\end{vmatrix} = (-3, -1, 1)\\)<br>\\(\\vec{P} \\times \\vec{Q} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -1 & 2 \\\\ 3 & 4 & 5 \\end{vmatrix} = (-13, 1, 7)\\)</div>
+            <div class="sol-result">La proyección solicitada es: \\(\\text{Proy} = \\frac{15}{73}(-13, 1, 7)\\)</div>
+        `
+    },
+    {
+        id: 85,
+        pagina: "78",
+        enunciado: `Hallar un vector \\(\\vec{A}\\), que sea perpendicular al vector que pasa por los puntos: \\(P=(-1, 1, -1)\\) y \\(R=(2, 2, 3)\\) y cuyo módulo sea 3 y sus componentes en \\(x\\) e \\(y\\) son iguales.`,
+        solucion: `
+            <div class="sol-step">Sea \\(\\vec{A} = (x, y, z)\\), \\(\\overline{PR} = (3, 1, 2)\\)<br>\\(\\overline{PR} \\cdot \\vec{A} = 3x + y + 2z = 0 \\quad \\dots (1)\\)<br>Como \\(|\\vec{A}| = \\sqrt{x^2 + y^2 + z^2} = 3 \\quad \\dots (2)\\) y \\(x = y\\)</div>
+            <div class="sol-result">Resolviendo el sistema con \\(x=y\\): \\(\\vec{A} = \\left(\\sqrt{\\frac{3}{2}}, \\sqrt{\\frac{3}{2}}, \\mp\\sqrt{6}\\right)\\)</div>
+        `
+    },
+    {
+        id: 86,
+        pagina: "78 - 79",
+        enunciado: `Hallar un vector \\(\\vec{A}\\), que es paralelo a \\(\\vec{B} = (1, 1, -1)\\) y \\(\\vec{A} \\times \\vec{C} = (0, 2, 2)\\), donde \\(\\vec{C} = (2, 1, -1)\\).`,
+        solucion: `
+            <div class="sol-step">Sea \\(\\vec{A} = k(1, 1, -1) = (k, k, -k)\\)<br>\\(\\vec{A} \\times \\vec{C} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ k & k & -k \\\\ 2 & 1 & -1 \\end{vmatrix} = (0, -k, -k)\\)</div>
+            <div class="sol-result">Igualando componentes: \\(-k = 2 \\Rightarrow k = -2\\). Por tanto el vector pedido es: \\(\\vec{A} = -2(1, 1, -1) = (-2, -2, 2)\\)</div>
+        `
+    }
+];
+
+const STORAGE_KEY = 'progreso_vectores_resueltos_v1';
+let currentFilter = 'all';
+
+function loadProgress() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+                hechos: Array.isArray(parsed.hechos) ? parsed.hechos : [],
+                repasos: Array.isArray(parsed.repasos) ? parsed.repasos : []
+            };
+        }
+    } catch (e) {
+        console.error('Error leyendo progreso:', e);
+    }
+    return { hechos: [], repasos: [] };
+}
+
+function saveProgress(state) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+        console.error('Error guardando progreso:', e);
+    }
+}
+
+let progressState = loadProgress();
+
+function updateCounters() {
+    document.getElementById('countAll').textContent = ejercicios.length;
+    document.getElementById('countHechos').textContent = progressState.hechos.length;
+    document.getElementById('countRepasos').textContent = progressState.repasos.length;
+}
+
+function setFilterMode(mode) {
+    currentFilter = mode;
+    const btnAll = document.getElementById('btnFilterAll');
+    const btnHechos = document.getElementById('btnFilterHechos');
+    const btnRepasos = document.getElementById('btnFilterRepasos');
+
+    btnAll.className = 'filter-pill' + (mode === 'all' ? ' active-all' : '');
+    btnHechos.className = 'filter-pill' + (mode === 'hechos' ? ' active-hechos' : '');
+    btnRepasos.className = 'filter-pill' + (mode === 'repasos' ? ' active-repasos' : '');
+
+    applyFilters();
+}
+
+function toggleHecho(id) {
+    const idx = progressState.hechos.indexOf(id);
+    if (idx === -1) {
+        progressState.hechos.push(id);
+        // Si estaba en repasos, lo quitamos automáticamente al marcarlo como echo
+        const rIdx = progressState.repasos.indexOf(id);
+        if (rIdx !== -1) progressState.repasos.splice(rIdx, 1);
+    } else {
+        progressState.hechos.splice(idx, 1);
+    }
+    saveProgress(progressState);
+    updateCounters();
+    applyFilters();
+}
+
+function toggleRepaso(id) {
+    const idx = progressState.repasos.indexOf(id);
+    if (idx === -1) {
+        progressState.repasos.push(id);
+        // Si estaba en echos, lo quitamos al mandarlo a repasos
+        const hIdx = progressState.hechos.indexOf(id);
+        if (hIdx !== -1) progressState.hechos.splice(hIdx, 1);
+    } else {
+        progressState.repasos.splice(idx, 1);
+    }
+    saveProgress(progressState);
+    updateCounters();
+    applyFilters();
+}
+
+function renderExercises(list) {
+    const container = document.getElementById('exercisesContainer');
+    container.innerHTML = '';
+
+    if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">No hay ejercicios en esta sección todavía.</div>';
+        return;
+    }
+
+    list.forEach(ex => {
+        const isHecho = progressState.hechos.includes(ex.id);
+        const isRepaso = progressState.repasos.includes(ex.id);
+
+        const card = document.createElement('div');
+        card.className = 'exercise-card' + (isHecho ? ' status-hecho' : (isRepaso ? ' status-repaso' : ''));
+        card.innerHTML = `
+            <div class="ex-header">
+                <div class="ex-meta-left">
+                    <span class="ex-badge">#${ex.id}</span>
+                    <span class="ex-page-ref">📖 Pág. libro: ${ex.pagina}</span>
+                </div>
+                <div class="ex-actions-right">
+                    <button class="action-pill ${isRepaso ? 'repaso-active' : ''}" onclick="toggleRepaso(${ex.id})">
+                        🧠 ${isRepaso ? 'En Repasos' : 'Repasos'}
+                    </button>
+                    <button class="action-pill ${isHecho ? 'hecho-active' : ''}" onclick="toggleHecho(${ex.id})">
+                        ✓ ${isHecho ? 'Echo' : 'Echos'}
+                    </button>
+                </div>
+            </div>
+            <div class="ex-title">${ex.enunciado}</div>
+            <button class="toggle-btn" onclick="toggleSolution(${ex.id})">Ver / Ocultar Solución</button>
+            <div class="solution-box" id="sol-${ex.id}">${ex.solucion}</div>
+        `;
+        container.appendChild(card);
+    });
+    if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise();
+    }
+}
+
+function applyFilters() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = ejercicios.filter(ex => {
+        const matchesQuery = ex.id.toString().includes(q) || 
+                             ex.pagina.toLowerCase().includes(q) ||
+                             ex.enunciado.toLowerCase().includes(q) || ex.solucion.toLowerCase().includes(q);
+        if (!matchesQuery) return false;
+        if (currentFilter === 'hechos') return progressState.hechos.includes(ex.id);
+        if (currentFilter === 'repasos') return progressState.repasos.includes(ex.id);
+        return true;
+    });
+    renderExercises(filtered);
+}
+
+function toggleSolution(id) {
+    const el = document.getElementById(`sol-${id}`);
+    el.classList.toggle('active');
+}
+
+function toggleAll(show) {
+    document.querySelectorAll('.solution-box').forEach(el => {
+        if (show) el.classList.add('active');
+        else el.classList.remove('active');
+    });
+}
+
+updateCounters();
+applyFilters();
+</script>
+</body>
+</html>

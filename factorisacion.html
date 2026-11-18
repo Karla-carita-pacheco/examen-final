@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas Universitario Interactivo - QMC 101</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax para LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .mjx-chtml { font-size: 1.05em !important; color: #38bdf8 !important; }
+        .dark .mjx-chtml { color: #38bdf8 !important; }
+        .light .mjx-chtml { color: #0284c7 !important; }
+        .solution-accordion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+        }
+        .solution-accordion.open {
+            max-height: 4000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col gap-3">
+            <nav class="w-full">
+                <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <li><a href="nombres.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">nombres comunes</a></li>
+                    <li><a href="analisis.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">analisis dimencional</a></li>
+                    <li><a href="vectorespp.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicios propuestos</a></li>
+                    <li><a href="vectoresrr.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicos resueltos</a></li>
+                    <li><a href="exponentes.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">exponentes</a></li>
+                    <li><a href="radicales.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">radicales</a></li>
+                    <li><a href="factorisacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">factorisacion</a></li>
+                    <li><a href="simplificacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">sinplificar</a></li>
+                    <li><a href="productos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">productos notables</a></li>
+                    <li><a href="ecuaciones.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">ecuaciones</a></li>
+                    <li><a href="logaritmos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">logaritmos</a></li>
+                    <li><a href="index.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">inicio</a></li>
+                </ul>
+            </nav>
+
+            <div class="w-full flex items-center justify-between gap-4 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <button id="btn-toggle-sidebar" class="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                                EduVault <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400">QMC-101</span>
+                            </h1>
+                            <p class="text-xs text-slate-400 hidden sm:block">Banco de Preguntas Interactivas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button id="btn-theme-toggle" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Cambiar tema">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <button id="btn-open-formulas" class="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-cyan-300 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-square-root-variable text-sm"></i>
+                        <span class="hidden md:inline">Fórmulas & Constantes</span>
+                    </button>
+
+                    <button id="btn-open-creator" class="px-3.5 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span class="hidden sm:inline">Agregar Pregunta</span>
+                    </button>
+
+                    <button id="btn-open-backup" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Exportar/Importar Base de Datos">
+                        <i class="fa-solid fa-file-import"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="flex-grow max-w-7xl w-full mx-auto flex gap-6 px-4 py-6">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 dark:bg-slate-950 border-r border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:border-r-0 lg:bg-transparent flex flex-col gap-5 transition-transform duration-300">
+            <div class="flex items-center justify-between lg:hidden pb-3 border-b border-slate-800">
+                <span class="font-bold text-sm text-slate-300">Materias & Capítulos</span>
+                <button id="btn-close-sidebar" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Carpetas de Materias</span>
+                    <span id="subject-count-badge" class="text-xs text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded-full border border-cyan-800">0</span>
+                </div>
+                <div id="subjects-list" class="space-y-1.5 overflow-y-auto max-h-[calc(100vh-280px)] pr-1"></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                <button id="btn-review-anki" class="w-full py-2 px-3 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/80 text-amber-300 text-xs font-semibold rounded-xl flex items-center justify-between transition-all">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-brain"></i> Repasos Pendientes (Anki)
+                    </span>
+                    <span id="anki-due-badge" class="px-2 py-0.5 bg-amber-500 text-slate-950 font-bold rounded-full text-[10px]">0</span>
+                </button>
+            </div>
+
+            <div class="mt-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-400 font-medium">Avance Global</span>
+                    <span id="global-progress-txt" class="font-bold text-cyan-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-grow w-full max-w-full min-w-0 flex flex-col gap-5">
+            <section class="bg-slate-900/80 dark:bg-slate-900/50 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                        <span id="breadcrumb-subject" class="text-cyan-400 font-semibold">Todas las Materias</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span id="breadcrumb-chapter">Todos los Capítulos</span>
+                    </div>
+                    <h2 id="active-title" class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-cyan-400"></i>
+                        <span>Banco de Preguntas (QMC-101)</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                    <button id="btn-reveal-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Revelar Todo
+                    </button>
+                    <button id="btn-hide-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye-slash"></i> Ocultar Todo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <section class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" placeholder="Buscar pregunta, fórmula o número..." 
+                        class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-xl text-xs text-slate-100 placeholder-slate-400 outline-none transition-all">
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 text-xs" id="subfilter-tabs">
+                    <button data-type="all" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-cyan-600 text-white transition-all whitespace-nowrap">
+                        Todos (<span id="cnt-all">0</span>)
+                    </button>
+                    <button data-type="ejemplos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Ejemplos Resueltos
+                    </button>
+                    <button data-type="propuestos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Propuestos
+                    </button>
+                    <button data-type="dominados" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-check text-emerald-400"></i> Dominados
+                    </button>
+                    <button data-type="anki-due" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-brain text-amber-400"></i> Por Repasar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de Preguntas -->
+            <section id="exercises-list" class="space-y-4"></section>
+        </main>
+    </div>
+
+    <!-- MODAL FÓRMULAS -->
+    <div id="modal-formulas" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-cyan-400"></i> Banco de Fórmulas y Constantes QMC-101
+                </h3>
+                <button id="btn-close-formulas" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-6 text-xs">
+                <div>
+                    <h4 class="font-bold text-cyan-400 text-sm mb-3 flex items-center gap-2 border-b border-slate-800 pb-1">
+                        <i class="fa-solid fa-atom"></i> Constantes Físicas & Factores de Conversión del Texto
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Densidad del Agua ($\rho_{\text{H}_2\text{O}}$)</span>
+                            <span class="text-cyan-400 font-mono">$1.00 \text{ g/mL} = 1000 \text{ kg/m}^3 = 8.34 \text{ lb/gal}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Galón Americano a Litros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ gal} = 3.785 \text{ L}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Libra a Gramos</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ lb} = 453.6 \text{ g}$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AGREGAR PREGUNTA -->
+    <div id="modal-creator" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i> Agregar Nueva Pregunta
+                </h3>
+                <button id="btn-close-creator" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="form-add-question" class="p-5 space-y-4 text-xs">
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Materia</label>
+                    <input type="text" id="new-q-subject" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="Álgebra Preuniversitaria">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Capítulo / Extensión</label>
+                    <input type="text" id="new-q-chapter" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="FACTORISACION">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Tipo de Pregunta</label>
+                    <select id="new-q-type" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500">
+                        <option value="ejemplos">Ejemplo Resuelto</option>
+                        <option value="propuestos">Problema Propuesto</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Enunciado (Soporta LaTeX $...$)</label>
+                    <textarea id="new-q-text" rows="3" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Ejemplo..."></textarea>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Solución / Procedimiento (Soporta LaTeX $$...$$)</label>
+                    <textarea id="new-q-solution" rows="4" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Solución paso a paso..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btn-cancel-creator" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-medium">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold">Guardar Pregunta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORT/EXPORT -->
+    <div id="modal-backup" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-database text-cyan-400"></i> Gestión de Base de Datos
+                </h3>
+                <button id="btn-close-backup" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-slate-400">Exporta tus avances y banco de preguntas a un archivo `.json` o importa uno guardado previamente.</p>
+                <div class="flex flex-col gap-2">
+                    <button id="btn-export-json" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 font-bold rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Exportar JSON
+                    </button>
+                    <label class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i> Importar JSON
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                    </label>
+                    <button id="btn-reset-db" class="w-full py-2.5 bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800 text-rose-300 font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-rotate-left"></i> Vaciar / Limpiar Base de Datos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script>
+        // Los exactamente 57 ejercicios exclusivos de Factorización (L. Fernando Zanga Núñez)
+        const defaultFactorizationQuestions = [
+            {
+                id: 1,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 1. (Iar Ex. 99-2008)\nHalle el valor de \"m\" en:\n$x^{4}+\\sqrt{m}x^{2}y^{2}+y^{4}$\nsi se trata de un trinomio cuadrado perfecto.",
+                solution: "Trinomio: $x^{4}+\\sqrt{m}x^{2}y^{2}+y^{4}$\nTrinomio cuadrado Perfecto:\n$x^{4}+2x^{2}y^{2}+y^{4}$\nPor comparación: $\\sqrt{m}=2$,\nElevando al cuadrado: **m = 4**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 2,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 2.\nFactorizar: $x^{3}-3xy^{2}+2y^{3}$",
+                solution: "Pertenece al caso Ruffini.\nDivisores y división sintética:\n$(x-y)(x^{2}+xy-2y^{2})$\nFactorando el último factor por aspa simple:\n$(x-y)(x+2y)(x-y)$\nFinalmente tenemos:\n**(x - y)^{2}(x + 2y)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 3,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 3.\nFactorizar: $B = x^{4}-2x^{2}y^{2}+49y^{4}$",
+                solution: "Sumando y restando $16x^{2}y^{2}$ para formar un trinomio cuadrado perfecto:\n$(x^{4}+14x^{2}y^{2}+49y^{4})-16x^{2}y^{2}$\nFactorando la diferencia de cuadrados:\n**B = (x^{2}+4xy+7y^{2})(x^{2}-4xy+7y^{2})**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 4,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 4. (04.09.2010)\nFactorice la expresión:\n$x+y^{2}-x^{3}+x^{2}y-y^{3}+xy^{2}$",
+                solution: "Acomodando términos y aplicando suma de cubos y factor común:\n$(x+y)(1-x^{2}+xy-y^{2}+xy)$\nAgrupando adecuadamente:\n**(x+y)(1+x-y)(1-x+y)** o **-(x+y)(x-y+1)(x-y-1)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 5,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 5.\nFactorizar:\n$(a+b+c+1)^{3}+(a+b+c)^{2}-6(a+b+c)-19$",
+                solution: "Haciendo cambio de variable $a+b+c = x$:\n$(x+1)^{3}+x^{2}-6x-19 = x^{3}+4x^{2}-3x-18$\nPor Ruffini con $x=2$:\n$(x-2)(x+3)^{2}$\nRetornando a las variables originales:\n**(a+b+c-2)(a+b+c+3)^{2}**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 6,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 6. (Iar Ex. 99-2008)\nFactorizar: $2x^{2}-2y^{2}+3xy-4x+7y-6$",
+                solution: "Ordenando el polinomio para aplicar aspa doble:\n$2x^{2}+3xy-2y^{2}-4x+7y-6$\nAplicando el método:\n**(2x-y+2)(x+2y-3)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 7,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 7. (Dispr. I-2009)\nFactorizar al máximo:\n$E = \\{10x^{2}+13xy-29x-3y^{2}+16y-21\\} \\cdot \\{9(x-y)^{2}+12(x^{2}-y^{2})+4(x+y)^{2}\\}$",
+                solution: "El primer corchete por aspa doble y el segundo por trinomio cuadrado perfecto:\n$A = (2x+3y-7)(5x-y+3)$\n$B = (5x-y)^{2}$\nResultado final:\n**E = (2x+3y-7)(5x-y+3)(5x-y)^{2}**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 8,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 8.\nFactorizar:\n$E = (x+1)^{4}+(x+2)^{3}+(x+3)^{2}-7(x+2)+2$",
+                solution: "Haciendo cambio de variable $x+2 = a$:\nDesarrollando y aplicando Ruffini:\n$E = (a-1)^{2}(a^{2}-a+4)$\nVolviendo a la variable original:\n**E = (x+1)^{2}(x^{2}+3x+6)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 9,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 9. (Iar Ex. 9-1997)\nFactorizar la expresión: $a^{4}b+a^{5}+b^{5}$",
+                solution: "Extrayendo $a^{5}$ y haciendo cambio $x = \\frac{b}{a}$:\n$a^{5}(x^{5}+x+1)$\nSumando y restando $x^{2}$:\n$a^{5}(x^{2}+x+1)(x^{3}-x^{2}+1)$\nRetornando a variables originales:\n**(a^{2}+ab+b^{2})(a^{3}-ab^{2}+b^{3)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 10,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 10.\nFactorizar: $P = (a^{2}-b^{2})(c^{2}+1)-2(a^{2}+b^{2})c$",
+                solution: "Multiplicando y agrupando por trinomios cuadrados perfectos:\n$P = a^{2}(c-1)^{2}-b^{2}(c+1)^{2}$\nPor diferencia de cuadrados:\n**(ac+bc-a+b)(ac-bc-a-b)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 11,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 11.\nHalle la suma de factores primos de: $x^{8}+x^{4}+1$",
+                solution: "Sumando y restando $x^{4}$ (Identidad de Argand):\n$(x^{2}+x+1)(x^{2}-x+1)(x^{4}-x^{2}+1)$\nSuma de factores primos:\n**S = x^{4}+x^{2}+3**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 12,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 12.\n¿Cuántos factores primos tiene la expresión?\n$x^{8}+x^{7}+x^{5}+x^{4}+x^{3}+1$",
+                solution: "Agrupando y factorizando con Argand:\n$(x^{2}+x+1)(x^{2}-x+1)(x+1)(x^{3}-x+1)$\nTiene **4** factores primos.",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 13,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 13.\nFactorizar: $4x^{28}+18+27y^{14}+13x^{14}y^{14}+10y^{28}+18x^{14}$",
+                solution: "Cambio de variable $x^{14}=a$, $y^{14}=b$ y aplicando aspa doble:\n**(4x^{14}+5y^{14}+6)(x^{14}+2y^{14}+3)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 14,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 14. (Iar Ex. 99-2014)\nFactorizar y determinar la suma de factores de:\n$A = a+b-a^{3}+ab^{2}+a^{2}b-b^{3}$",
+                solution: "Agrupando y aplicando diferencia de cuadrados:\n$A = (a+b)(1+a-b)(1-a+b)$\nSuma de factores:\n**S = a+b+2**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 15,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 15.\nFactorizar: $L = 2a(x-2y)+(a-1)(2y-x)+6y-3x$",
+                solution: "Homogenizando los paréntesis y factorizando:\n**L = (x-2y)(a-2)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 16,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 16. (Iar Ex. 9-2014)\nFactorizar: $E = 4(x^{2}+xy+y^{2})^{3}-27x^{2}y^{2}(x+y)^{2}$",
+                solution: "Haciendo $x+y=a$, $xy=b$ y aplicando Ruffini:\n**E = (x-y)^{2}(2x+y)^{2}(x+2y)^{2}**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 17,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 17.\nFactorizar:\n$L = 2(x^{4}+y^{4}+z^{4})-(x^{2}+y^{2}+z^{2})^{2}+(x+y+z)^{4}-2(x+y+z)^{2}(x^{2}+y^{2}+z^{2})$",
+                solution: "Agrupando convenientemente y desarrollando productos notables:\n**L = 8xyz(x+y+z)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 18,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 18.\nFactorizar: $C = (x-1)^{4}-2x(x-2)-1$",
+                solution: "Haciendo cambio $x-1 = z$:\n$C = z^{4}-2z^{2}+1 = (z^{2}-1)^{2}$\nVolviendo a la variable original:\n**C = (x-2)^{2}x^{2}**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 19,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 19.\nSi los trinomios $2x^{2}+ax+6$ y $2x^{2}+bx+3$ admiten un factor común de la forma $2x+c$, calcule: $E = (a-b)c$",
+                solution: "Comparando coeficientes al expresar cada trinomio como producto de binomios:\n$(a-b)c = 2(6)-2(3)$\n**E = 6**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 20,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "ejemplos",
+                text: "Problema 20.\nFactorizar el polinomio:\n$P = (x-2y)^{3}+(y-3z)^{3}+(3z+y-x)^{3}$",
+                solution: "Haciendo $x-2y=a$, $y-3z=b$:\n$P = a^{3}+b^{3}-(a+b)^{3} = -3ab(a+b)$\nRetornando variables:\n**P = -3(x-2y)(y-3z)(x-y-3z)**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 21,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 21. (FACTOR COMÚN)\nFactorizar: $a^{2}b+a^{2}+ab^{2}+b^{2}+a+b+2ab$",
+                solution: "**Resp.** $(a+b)(a+1)(b+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 22,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 22. (FACTOR COMÚN)\nFactorizar: $ax+by+cz+bx+cy+az+cx+ay+bz$",
+                solution: "**Resp.** $(a+b+c)(x+y+z)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 23,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 23. (PRODUCTOS NOTABLES)\nFactorizar: $x(x^{2}+xy-1)-y(y^{2}+xy-1)$",
+                solution: "**Resp.** $(x-y)(x+y+1)(x+y-1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 24,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 24. (PRODUCTOS NOTABLES)\nFactorizar: $x^{6}y^{2}-y^{2}+x^{6}y-y$",
+                solution: "**Resp.** $y(x+1)(x-1)(y+1)(x^{2}-x+1)(x^{2}+x+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 25,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 25. (ASPA DOBLE)\nFactorizar: $6x^{2}+xy-2y^{2}-x+11y-15$",
+                solution: "**Resp.** $(3x+2y-5)(2x-y+3)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 26,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 26. (ASPA DOBLE)\nFactorizar: $28a^{2}-69ab-22b^{2}-36a-71b-40$",
+                solution: "**Resp.** $(4a-11b-8)(7a+2b+5)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 27,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 27. (ASPA DOBLE ESPECIAL)\nFactorizar: $x^{4}+7x^{3}+19x^{2}+36x+18$",
+                solution: "**Resp.** $(x^{2}+5x+3)(x^{2}+2x+6)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 28,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 28. (ASPA DOBLE ESPECIAL)\nFactorizar: $x^{4}+2x^{3}+5x+2$",
+                solution: "**Resp.** $(x^{2}+3x+1)(x^{2}-x+2)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 29,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 29. (ASPA DOBLE ESPECIAL)\nFactorizar: $2m^{4}+m^{3}+10m^{2}+8m+9$",
+                solution: "**Resp.** $(2m^{2}-m+9)(m^{2}+m+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 30,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 30. (DIVISORES BINÓMICOS)\nFactorizar: $x^{5}+5x^{4}+7x^{3}-x^{2}-8x-4$",
+                solution: "**Resp.** $(x-1)(x+2)^{2}(x+1)^{2}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 31,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 31. (DIVISORES BINÓMICOS)\nFactorizar: $2y^{5}-y^{4}-10y^{3}+5y^{2}+8y-4$",
+                solution: "**Resp.** $(y-1)(2y-1)(y+1)(y+2)(y-2)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 32,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 32. (DIVISORES BINÓMICOS)\nFactorizar: $x^{6}+7x^{5}+17x^{4}+13x^{3}-10x^{2}-20x-8$",
+                solution: "**Resp.** $(x-1)(x+1)^{2}(x+2)^{3}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 33,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 33. (CAMBIO DE VARIABLE)\nFactorizar: $(x^{2}+x+1)^{2}+3x^{2}+3x-15$",
+                solution: "**Resp.** $(x^{2}+x+7)(x+2)(x-1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 34,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 34. (CAMBIO DE VARIABLE)\nFactorizar: $(x-1)(x+2)(x-3)(x-6)+7x^{2}-28x+1$",
+                solution: "**Resp.** $(x^{2}-4x+7)(x^{2}-4x+5)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 35,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 35. (CAMBIO DE VARIABLE)\nFactorizar: $(x+1)(x+2)(x+3)(x+4)+1$",
+                solution: "**Resp.** $(x^{2}+5x+5)^{2}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 36,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 36. (SUMAS Y RESTAS)\nFactorizar: $a^{25}+a^{20}+1$",
+                solution: "**Resp.** $(a^{10}+a^{5}+1)(a^{15}-a^{5}+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 37,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 37. (SUMAS Y RESTAS)\nFactorizar: $z^{7}+2z^{3}+z^{2}-1$",
+                solution: "**Resp.** $(z^{2}+z+1)(z^{5}-z^{4}+z^{2}+z-1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 38,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 38. (FACTORIZACIÓN RECÍPROCA)\nFactorizar: $12z^{4}-56z^{3}+89z^{2}-56z+12$",
+                solution: "**Resp.** $(3z-2)(2z-1)(2z-3)(z-2)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 39,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 39. (FACTORIZACIÓN RECÍPROCA)\nFactorizar: $x^{6}-4x^{5}+3x^{4}-8x^{3}+3x^{2}-4x+1$",
+                solution: "**Resp.** $(x^{2}+1)^{2}(x^{2}-4x+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 40,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 40. (FACTORIZACIÓN RECÍPROCA)\nFactorizar: $3x^{5}+5x^{4}+3x^{3}+3x^{2}+5x+3$",
+                solution: "**Resp.** $(x+1)(x^{2}-x+1)(3x^{2}+5x+3)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 41,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 41. (FACTORIZACIÓN RECÍPROCA)\nFactorizar: $x^{6}+7x^{5}+10x^{4}-x^{3}+10x^{2}+7x+1$",
+                solution: "**Resp.** $(x^{2}-x+1)(x^{2}+3x+1)(x^{2}+5x+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 42,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 42. (FACTORIZACIÓN RECÍPROCA)\nFactorizar: $a^{6}-4a^{5}+3a^{4}-8a^{3}+3a^{2}-4a+1$",
+                solution: "**Resp.** $(a^{2}+1)^{2}(a^{2}-4a+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 43,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 43. (MISCELÁNEA)\nFactorizar: $(a^{2}-b^{2})c^{2}+2ab(b+c)+b^{2}(c^{2}-a^{2})$",
+                solution: "**Resp.** $a(b+c)(ac-ab+2b)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 44,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 44. (MISCELÁNEA)\nFactorizar: $a^{3}(b-c)+b^{3}(c-a)+c^{3}(a-b)$",
+                solution: "**Resp.** $(a-b)(a-c)(b-c)(a+b+c)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 45,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 45. (MISCELÁNEA)\nFactorizar: $(2x^{2}+3xy-y^{2})^{2}-4(x^{2}-y^{2})(x^{2}+3xy+2y^{2})$",
+                solution: "**Resp.** $y^{2}(x+3y)^{2}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 46,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 46. (MISCELÁNEA)\nFactorizar: $(x^{2}-y^{2}-z^{2})^{2}-4y^{2}z^{2}$",
+                solution: "**Resp.** $(x+y-z)(x-y+z)(x+y+z)(x-y-z)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 47,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 47. (MISCELÁNEA)\nFactorizar: $x(x^{2}+yz)+z(x^{2}+y^{2})-y^{3}$",
+                solution: "**Resp.** $(x^{2}+xy+y^{2})(x-y+z)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 48,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 48. (MISCELÁNEA)\nFactorizar: $z^{2}-2a^{2}z-a^{8}-a^{4}-1$",
+                solution: "**Resp.** $(z-a^{4}-a^{2}-1)(z+a^{4}-a^{2}+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 49,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 49. (MISCELÁNEA)\nFactorizar: $9(a^{16}+b^{8}+c^{4})-82a^{8}(b^{4}+c^{2})-18b^{4}c^{2}$",
+                solution: "**Resp.** $(9a^{8}-b^{4}-c^{2})(a^{8}-9b^{4}-9c^{2})$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 50,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 50. (MISCELÁNEA)\nFactorizar: $m^{2}+n^{2}-4p^{2}+2mn+3mp+3np$",
+                solution: "**Resp.** $(m+n+4p)(m+n-p)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 51,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 51. (MISCELÁNEA)\nFactorizar: $(z^{2}+z-1)^{2}+(2z+1)^{2}$",
+                solution: "**Resp.** $(z^{2}+2z+2)(z^{2}+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 52,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 52. (MISCELÁNEA)\nFactorizar: $(a^{2}-1)(a^{2}-4)(a^{2}-9)+35(a^{2}+1)^{2}$",
+                solution: "**Resp.** $(a^{3}+a^{2}+11a+1)(a^{3}-a^{2}+11a-1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 53,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 53. (MISCELÁNEA)\nFactorizar: $a^{3}+b^{3}+3ab-1$",
+                solution: "**Resp.** $(a+b-1)(a^{2}-ab+b^{2}+a+b+1)$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 54,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 54. (MISCELÁNEA)\nFactorizar: $(x+z)^{7}-x^{7}-z^{7}$",
+                solution: "**Resp.** $7xz(x+z)(x^{2}+xz+z^{2})^{2}$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 55,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 55. (MISCELÁNEA)\n¿Cuántos factores primos tiene el polinomio mostrado?\n$x^{20}(x^{27}+x^{20}+1)+x^{7}(x^{20}+1)+1$",
+                solution: "**Resp.** 5 factores primos",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 56,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 56. (MISCELÁNEA)\nSiendo $x^{2}+kx+1$ un factor primo del polinomio: $x^{5}-4x^{3}(x-1)-1$\n¿Cuál es el valor de k?",
+                solution: "**Resp.** $k = -3$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 57,
+                subject: "Álgebra Preuniversitaria",
+                chapter: "FACTORISACION",
+                type: "propuestos",
+                text: "Problema 57. (MISCELÁNEA)\nLuego de factorizar el polinomio, indique la suma de los factores primos:\n$x^{4}+3y^{2}(x^{2}+y^{2})+y^{4}$",
+                solution: "**Resp.** $2(x^{2}+2y^{2})$",
+                dominated: false,
+                ankiDue: true
+            }
+        ];
+
+        // Forzar inicialización limpia eliminando claves viejas y cargando solo los 57 ejercicios
+        localStorage.removeItem('qmc101_questions');
+        let savedQuestions = JSON.parse(localStorage.getItem('qmc101_questions_clean'));
+        let questions = Array.isArray(savedQuestions) && savedQuestions.length === 57 ? savedQuestions : defaultFactorizationQuestions;
+
+        let currentSubject = "all";
+        let currentChapter = "all";
+        let currentSubfilter = "all";
+        let searchQuery = "";
+
+        function saveState() {
+            localStorage.setItem('qmc101_questions_clean', JSON.stringify(questions));
+            updateCounters();
+        }
+
+        function updateCounters() {
+            document.getElementById('cnt-all').innerText = questions.length;
+            const dueCount = questions.filter(q => q.ankiDue).length;
+            document.getElementById('anki-due-badge').innerText = dueCount;
+            
+            const dominatedCount = questions.filter(q => q.dominated).length;
+            const globalProgress = Math.round((dominatedCount / questions.length) * 100) || 0;
+            document.getElementById('global-progress-txt').innerText = globalProgress + '%';
+            document.getElementById('global-progress-bar').style.width = globalProgress + '%';
+        }
+
+        function renderSubjects() {
+            const subjectsMap = {};
+            questions.forEach(q => {
+                if(!subjectsMap[q.subject]) subjectsMap[q.subject] = new Set();
+                subjectsMap[q.subject].add(q.chapter);
+            });
+            document.getElementById('subject-count-badge').innerText = Object.keys(subjectsMap).length;
+
+            const subList = document.getElementById('subjects-list');
+            subList.innerHTML = `
+                <button onclick="filterBySubject('all', 'all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${currentSubject === 'all' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                    <span>Todas las Materias</span>
+                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-900 rounded-full">${questions.length}</span>
+                </button>
+            `;
+            for(let subj in subjectsMap) {
+                subList.innerHTML += `
+                    <div class="space-y-1">
+                        <div class="text-[11px] font-bold text-slate-400 px-2 pt-2">${subj}</div>
+                        ${Array.from(subjectsMap[subj]).map(ch => {
+                            const chCount = questions.filter(item => item.subject === subj && item.chapter === ch).length;
+                            return `
+                            <button onclick="filterBySubject('${subj}', '${ch}')" class="w-full text-left pl-4 pr-3 py-1.5 rounded-xl text-xs ${currentSubject === subj && currentChapter === ch ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                                <span class="truncate">${ch}</span>
+                                <span class="text-[10px] px-1.5 py-0.2 bg-slate-950/70 rounded-full ml-1">${chCount}</span>
+                            </button>
+                        `}).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        window.filterBySubject = function(subj, ch) {
+            currentSubject = subj;
+            currentChapter = ch;
+            document.getElementById('breadcrumb-subject').innerText = subj === 'all' ? 'Todas las Materias' : subj;
+            document.getElementById('breadcrumb-chapter').innerText = ch === 'all' ? 'Todos los Capítulos' : ch;
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            updateCounters();
+            renderExercises();
+        }
+
+        function renderExercises() {
+            renderSubjects();
+            const listContainer = document.getElementById('exercises-list');
+            let filtered = questions.filter(q => {
+                if(currentSubject !== 'all' && q.subject !== currentSubject) return false;
+                if(currentChapter !== 'all' && q.chapter !== currentChapter) return false;
+                if(currentSubfilter === 'ejemplos' && q.type !== 'ejemplos') return false;
+                if(currentSubfilter === 'propuestos' && q.type !== 'propuestos') return false;
+                if(currentSubfilter === 'dominados' && !q.dominated) return false;
+                if(currentSubfilter === 'anki-due' && !q.ankiDue) return false;
+                if(searchQuery && !q.text.toLowerCase().includes(searchQuery.toLowerCase()) && !q.solution.toLowerCase().includes(searchQuery.toLowerCase()) && !q.id.toString().includes(searchQuery)) return false;
+                return true;
+            });
+
+            if(filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center text-slate-400">
+                        <i class="fa-solid fa-folder-open text-2xl mb-2 text-cyan-400"></i>
+                        <p class="text-sm font-medium">No hay preguntas registradas. Usa el botón "Agregar Pregunta" para empezar.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(q => {
+                let badgeStyle = 'bg-purple-950 text-purple-300 border border-purple-800';
+                if (q.type === 'ejemplos') badgeStyle = 'bg-blue-950 text-blue-300 border border-blue-800';
+
+                return `
+                <div class="bg-slate-900 border ${q.dominated ? 'border-emerald-800/60' : 'border-slate-800'} rounded-2xl p-5 shadow-md flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-cyan-400 font-mono font-bold text-xs rounded-full">#${q.id}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${badgeStyle}">${q.chapter.toUpperCase()}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAnki(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.ankiDue ? 'bg-amber-950/60 border-amber-800 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar para repaso Anki">
+                                <i class="fa-solid fa-brain"></i> ${q.ankiDue ? 'Repasar' : 'Repasado'}
+                            </button>
+                            <button onclick="toggleDominated(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.dominated ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar como dominado">
+                                <i class="fa-solid fa-check"></i> ${q.dominated ? 'Dominado' : 'Marcar Dominado'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-200 whitespace-pre-line font-medium leading-relaxed">
+                        ${q.text}
+                    </div>
+
+                    <div>
+                        <button onclick="toggleSolution(${q.id})" id="btn-sol-${q.id}" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución
+                        </button>
+                        <div id="sol-${q.id}" class="solution-accordion mt-3 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 whitespace-pre-line leading-relaxed">
+                            ${q.solution.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-400 text-sm">$1</strong>')}
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        window.toggleSolution = function(id) {
+            const solEl = document.getElementById(`sol-${id}`);
+            const btnEl = document.getElementById(`btn-sol-${id}`);
+            solEl.classList.toggle('open');
+            const isOpen = solEl.classList.contains('open');
+            btnEl.innerHTML = isOpen ? `<i class="fa-solid fa-eye-slash"></i> Ocultar Solución` : `<i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución`;
+        }
+
+        window.toggleDominated = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.dominated = !q.dominated;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        window.toggleAnki = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.ankiDue = !q.ankiDue;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        // Eventos generales
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+        document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Modales
+        const modalFormulas = document.getElementById('modal-formulas');
+        document.getElementById('btn-open-formulas').addEventListener('click', () => modalFormulas.classList.remove('hidden'));
+        document.getElementById('btn-close-formulas').addEventListener('click', () => modalFormulas.classList.add('hidden'));
+
+        const modalCreator = document.getElementById('modal-creator');
+        document.getElementById('btn-open-creator').addEventListener('click', () => modalCreator.classList.remove('hidden'));
+        document.getElementById('btn-close-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+        document.getElementById('btn-cancel-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+
+        const modalBackup = document.getElementById('modal-backup');
+        document.getElementById('btn-open-backup').addEventListener('click', () => modalBackup.classList.remove('hidden'));
+        document.getElementById('btn-close-backup').addEventListener('click', () => modalBackup.classList.add('hidden'));
+
+        // Agregar pregunta
+        document.getElementById('form-add-question').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newQ = {
+                id: Date.now(),
+                subject: document.getElementById('new-q-subject').value,
+                chapter: document.getElementById('new-q-chapter').value,
+                type: document.getElementById('new-q-type').value,
+                text: document.getElementById('new-q-text').value,
+                solution: document.getElementById('new-q-solution').value,
+                dominated: false,
+                ankiDue: true
+            };
+            questions.unshift(newQ);
+            saveState();
+            modalCreator.classList.add('hidden');
+            renderExercises();
+            e.target.reset();
+        });
+
+        // Búsqueda y Filtros
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderExercises();
+        });
+
+        document.querySelectorAll('.subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.subfilter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-cyan-600', 'text-white');
+                currentSubfilter = btn.getAttribute('data-type');
+                renderExercises();
+            });
+        });
+
+        document.getElementById('btn-review-anki').addEventListener('click', () => {
+            currentSubfilter = 'anki-due';
+            document.querySelectorAll('.subfilter-btn').forEach(b => {
+                b.classList.remove('bg-cyan-600', 'text-white');
+                b.classList.add('bg-slate-800', 'text-slate-300');
+                if(b.getAttribute('data-type') === 'anki-due') {
+                    b.classList.remove('bg-slate-800', 'text-slate-300');
+                    b.classList.add('bg-cyan-600', 'text-white');
+                }
+            });
+            renderExercises();
+        });
+
+        document.getElementById('btn-reveal-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.add('open'));
+        });
+        document.getElementById('btn-hide-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.remove('open'));
+        });
+
+        // Exportar / Importar / Sincronizar
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "banco_preguntas.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+            const fileReader = new FileReader();
+            if(e.target.files[0]) {
+                fileReader.readAsText(e.target.files[0], "UTF-8");
+                fileReader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        if(Array.isArray(imported)) {
+                            questions = imported;
+                            saveState();
+                            renderExercises();
+                            modalBackup.classList.add('hidden');
+                            alert("¡Base de datos importada con éxito!");
+                        }
+                    } catch(err) {
+                        alert("El archivo JSON no es válido.");
+                    }
+                };
+            }
+        });
+
+        document.getElementById('btn-reset-db').addEventListener('click', () => {
+            if(confirm("¿Deseas vaciar por completo el banco de preguntas?")) {
+                localStorage.removeItem('qmc101_questions');
+                localStorage.removeItem('qmc101_questions_clean');
+                questions = [];
+                saveState();
+                renderExercises();
+                modalBackup.classList.add('hidden');
+            }
+        });
+
+        // Inicialización
+        saveState();
+        renderExercises();
+    </script>
+</body>
+</html>

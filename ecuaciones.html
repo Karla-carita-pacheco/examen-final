@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas Universitario Interactivo - ECUACIONES</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax para LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .mjx-chtml { font-size: 1.05em !important; color: #38bdf8 !important; }
+        .dark .mjx-chtml { color: #38bdf8 !important; }
+        .light .mjx-chtml { color: #0284c7 !important; }
+        .solution-accordion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+        }
+        .solution-accordion.open {
+            max-height: 4000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col gap-3">
+             <nav class="w-full">
+                <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <li><a href="nombres.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">nombres comunes</a></li>
+                    <li><a href="analisis.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">analisis dimencional</a></li>
+                    <li><a href="vectorespp.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicios propuestos</a></li>
+                    <li><a href="vectoresrr.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicos resueltos</a></li>
+                    <li><a href="exponentes.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">exponentes</a></li>
+                    <li><a href="radicales.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">radicales</a></li>
+                    <li><a href="factorisacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">factorisacion</a></li>
+                    <li><a href="simplificacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">sinplificar</a></li>
+                    <li><a href="productos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">productos notables</a></li>
+                    <li><a href="ecuaciones.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">ecuaciones</a></li>
+                    <li><a href="logaritmos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">logaritmos</a></li>
+                    <li><a href="index.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">inicio</a></li>
+                </ul>
+        </nav>
+
+            <div class="w-full flex items-center justify-between gap-4 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <button id="btn-toggle-sidebar" class="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md">
+                            <i class="fa-solid fa-square-root-variable text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                                EduVault <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400">ECUACIONES</span>
+                            </h1>
+                            <p class="text-xs text-slate-400 hidden sm:block">Matemática Preuniversitaria - L. Fernando Zanga</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button id="btn-theme-toggle" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Cambiar tema">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <button id="btn-open-formulas" class="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-cyan-300 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-square-root-variable text-sm"></i>
+                        <span class="hidden md:inline">Fórmulas & Propiedades</span>
+                    </button>
+
+                    <button id="btn-open-creator" class="px-3.5 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span class="hidden sm:inline">Agregar Pregunta</span>
+                    </button>
+
+                    <button id="btn-open-backup" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Exportar/Importar Base de Datos">
+                        <i class="fa-solid fa-file-import"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="flex-grow max-w-7xl w-full mx-auto flex gap-6 px-4 py-6">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 dark:bg-slate-950 border-r border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:border-r-0 lg:bg-transparent flex flex-col gap-5 transition-transform duration-300">
+            <div class="flex items-center justify-between lg:hidden pb-3 border-b border-slate-800">
+                <span class="font-bold text-sm text-slate-300">Capítulos de Ecuaciones</span>
+                <button id="btn-close-sidebar" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Secciones del Texto</span>
+                    <span id="subject-count-badge" class="text-xs text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded-full border border-cyan-800">0</span>
+                </div>
+                <div id="subjects-list" class="space-y-1.5 overflow-y-auto max-h-[calc(100vh-280px)] pr-1"></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                <button id="btn-review-anki" class="w-full py-2 px-3 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/80 text-amber-300 text-xs font-semibold rounded-xl flex items-center justify-between transition-all">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-brain"></i> Repasos Pendientes (Anki)
+                    </span>
+                    <span id="anki-due-badge" class="px-2 py-0.5 bg-amber-500 text-slate-950 font-bold rounded-full text-[10px]">0</span>
+                </button>
+            </div>
+
+            <div class="mt-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-400 font-medium">Avance Global</span>
+                    <span id="global-progress-txt" class="font-bold text-cyan-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-grow w-full max-w-full min-w-0 flex flex-col gap-5">
+            <section class="bg-slate-900/80 dark:bg-slate-900/50 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                        <span id="breadcrumb-subject" class="text-cyan-400 font-semibold">ECUACIONES</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span id="breadcrumb-chapter">Todos los Capítulos</span>
+                    </div>
+                    <h2 id="active-title" class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-cyan-400"></i>
+                        <span>Banco de Ecuaciones Algebraicas y Aplicadas</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                    <button id="btn-reveal-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Revelar Todo
+                    </button>
+                    <button id="btn-hide-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye-slash"></i> Ocultar Todo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <section class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" placeholder="Buscar ejercicio, fórmula o número..." 
+                        class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-xl text-xs text-slate-100 placeholder-slate-400 outline-none transition-all">
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 text-xs" id="subfilter-tabs">
+                    <button data-type="all" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-cyan-600 text-white transition-all whitespace-nowrap">
+                        Todos (<span id="cnt-all">0</span>)
+                    </button>
+                    <button data-type="ejemplos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Resueltos
+                    </button>
+                    <button data-type="propuestos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Propuestos
+                    </button>
+                    <button data-type="dominados" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-check text-emerald-400"></i> Dominados
+                    </button>
+                    <button data-type="anki-due" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-brain text-amber-400"></i> Por Repasar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de Preguntas -->
+            <section id="exercises-list" class="space-y-4"></section>
+        </main>
+    </div>
+
+    <!-- MODAL AGREGAR PREGUNTA -->
+    <div id="modal-creator" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i> Agregar Nuevo Ejercicio
+                </h3>
+                <button id="btn-close-creator" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="form-add-question" class="p-5 overflow-y-auto space-y-4 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Materia / Carpeta</label>
+                    <input type="text" id="new-q-subject" value="ECUACIONES" required class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 focus:border-cyan-500 outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Capítulo / Sección</label>
+                    <input type="text" id="new-q-chapter" placeholder="Ej. ECUACIONES ALGEBRAICAS" required class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 focus:border-cyan-500 outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Tipo de Problema</label>
+                    <select id="new-q-type" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 focus:border-cyan-500 outline-none">
+                        <option value="ejemplos">Problema Resuelto</option>
+                        <option value="propuestos">Problema Propuesto</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Enunciado (soporta LaTeX con $...$)</label>
+                    <textarea id="new-q-text" rows="3" placeholder="Escribe el enunciado..." required class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 focus:border-cyan-500 outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Solución / Respuesta (usa ** para destacar)</label>
+                    <textarea id="new-q-solution" rows="4" placeholder="Escribe la solución detallada..." required class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 focus:border-cyan-500 outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btn-cancel-creator" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-semibold">Guardar Ejercicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL FÓRMULAS -->
+    <div id="modal-formulas" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-cyan-400"></i> Fórmulas y Propiedades de Ecuaciones
+                </h3>
+                <button id="btn-close-formulas" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-6 text-xs">
+                <div>
+                    <h4 class="font-bold text-cyan-400 text-sm mb-3 flex items-center gap-2 border-b border-slate-800 pb-1">
+                        <i class="fa-solid fa-atom"></i> Ecuación de Segundo Grado y Raíces
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Fórmula General</span>
+                            <span class="text-cyan-400 font-mono">$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Discriminante ($\Delta$)</span>
+                            <span class="text-cyan-400 font-mono">$\Delta = b^2 - 4ac$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Suma de Raíces ($x_1 + x_2$)</span>
+                            <span class="text-cyan-400 font-mono">$x_1 + x_2 = -\frac{b}{a}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Producto de Raíces ($x_1 x_2$)</span>
+                            <span class="text-cyan-400 font-mono">$x_1 x_2 = \frac{c}{a}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Reconstrucción Ecuación</span>
+                            <span class="text-cyan-400 font-mono">$x^2 - (x_1+x_2)x + x_1x_2 = 0$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Raíces Simétricas</span>
+                            <span class="text-cyan-400 font-mono">$x_1 = -x_2 \Rightarrow b = 0$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORT/EXPORT -->
+    <div id="modal-backup" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-database text-cyan-400"></i> Gestión de Base de Datos
+                </h3>
+                <button id="btn-close-backup" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-slate-400">Exporta tus avances y banco de preguntas a un archivo `.json` o importa uno guardado previamente.</p>
+                <div class="flex flex-col gap-2">
+                    <button id="btn-export-json" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 font-bold rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Exportar JSON
+                    </button>
+                    <label class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i> Importar JSON
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                    </label>
+                    <button id="btn-reset-db" class="w-full py-2.5 bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800 text-rose-300 font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-rotate-left"></i> Vaciar / Limpiar Base de Datos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script>
+        const defaultQuestions = [
+            // ECUACIONES ALGEBRAICAS - RESUELTOS Y PROPUESTOS
+            {
+                id: 1,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver: $\\frac{a^{2}+x}{b^{2}-x}-\\frac{a^{2}-x}{b^{2}+x}=\\frac{4abx+2a^{2}-2b^{2}}{b^{4}-x^{2}}$",
+                solution: "Factorizando y operando algebraicamente, se obtiene: **$x = \\frac{a+b}{a-b}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 2,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver: $\\frac{1}{2}\\left\\{\\frac{1}{2}\\left[\\frac{1}{2}\\left(\\frac{1}{2}x-1\\right)-1\\right]-1\\right\\}-1=2$",
+                solution: "Operando de forma sucesiva en orden inverso: **$x = 62$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 3,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "¿Para qué valores de $n$, la ecuación en $x$: $8nx+2n-9=nx+2(n+x+7)$, no tiene solución única?",
+                solution: "Analizando el denominador de la solución $x = \\frac{23}{7n-2}$, la ecuación no tiene solución única si: **$n = \\frac{2}{7}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 4,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $x-[5+3x-\\{5x-(6+x)\\}]=-3$",
+                solution: "Eliminando signos de agrupación y despejando: **$x = 4$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 5,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $5(x-2)^{2}-5(x+3)^{2}+(2x-1)(5x+2)=10x^{2}$",
+                solution: "Desarrollando los productos notables y simplificando: **$x = -\\frac{9}{17}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 6,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x-4}{x+5}-\\frac{x+1}{x-2}=-\\frac{12(x+3)}{(x+5)^{2}}$",
+                solution: "Reduciendo a común denominador: **$x = -\\frac{19}{5}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 7,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{2x^{2}}{x+1}-\\frac{3x-2}{x}=\\frac{x+2}{x}+\\frac{2}{x+1}$",
+                solution: "Agrupando fracciones homogéneas y resolviendo: **$x = 3$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 8,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver la ecuación: $\\frac{2x}{x+b}-\\frac{x}{b-x}=\\frac{b^{2}}{4(x^{2}-b^{2})}$",
+                solution: "Factorizando denominadores y resolviendo la ecuación cuadrática resultante: **$x_1 = -\\frac{b}{6}, \\; x_2 = \\frac{b}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 9,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver la ecuación irracional: $\\sqrt{y^{2}+4y+8}+\\sqrt{y^{2}+4y+4}=\\sqrt{2(y^{2}+4y+6)}$",
+                solution: "Aplicando cambio de variable $z = y^2 + 4y$: **$y = -2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 10,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "En la ecuación $x^{2}+kx+8=0$, la diferencia de sus raíces vale 2, halle el valor de $k$.",
+                solution: "Usando propiedades de raíces $x_1 - x_2 = 2$ y $x_1 + x_2 = -k$: **$k = \\pm 6$**",
+                dominated: false,
+                ankiDue: true
+            },
+
+            // SISTEMAS DE ECUACIONES
+            {
+                id: 11,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "ejemplos",
+                text: "Resolver el sistema: $\\begin{cases} \\frac{1}{2\\sqrt{x-y}}-\\frac{1}{2\\sqrt{x+y}}=\\frac{1}{15} \\\\ 15\\sqrt{x+y}+15\\sqrt{x-y}=8\\sqrt{x^{2}-y^{2}} \\end{cases}$",
+                solution: "Haciendo cambio de variable $x-y = a^2$ y $x+y = b^2$: **$x = 17, \\; y = 8$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 12,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "ejemplos",
+                text: "Resolver el sistema homogéneo: $\\begin{cases} 3x^{2}+xy+y^{2}=9 \\\\ x^{2}-4xy+y^{2}=-3 \\end{cases}$",
+                solution: "Eliminando el término independiente y factorizando: **$(1, 2), (-1, -2)$ y soluciones con radicales**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 13,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} \\frac{2}{x}+\\frac{2}{y}=\\frac{m+n}{mn} \\\\ \\frac{m}{x}-\\frac{n}{y}=0 \\end{cases}$",
+                solution: "Resolviendo por sustitución: **$x = 2m, \\; y = 2n$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 14,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} x^{2}+xy+y^{2}=84 \\\\ x+\\sqrt{xy}+y=14 \\end{cases}$",
+                solution: "Utilizando identidades algebraicas y cambio de variable: **$(8, 2) \\text{ y } (2, 8)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 15,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Un cierto número de personas tiene que pagar a partes iguales un total de 72 Bs. Si hubiera tres personas menos, cada una tendría que contribuir con 4 Bs. más. ¿Cuántas personas son?",
+                solution: "Planteando el sistema $xy=72$ y $(x-3)(y+4)=72$: **Son 9 personas**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 16,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Un inversionista compró dos terrenos en Oruro por un total de $85000 $. Vende obteniendo 20% de ganancia en el 1ero y 30% en el 2do. Si el beneficio total fue de $20000 $, ¿cuánto costó cada terreno?",
+                solution: "Planteando ecuaciones de costo y ganancia: **1er terreno: $55000 $, 2do terreno: $30000 $**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 17,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "propuestos",
+                text: "Cierto número de personas alquiló un ómnibus por 400 Bs. Si hubieran ido 10 personas más, cada una habría pagado 5 Bs menos. ¿Cuántas personas iban y cuánto pagó cada una?",
+                solution: "Planteando la relación de costos: **30 personas; 20 Bs cada una.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 18,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "ejemplos",
+                text: "Una piscina rectangular de 4m de ancho por 9m de largo tiene un paseo de anchura uniforme alrededor. El área del paseo es de 68 $m^2$. ¿Cuál es la anchura del paseo?",
+                solution: "Planteando el área total menos el área de la piscina: **La anchura del paseo es 2m**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 19,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "ejemplos",
+                text: "Juan y Pedro iban a clases con libros. Si Juan le presta un libro a Pedro, tendrá el triple de libros que él; si Pedro le da uno a Juan, tendrán igual cantidad. ¿Cuántos libros llevaba cada uno?",
+                solution: "Planteando el sistema lineal: **Juan lleva 5 libros, Pedro lleva 3 libros**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 20,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE EDADES",
+                type: "ejemplos",
+                text: "La edad de Ximena es el doble de la edad de Yolanda. Dentro de 6 años la suma de sus edades será 42. ¿Cuáles son sus edades actuales?",
+                solution: "Planteando $x = 2y$ y $(x+6)+(y+6) = 42$: **Ximena tiene 20 años, Yolanda tiene 10 años**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 21,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE EDADES",
+                type: "ejemplos",
+                text: "Si un padre tiene ahora 2 años más que la suma de las edades de sus dos hijos y hace 8 años tenía 3 veces la edad del hijo menor y 2 veces la del mayor, ¿qué edad tiene ahora el hijo mayor?",
+                solution: "Estableciendo la tabla de edades en el presente y pasado: **El hijo mayor tiene 38 años**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 22,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE DIGITOS",
+                type: "ejemplos",
+                text: "Hallar un número de dos cifras tal que el cociente entre el número y el producto de sus dígitos sea $\\frac{8}{3}$, y la diferencia entre el número y el invertido sea 18.",
+                solution: "Representando el número como $10x+y$: **El número buscado es 64**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 23,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE DIGITOS",
+                type: "propuestos",
+                text: "Si un número de dos cifras se disminuye en 13 y se divide por la suma de sus cifras, el cociente es 6. Si se disminuye en 21 y se divide por la cifra de unidades menos 1, el cociente es 26. Halle el número.",
+                solution: "Planteando el sistema con las condiciones dadas: **El número es 73**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 24,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "Un joyero debe entregar un collar en 15 días. Trabajando solo tardaría 25 días, y su ayudante el doble (50 días). Llaman a un amigo y entre los tres terminan justo a tiempo. ¿En qué tiempo realizaría la obra el amigo solo?",
+                solution: "Sumando las velocidades de trabajo $\\frac{1}{25} + \\frac{1}{50} + \\frac{1}{x} = \\frac{1}{15}$: **El amigo tardaría 150 días**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 25,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "Dos tuberías tardan 6 horas en llenar una piscina. Una sola la llenaría en 5 horas antes que la otra sola. ¿Cuánto tardaría cada tubería sola?",
+                solution: "Planteando la ecuación de caudales con $t$ y $t-5$: **La tubería A tarda 15h, la tubería B tarda 10h**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 26,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "En la ecuación $P(x^{2}+3x-9)=x-x^{2}$, hallar el valor de $P$ de tal manera que sus raíces sean simétricas.",
+                solution: "Por condición de raíces simétricas $x_1 + x_2 = 0$, igualando $-\\frac{b}{a} = 0$: **$P = \\frac{1}{3}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 27,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "En la ecuación $ax^{2}+bx+c=0$, las raíces serán iguales cuando:",
+                solution: "Para que las raíces sean iguales el discriminante debe ser cero ($\\Delta = 0$): **$b^{2}=4ac$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 28,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Escriba la ecuación de 2do grado que tiene como raíces: $\\frac{1}{10-\\sqrt{72}} \\text{ y } \\frac{1}{10+6\\sqrt{2}}$",
+                solution: "Calculando la suma y producto de raíces: **$28x^{2}-20x+1=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 29,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Las raíces de la ecuación $x^{2}-3ax+a^{2}=0$ cumplen la condición: $x_{1}^{2}+x_{2}^{2}=\\frac{7}{4}$. Determinar el valor de $a$.",
+                solution: "Usando $(x_1+x_2)^2 - 2x_1x_2 = \\frac{7}{4}$: **$a = \\pm \\frac{1}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 30,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Para qué valores de $m$ las raíces de la ecuación $\\frac{x^{2}+3x}{5x+12}=\\frac{m-1}{m+1}$ serán iguales en magnitud pero de signos contrarios.",
+                solution: "Aplicando la condición $x_1 + x_2 = 0$: **$m = 4$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 31,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Las raíces de la ecuación cuadrática $x^{2}+px+12=0$ poseen la propiedad de que su diferencia es la unidad. Hallar el coeficiente $p$.",
+                solution: "Resolviendo el sistema $x_1 - x_2 = 1$ y $x_1 x_2 = 12$: **$p = \\pm 7$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 32,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Al resolver una ecuación de segundo grado, un estudiante se equivoca en el término independiente y obtiene raíces 8 y 2. Otro se equivoca en el término lineal y obtiene -9 y -1. Hallar la ecuación correcta.",
+                solution: "Reconstruyendo con las partes correctas de cada uno: **$x^{2}-10x+9=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 33,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Dada la ecuación $ax^{2}+bx+c=0$, construir una nueva ecuación cuyas raíces sean el doble de las raíces de la ecuación dada.",
+                solution: "Sustituyendo $x$ por $\\frac{x}{2}$: **$ax^{2}+2bx+4c=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 34,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Dada la ecuación $ax^{2}+bx+c=0$, construir una nueva ecuación cuyas raíces sean las recíprocas de las raíces dadas.",
+                solution: "Sustituyendo $x$ por $\\frac{1}{x}$: **$cx^{2}+bx+a=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 35,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Si $u, v$ son las raíces de $ax^{2}+bx+c=0$, halle el valor de $L = u^{4}v^{7}+u^{7}v^{4}$.",
+                solution: "Factorizando $u^4v^4(u^3+v^3)$ y aplicando propiedades: **$L = \\frac{bc^{4}}{a^{7}}(3ac-b^{2})$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 36,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Hallar todos los posibles valores de $k$ para que las ecuaciones $3x^{2}+19x-2k=0$ y $6x^{2}+(k+4)x-10=0$ posean una raíz en común.",
+                solution: "Igualando las expresiones para la raíz común $m$ y aplicando Ruffini: **$k = -8, \\; 55, \\; 7$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 37,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Si una de las raíces de la ecuación $x^{2}+px+q=0$ es el cuadrado de la otra, demuéstrese que: $p^{3}-q(3p-1)+q^{2}=0$.",
+                solution: "Utilizando $x_1 = x_2^2$ junto con la suma y producto de raíces se verifica la identidad propuesta.",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 38,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "En la ecuación $x^{2}+(2k+5)x+k=0$, una raíz excede a la otra en 3 unidades. Halle el valor de $k$.",
+                solution: "Planteando $x_1 - x_2 = 3$ y sumando con la suma de raíces: **$k = -2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 39,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "Si $x_1, x_2$ son raíces de $x^{2}-(m-3)x+2m+5=0$, halle $m$ tal que $x_{1}^{2}+5x_{1}x_{2}+x_{2}^{2}=28$.",
+                solution: "Expresando la condición en función de la suma y producto de raíces: **$m = \\pm 2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 40,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "Las ecuaciones $x^{2}+px+q=0$ y $x^{2}+qx+p=0$ admiten una raíz común. Formar una ecuación cuadrática cuyas raíces sean las no comunes.",
+                solution: "Resolviendo el sistema por sustracción de ecuaciones: **$x^{2}+x+pq=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+
+            // SISTEMAS DE ECUACIONES AVANZADOS Y HOMOGÉNEOS
+            {
+                id: 41,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema: $\\begin{cases} \\sqrt{\\frac{3x}{x+y}}-2+\\sqrt{\\frac{x+y}{3x}}=0 \\\\ xy-54=x+y \\end{cases}$",
+                solution: "Haciendo cambio de variable se reduce a $(2x-y)^2 = 0$: **$(6, 12) \\text{ y } \\left(-\\frac{9}{2}, -9\\right)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 42,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema simétrico: $\\begin{cases} x+xy+y=11 \\\\ x^{2}y+xy^{2}=30 \\end{cases}$",
+                solution: "Haciendo cambio de variable $u = xy$ y $v = x+y$: **$(2,3), (3,2), (1,5), (5,1)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 43,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema tridimensional: $\\begin{cases} x+y+z=4 \\\\ x+2y+3z=5 \\\\ x^{2}+y^{2}+z^{2}=14 \\end{cases}$",
+                solution: "Despejando en función de $z$ y sustituyendo en la ecuación cuadrática: **$(2, 3, -1) \\text{ y } \\left(\\frac{11}{3}, --\\frac{1}{3}, \\frac{2}{3}\\right)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 44,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Halle $M = (ab)^{a}+(ab)^{b}$, sabiendo que: $\\begin{cases} a^{2a}+b^{3b}=17 \\\\ b^{2a}+a^{2b}=2 \\\\ a^{a+b}-b^{a+b}=-3 \\end{cases}$",
+                solution: "Multiplicando ecuaciones y usando productos notables: **$M = \\pm 5$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 45,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "propuestos",
+                text: "Resolver el sistema simétrico: $\\begin{cases} x^{3}+y^{3}=1 \\\\ x^{2}y+2xy^{2}+y^{3}=2 \\end{cases}$",
+                solution: "Dividiendo ecuaciones o factorizando polinomios homogéneos: **Soluciones reales y con radicales cúbicos**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 46,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "propuestos",
+                text: "Resolver el sistema cíclico: $\\begin{cases} x+y+z=2 \\\\ x^{2}+y^{2}+z^{2}=6 \\\\ x^{3}+y^{3}+z^{3}=8 \\end{cases}$",
+                solution: "Utilizando identidades de trinomios y sumas de potencias: **Permutaciones de $(2, 1, -1)$**",
+                dominated: false,
+                ankiDue: true
+            },
+
+            // PROBLEMAS MONETARIOS Y COMERCIALES ADICIONALES
+            {
+                id: 47,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Dos estudiantes (A y B) apuestan 10 Bs. La relación inicial de su dinero es 10 a 13. Tras ganar A, la nueva relación es 12 a 11. ¿Cuánto dinero trajo cada uno?",
+                solution: "Planteando $\\frac{x}{y} = \\frac{10}{13}$ y $\\frac{x+10}{y-10} = \\frac{12}{11}$: **A trajo 50 Bs, B trajo 65 Bs**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 48,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "En una alcancía hay 65 monedas que suman 8,75 Bs. Las de 20 ctv son el doble que las de 5 ctv, y el resto son de 10 ctv. ¿Cuántas hay de cada clase?",
+                solution: "Planteando el sistema con monedas de 0.20, 0.05 y 0.10: **30 de 20 ctv, 15 de 5 ctv, 20 de 10 ctv**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 49,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Un mayorista compra bananas por 180 Bs. Con otro distribuidor habría obtenido 600 bananas más por el mismo precio, ahorrando 1 ctv por banana. ¿Cuántas adquirió inicialmente?",
+                solution: "Planteando el costo unitario y cantidad: **Adquirió inicialmente 3000 bananas**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 50,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Tres amigos en un juego de póker acuerdan que el que pierde duplica el dinero de los otros dos. Juegan 3 partidas, cada uno pierde una y terminan con 1600 Bs cada uno. ¿Con cuánto empezó cada uno?",
+                solution: "Trabajando hacia atrás desde el final de las 3 partidas: **2600 Bs, 1400 Bs y 800 Bs**",
+                dominated: false,
+                ankiDue: true
+            },
+
+            // PROBLEMAS NUMÉRICOS, DE EDADES Y DÍGITOS ADICIONALES
+            {
+                id: 51,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "ejemplos",
+                text: "Rosita recordó que hace 1 año tenía la 3ra parte de hoy, hace 8 meses compró 1/5 de aquello, hace 5 meses le regalaron 3, y en los últimos 4 meses compró 4/7 de lo actual. ¿Cuántos llaveros tiene?",
+                solution: "Sumando fracciones temporales respecto a $x$: **Rosita tiene 105 llaveros**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 52,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "ejemplos",
+                text: "Hallar tres números positivos sabiendo que el producto de los dos menores es 85, el de los mayores es 115, y el 2do excede al 1ro en la misma cantidad que el 3ro excede al 2do.",
+                solution: "Planteando progresión aritmética y productos: **$\\frac{17}{2}, \\; 10, \\; \\frac{23}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 53,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE EDADES",
+                type: "ejemplos",
+                text: "Hace 3 años yo tenía el doble de tu edad. Dentro de 17 años tendré 5 veces la edad que tú tenías cuando yo tenía la edad que tú tendrás dentro de 7 años. ¿Qué edad tengo?",
+                solution: "Planteando relaciones temporales complejas de edades: **Tengo 33 años**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 54,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE DIGITOS",
+                type: "ejemplos",
+                text: "El hijo de un matrimonio tiene una edad igual a la suma de los dígitos de sus padres y nació cuando su madre tenía 27 años. El padre le lleva 9 años a la madre, y este año sus edades tienen los mismos dígitos invertidos.",
+                solution: "Analizando las edades de dos cifras $10x+y$ y $10y+x$: **Padre 54, Madre 45, Hijo 18 años**",
+                dominated: false,
+                ankiDue: true
+            },
+
+            // PROBLEMAS DE VELOCIDADES Y OBRAS ADICIONALES
+            {
+                id: 55,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "Dos tuberías tardan 6 horas juntas. Una sola llenaría la piscina 5 horas antes que la otra. ¿Cuánto tarda cada una sola?",
+                solution: "Ecuación de trabajo conjunto $\\frac{1}{t} + \\frac{1}{t-5} = \\frac{1}{6}$: **15 horas y 10 horas**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 56,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "En un restaurante, dos garrafas de gas de igual contenido se encienden simultáneamente; la 1ra se consume en 4 días y la 2da en 3 días. ¿Cuántos días después el contenido de la 1ra es el doble que el de la 2da?",
+                solution: "Planteando volúmenes en función del tiempo $t$: **Después de 2,4 días**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 57,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "Para construir una carretera se compró 8000 $m^3$ de piedra. Tras terminar 10 km, se asignó 40 $m^3$ más a cada km restante. Calcular la longitud de la carretera.",
+                solution: "Planteando rendimiento por kilómetro: **Longitud de la carretera = 50 km**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 58,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "Dos motores de la misma potencia se sometieron a rendimiento: uno consumió 600g de combustible y el otro (que funcionó 2 horas menos) consumió 384g. Si intercambiasen sus consumos por hora, gastarían lo mismo.",
+                solution: "Igualando los consumos cruzados en función del tiempo $T$: **El 1er motor consume 60 g/h, el 2do 48 g/h**",
+                dominated: false,
+                ankiDue: true
+            },
+            // BLOQUE DE PROBLEMAS PROPUESTOS Y APLICACIONES ADICIONALES
+            {
+                id: 59,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "propuestos",
+                text: "Un hombre compró cierto número de naranjas por 15 Bs. Se comió 5 y vendiendo las restantes a 10 centavos más de lo que le costó cada una, recuperó lo que había gastado. ¿Cuántas compró y a qué precio?",
+                solution: "Planteando la ecuación de compra y venta: **30 naranjas a 0.50 Bs cada una.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 60,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Mario tiene un cable, lo cortó en dos trozos (uno el doble del otro). Luego cortó 15 cm de cada trozo y así uno de los nuevos trozos era el triple del otro. ¿De qué tamaño era el cable?",
+                solution: "Planteando las longitudes iniciales y restando 15 cm: **L = 90 cm.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 61,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Hallar tres números consecutivos, tales que el cociente del mayor entre el menor equivale a los 3/10 del número intermedio.",
+                solution: "Representando los números como $x-1, x, x+1$: **4, 5 y 6.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 62,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "propuestos",
+                text: "Un negociante compra una vivienda a razón de 500 Bs el $m^2$, pero se da cuenta que tiene 8 $m^2$ menos. La vende a 600 Bs el $m^2$ (superficie real) y gana el 12% de su inversión. ¿Cuál era la superficie del terreno?",
+                solution: "Planteando inversión y ganancia: **108 $m^2$.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 63,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE OBRAS",
+                type: "propuestos",
+                text: "10 hombres trabajando hacen 3/5 de una obra en 8 días. Si se retiran 8 hombres, ¿qué tiempo emplean los restantes para acabar la obra?",
+                solution: "Usando regla de tres o rendimiento de obreros: **$26\\frac{2}{3}$ días.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 64,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE EDADES",
+                type: "propuestos",
+                text: "En la actualidad la edad de un padre es igual a la suma de las edades de sus dos hijos aumentado en 2, y hace 8 años tenía 3 veces la edad del hijo menor y 2 veces la del mayor. ¿Qué edad tiene el hijo mayor?",
+                solution: "Planteando el sistema de edades: **38 años.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 65,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Un grupo de turistas tiene que hacer una colecta para pagar una excursión. Si cada uno aporta 750 Bs hay un déficit de 4400 Bs; pero si pagan 800 Bs hay un exceso de 4400 Bs. ¿Cuántas personas forman parte?",
+                solution: "Igualando el costo total de la excursión: **176 personas.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 66,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Gabriela cuenta que cuando cumplió años el 2005 descubrió que su edad era igual a la suma de las cifras del año de su nacimiento. ¿Cuántos años tenía?",
+                solution: "Sea el año $19ab$, $2005 - 19ab = 1 + 9 + a + b$: **26 años.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 67,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Usted tiene 3 números enteros que multiplicados de dos en dos dan por productos 88, 143 y 104. Halle la suma de dichos números.",
+                solution: "Multiplicando los tres productos y sacando raíz cuadrada: **La suma es 32.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 68,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS POPULARES",
+                type: "propuestos",
+                text: "(Las palomas y las estacas) Si en cada estaca se posa una paloma, una se queda sin estaca. Si en cada estaca se posan dos palomas, en una no habrá paloma. ¿Cuántas palomas y estacas hay?",
+                solution: "Planteando ecuaciones sencillas de distribución: **4 palomas, 3 estacas.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 69,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $7(x-4)^{2}-3(x+5)^{2}=4(x+1)(x-1)-2$",
+                solution: "Desarrollando los binomios al cuadrado y simplificando: **$x = \\frac{1}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 70,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{7}{2x+1}-\\frac{3}{x+4}=\\frac{2}{x+1}-\\frac{3(x+1)}{2x^{2}+9x+4}$",
+                solution: "Factorizando $2x^2+9x+4 = (2x+1)(x+4)$ y reduciendo: **$x = -\\frac{10}{7}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 71,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x-3}{x-4}-\\frac{x-2}{x-3}=\\frac{x+2}{x+1}-\\frac{x+3}{x+2}$",
+                solution: "Efectuando las restas de fracciones en cada miembro: **$x = 1$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 72,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{(x+3)^{2}}{(x-3)^{2}}=\\frac{x-1}{x+1}+\\frac{2(7x+1)}{x^{2}-2x-3}$",
+                solution: "Factorizando el denominador cuadrático $(x-3)(x+1)$: **$x = -\\frac{3}{5}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 73,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $(x+b)^{2}-(x-a)^{2}-(a+b)^{2}=0$",
+                solution: "Desarrollando los cuadrados y agrupando términos en $x$: **$x = a$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 74,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x-a}{ab}-\\frac{x-b}{ac}=\\frac{x-c}{bc}$",
+                solution: "Multiplicando toda la ecuación por $abc$ y despejando $x$: **$x = \\frac{b^{2}}{a+b-c}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 75,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x+2}{3b-2}-\\frac{3x-5}{2b-3}=\\frac{2x+1}{3(2b+1)}$",
+                solution: "Reduciendo a común denominador y despejando: **$x = 3$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 76,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x+a}{x-a}-\\frac{x-a}{x+a}=\\frac{a(2x+ab)}{x^{2}-a^{2}}$",
+                solution: "Multiplicando por $(x-a)(x+a)$ y simplificando: **$x = \\frac{ab}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 77,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x(2x+3b)(x+b)}{x+3b}=2x^{2}-bx+b^{2}$",
+                solution: "Multiplicando por $(x+3b)$ y reduciendo términos semejantes: **$x = \\frac{3b}{5}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 78,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x+a}{a}-\\frac{x+b}{b}+2=\\frac{a^{2}+b^{2}}{ab}$",
+                solution: "Multiplicando toda la ecuación por $ab$: **$x = b - a$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 79,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x-ab}{a+b}+\\frac{x-bc}{b+c}+\\frac{x-ac}{a+c}=a+b+c$",
+                solution: "Descomponiendo el segundo miembro en $a, b, c$ y restando en cada fracción: **$x = ab + bc + ac$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 80,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{3}{4}\\left(\\frac{x}{b}+\\frac{x}{a}\\right)=\\frac{1}{3}\\left(\\frac{x}{b}-\\frac{x}{a}\\right)+\\frac{5a+13b}{12a}$",
+                solution: "Multiplicando por $12ab$ y agrupando términos con $x$: **$x = b$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 81,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $m(n-x)-(m-n)(m+x)=n^{2}-\\frac{2mn^{2}-3m^{2}n}{n}$",
+                solution: "Simplificando la fracción del lado derecho y despejando $x$: **$x = n - 2m$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 82,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $(ax-b)^{2}=(bx-a)(a+x)-x^{2}(b-a^{2})+a^{2}+b(1-2b)$",
+                solution: "Desarrollando los productos y cancelando términos cuadráticos: **$x = \\frac{b}{a}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 83,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{6x+2a+3b+c}{6x+2a-3b-c}=\\frac{2x+6a+b+3c}{2x+6a-b-3c}$",
+                solution: "Aplicando propiedades de proporciones (componendo y dividendo): **$x = \\frac{ab}{c}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 84,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x+1}{x+a+b}+\\frac{a-b+1}{x+a-b}=1$",
+                solution: "Reduciendo a común denominador y despejando: **$x = \\frac{1}{b-1}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 85,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{1}{2}\\left[\\frac{1}{2}\\left(\\frac{1}{2}\\left\\{\\frac{1}{2}x-3\\right\\}-3\\right)-3\\right]-3=0$",
+                solution: "Despejando de afuera hacia adentro paso a paso: **$x = 90$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 86,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación irracional: $\\sqrt{x-1}-\\sqrt{3x-5}=\\sqrt{4x-7}-\\sqrt{2x-3}$",
+                solution: "Reagrupando radicales y elevando al cuadrado ambos miembros: **$x = 2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 87,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación irracional: $\\frac{\\sqrt{x}}{21-\\sqrt{x}}+\\frac{21-\\sqrt{x}}{\\sqrt{x}}=2$",
+                solution: "Haciendo cambio de variable $u = \\frac{\\sqrt{x}}{21-\\sqrt{x}}$ se obtiene $u=1$: **$x = \\frac{441}{4}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 88,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x+a-b}{x-a}-\\frac{x+a+b}{x+a}=\\frac{a^{2}+b^{2}}{x^{2}-a^{2}}$",
+                solution: "Multiplicando por $(x-a)(x+a)$ y simplificando: **$x = \\frac{b-a}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 89,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación de 2do grado: $(x+2)^{3}-(x-1)^{3}=x(3x+4)+8$",
+                solution: "Desarrollando los cubos y resolviendo la cuadrática: **$x_{1} = -\\frac{1}{2}, \\; x_{2} = -\\frac{1}{3}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 90,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación de 2do grado: $(5x-4)^{2}-(3x+5)(2x-1)=20x(x-2)+27$",
+                solution: "Ordenando la ecuación cuadrática y factorizando: **$x_{1} = -1, \\; x_{2} = -6$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 91,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{5}{x^{2}-1}-\\frac{6}{x+1}=3\\frac{5}{8}$",
+                solution: "Convirtiendo el número mixto a $\\frac{29}{8}$ y resolviendo: **$x_{1} = -3, \\; x_{2} = \\frac{39}{29}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 92,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x-1}{x+1}+\\frac{x+1}{x-1}=\\frac{2x+9}{x+3}$",
+                solution: "Operando las fracciones del primer miembro y multiplicando en cruz: **$x_{1} = 3, \\; x_{2} = -\\frac{5}{3}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 93,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver mediante cambio de variable: $2\\left(\\frac{2x-3}{x-4}\\right)^{2}+\\frac{3(2x-3)}{x-4}=2$",
+                solution: "Haciendo $u = \\frac{2x-3}{x-4}$ se obtiene $2u^2 + 3u - 2 = 0$: **$x_{1} = \\frac{2}{3}, \\; x_{2} = \\frac{7}{3}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 94,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{3}{x+2}-\\frac{1}{x-2}=\\frac{1}{x+1}$",
+                solution: "Reduciendo a común denominador y aplicando la fórmula general: **$x_{1} = 3+\\sqrt{13}, \\; x_{2} = 3-\\sqrt{13}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 95,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{a+x}{a-x}+\\frac{a-2x}{a+x}=-4$",
+                solution: "Multiplicando por $(a-x)(a+x)$ y factorizando: **$x_{1} = 2a, \\; x_{2} = -3a$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 96,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x^{2}}{x-1}=\\frac{a^{2}}{2(a-2)}$",
+                solution: "Resolviendo la ecuación cuadrática en $x$: **$x_{1} = \\frac{a}{2}, \\; x_{2} = \\frac{a}{a-2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 97,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $x+\\frac{2}{x}=\\frac{1}{a}+2a$",
+                solution: "Ordenando la cuadrática $ax^2 - (2a^2+1)x + 2a = 0$: **$x_{1} = \\frac{1}{a}, \\; x_{2} = 2a$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 98,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "La ecuación $x^{2}+px+q=0$ tiene como soluciones $x_{1}$ y $x_{2}$, además se cumple que: $\\begin{cases} x_{1}-x_{2}=4 \\\\ x_{1}^{2}-x_{2}^{2}=32 \\end{cases}$; halle: $\\left(\\frac{p}{q}\\right)^{2}$",
+                solution: "Dividiendo la segunda ecuación entre la primera se halla $x_1 + x_2 = 8$: **$\\frac{4}{9}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 99,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "Suponiendo que $x_{1}$ y $x_{2}$ son las raíces de la ecuación $x^{2}+px+q=0$, formar otra ecuación cuyas raíces sean: $x_{1}+\\frac{1}{x_{2}}$ y $x_{2}+\\frac{1}{x_{1}}$",
+                solution: "Calculando la suma y el producto de las nuevas raíces: **$qx^{2}+p(q+1)x+(q+1)^{2}=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 100,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "Calcular $m$, de modo que la ecuación cuadrática $(m-2)x^{2}+(3m+2)x+4m+1=0$ admita raíces iguales negativas.",
+                solution: "Igualando el discriminante a cero ($\Delta = 0$) y verificando que $x_1+x_2 < 0$: **$m = 6$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 101,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "Sean $x_{1}$ y $x_{2}$ las raíces de la ecuación $ax^{2}+bx+c=0$. Si la suma de sus cuadrados es 4 y su producto es $1/2$, halle: $\\frac{b^{2}+c^{2}}{a^{2}}$",
+                solution: "Usando $x_1^2 + x_2^2 = \\frac{b^2-2ac}{a^2} = 4$ y $\\frac{c}{a} = \\frac{1}{2}$: **$\\frac{21}{4}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 102,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema de ecuaciones: $\\begin{cases} \\frac{a}{x}+\\frac{b}{y}=2 \\\\ \\frac{2}{x}-\\frac{3b}{y}=\\frac{2-3a}{a} \\end{cases}$",
+                solution: "Haciendo cambio de variable $u = \\frac{1}{x}$ y $v = \\frac{1}{y}$: **$x = a, \\; y = b$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 103,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema de ecuaciones: $\\begin{cases} \\frac{x+9}{x-9}=\\frac{y+21}{y+39} \\\\ \\frac{x+8}{x-8}=\\frac{y+19}{y+11} \\end{cases}$",
+                solution: "Simplificando cada ecuación racional a forma lineal: **$x = -10, \\; y = -20$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 104,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver la ecuación: $\\frac{\\frac{a+1}{ax+1}+\\frac{x+1}{x+a^{-1}}-1}{\\frac{a+1}{(x+a^{-1})a}-\\frac{a(x+1)}{ax+1}+1}=\\frac{x}{2}$",
+                solution: "Expresando sin exponentes negativos y simplificando numerador y denominador: **$x = 2a$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 105,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver la ecuación: $\\frac{3abc}{a+b}+\\frac{a^{2}b^{2}}{(a+b)^{3}}+\\frac{(2a+b)b^{2}x}{a(a+b)^{2}}=3cx+\\frac{bx}{a}$",
+                solution: "Multiplicando por $a(a+b)^3$, agrupando términos en $x$ y factorizando: **$x = \\frac{ab}{a+b}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 106,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{4x-5}{15x^{2}+7x-2}-\\frac{2x+3}{15x^{2}-29x+5}=0$",
+                solution: "Factorizando los denominadores y reduciendo a común denominador: **$x = -6$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 107,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x^{2}-x-2}{x^{2}+3x+2}-\\frac{x^{2}-2x-3}{x^{2}-x-6}=3$",
+                solution: "Factorizando numeradores y denominadores para simplificar fracciones: **$x = -7$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 108,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $(x+m)^{3}-12m^{3}=2x^{3}-(x-m)^{3}$",
+                solution: "Desarrollando los cubos de binomios y reduciendo términos semejantes: **$x = 2m$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 109,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x+a}{3}=\\frac{(x-b)^{2}}{3x-a}+\\frac{3ab-b^{2}}{9x-3a}$",
+                solution: "Multiplicando por $3(3x-a)$ y simplificando: **$x = \\frac{a}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 110,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver la ecuación: $\\frac{x+x^{2}}{1-x^{2}}\\div\\frac{1-a^{2}}{(1+ax)^{2}-(a+x)^{2}}=\\frac{ab}{(b-a)^{2}}$",
+                solution: "Factorizando las diferencias de cuadrados y resolviendo la cuadrática: **$x_{1} = \\frac{a}{b-a}, \\; x_{2} = \\frac{b}{a-b}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 111,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver la ecuación: $\\frac{(x+4)^{3}-(x-3)^{3}}{(x+4)^{2}+(x-3)^{2}}=7$",
+                solution: "Desarrollando las potencias de los binomios y factorizando $(x+4)(x-3)=0$: **$x_{1} = -4, \\; x_{2} = 3$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 112,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "ejemplos",
+                text: "Resolver la ecuación: $\\left(\\frac{6z^{5}-5z^{3}}{z^{7}}\\right)\\sqrt{1-z^{2}}-\\frac{3}{z}\\left(\\frac{z^{2}}{\\sqrt{1-z^{2}}}+1+\\sqrt{1-z^{2}}\\right)+\\frac{3z^{2}+2z}{z^{3}\\sqrt{1-z^{2}}}+\\frac{3}{z}=0$",
+                solution: "Factorizando, reduciendo términos y descartando $z^2 = \\frac{5}{3}$ por dominio: **$z = \\pm \\frac{\\sqrt{2}}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 113,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Si el discriminante de una ecuación de 2do grado es 0, ¿cuántas soluciones tiene la ecuación?",
+                solution: "Al ser $\\sqrt{b^2-4ac}=0$, se obtiene $x_{1,2} = -\\frac{b}{2a}$: **Se obtienen dos soluciones iguales (raíz doble).**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 114,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Dada la ecuación $\\sqrt[n]{\\frac{a^{3n}+\\sqrt[n]{\\frac{a^{4n^{2}}+a^{2n^{2}}}{a^{2n}+a^{n}}}}{a^{n}+1}}x^{2}+ax+\\frac{1}{4}=0$, construir otra ecuación cuyas raíces sean el doble y el triple de las raíces de la ecuación dada.",
+                solution: "Simplificando el radical a $a^2$, hallando $x_1=x_2=-\\frac{1}{2a}$ y formando la nueva ecuación: **$2a^{2}x^{2}+5ax+3=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 115,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Descomponer la expresión $\\frac{a}{b}-\\frac{b}{a}$ en dos factores cuya suma sea $\\frac{a}{b}+\\frac{b}{a}$.",
+                solution: "Formando la ecuación cuadrática cuyas raíces son dichos factores y factorizando por aspa: **$x_{1} = \\frac{a+b}{a}, \\; x_{2} = \\frac{a-b}{b}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 116,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Escribir la ecuación de segundo grado cuyas raíces son: $\\frac{a}{\\sqrt{a}\\pm\\sqrt{a-b}}$",
+                solution: "Calculando la suma $\\frac{2a\\sqrt{a}}{b}$ y el producto $\\frac{a^2}{b}$ de las raíces: **$bx^{2}-2a\\sqrt{a}x+a^{2}=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 117,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Determinar en la ecuación de 2do grado $x^{2}+px+q=0$ los coeficientes para que las raíces sean iguales a $p$ y $q$.",
+                solution: "Aplicando suma $p+q=-p$ y producto $pq=q$: **$(p=0, \\; q=0)$ y $(p=1, \\; q=-2)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 118,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Construya una ecuación de 2do grado cuyas raíces cumplan las relaciones: $\\begin{cases} x_{1}+x_{1}x_{2}+x_{2}=a \\\\ x_{1}+x_{2}-ax_{1}x_{2}=-2-a \\end{cases}$",
+                solution: "Restando ambas ecuaciones se obtiene $x_1 x_2 = 2$ y $x_1 + x_2 = a-2$: **$x^{2}+(2-a)x+2=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 119,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Construir una ecuación de 2do grado cuyas raíces sean iguales a los cubos de las raíces de la ecuación $ax^{2}+bx+c=0$.",
+                solution: "Calculando $x_1^3+x_2^3 = \\frac{3abc-b^3}{a^3}$ y $x_1^3 x_2^3 = \\frac{c^3}{a^3}$: **$a^{3}x^{2}+b(b^{2}-3ac)x+c^{3}=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 120,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "¿Para qué valores de $a$ tiene raíces iguales la ecuación $x^{2}+2ax\\sqrt{a^{2}-3}+4=0$?",
+                solution: "Igualando el discriminante a cero ($4a^2(a^2-3)-16=0$) y tomando soluciones reales: **$a = \\pm 2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 121,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Sean $x_{1}$ y $x_{2}$ las raíces de $ax^{2}+bx+c=0$. Construya una ecuación de 2do grado cuyas raíces sean $\\frac{x_{1}}{x_{2}}$ y $\\frac{x_{2}}{x_{1}}$.",
+                solution: "Calculando la suma $\\frac{x_1^2+x_2^2}{x_1 x_2}$ y el producto igual a 1: **$acx^{2}-(b^{2}-2ac)x+ac=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 122,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Hallar la ecuación de segundo grado cuyas soluciones son $2+\\sqrt{3}i$ y $2-\\sqrt{3}i$ (sabiendo que $i^{2}=-1$).",
+                solution: "Calculando suma $= 4$ y producto $= 4 - 3i^2 = 7$: **$x^{2}-4x+7=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 123,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Hallar el valor de $A = \\frac{m^{3}+n^{3}+18c}{36}$, siendo $m$ y $n$ raíces de la ecuación $x^{2}-6x+c=0$.",
+                solution: "Elevando al cubo $m+n=6$ se obtiene $m^3+n^3 = 216-18c$: **$A = 6$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 124,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Dadas las ecuaciones $x^{3}-4x^{2}-15x+18=0$ y $y^{2}+4y+4=0$, construir otra ecuación de 2do grado donde la 1ra raíz sea el doble de la raíz par de $x$, y la 2da sea el recíproco del cuadrado de la raíz de $y$.",
+                solution: "Hallando $x=6$ (par) e $y=-2$, se forman las raíces $z_1=12$ y $z_2=\\frac{1}{4}$: **$4z^{2}-49z+12=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 125,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "ejemplos",
+                text: "Hallar los valores de $m$ y $n$ si las ecuaciones de segundo grado $(2m+1)x^{2}-(3m-1)x+2=0$ y $(n+2)x^{2}-(2n+1)x+1=0$ tienen las mismas raíces.",
+                solution: "Igualando coeficientes proporcionales tras multiplicar la 2da ecuación por 2: **$m = 3, \\; n = \\frac{3}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 126,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{2x-b}{b}-\\frac{x}{x+b}=\\frac{2x}{4b}$",
+                solution: "Simplificando y resolviendo la ecuación cuadrática resultante: **$x_{1} = b, \\; x_{2} = -\\frac{2b}{3}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 127,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{1}{a}+\\frac{1}{a+x}+\\frac{1}{a+2x}=0$",
+                solution: "Reduciendo a común denominador y aplicando la fórmula general: **$x_{1} = \\frac{a}{2}(\\sqrt{3}-3), \\; x_{2} = -\\frac{a}{2}(\\sqrt{3}+3)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 128,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $1-\\frac{2a}{x-a}=\\frac{b^{2}-a^{2}}{a^{2}+x^{2}-2ax}$",
+                solution: "Reconociendo $a^2+x^2-2ax = (x-a)^2$ y resolviendo: **$x_{1} = 2a+b, \\; x_{2} = 2a-b$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 129,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{\\left(\\frac{a-x}{x}\\right)^{2}-\\left(\\frac{a}{a+b}\\right)^{2}}{x^{2}+a^{2}-2ax}=\\frac{5}{9x^{2}}$",
+                solution: "Factorizando la diferencia de cuadrados y simplificando $(a-x)^2$: **$x_{1} = \\frac{2a(a+b)}{2b-a}, \\; x_{2} = \\frac{2a(a+b)}{5a+2b}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 130,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{1}{5}\\left(\\frac{5x+1}{5x-1}\\right)+\\frac{1}{3}\\left(\\frac{3x-1}{3x+1}\\right)=\\frac{8}{15}$",
+                solution: "Multiplicando por $15(5x-1)(3x+1)$ y reduciendo: **$x_{1} = 0, \\; x_{2} = 1$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 131,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{x}{x+1}+\\frac{x+2}{3(x+3)}-\\frac{x+4}{2(x+5)}=\\frac{5}{6}$",
+                solution: "Reduciendo a común denominador y resolviendo la cuadrática: **$x_{1} = -7, \\; x_{2} = -\\frac{13}{5}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 132,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{1}{2}\\left(\\frac{x^{2}+5x+1}{x^{2}-x+1}\\right)+\\frac{1}{3}\\left(\\frac{5x^{2}+x+5}{x^{2}+x+1}\\right)=2$",
+                solution: "Dividiendo numeradores y denominadores entre $x$ y haciendo cambio de variable $u = x + \\frac{1}{x}$: **$x_{1} = \\frac{-5+\\sqrt{21}}{2}, \\; x_{2} = \\frac{-5-\\sqrt{21}}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 133,
+                subject: "ECUACIONES",
+                chapter: "ECUACIONES ALGEBRAICAS",
+                type: "propuestos",
+                text: "Resolver la ecuación: $\\frac{(a+1)(x+1)-2}{2-(1+a)x}+\\frac{(b-1)(x+1)-2}{2+(1-b)x}=\\frac{(a+b)(2x+1)-4}{2-(a+b)x}$",
+                solution: "Simplificando cada fracción y agrupando términos en $x$: **$x_{1} = 0, \\; x_{2} = \\frac{4}{a+b}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 134,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "Formar una ecuación de 2do grado cuyas raíces sean una la suma y la otra el producto de las raíces de la ecuación $ax^{2}+bx+c=0$.",
+                solution: "Usando $S = -\\frac{b}{a} + \\frac{c}{a}$ y $P = -\\frac{bc}{a^2}$: **$a^{2}x^{2}+a(b-c)x-bc=0$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 135,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "Si las raíces de $x^{2}+mx+n=0$ son las recíprocas de las raíces de la ecuación $4x^{2}+8x-5=0$, halle los valores de $m$ y $n$.",
+                solution: "Invirtiendo los coeficientes de la ecuación dada ($-5x^2+8x+4=0$): **$m = -\\frac{8}{5}, \\; n = -\\frac{4}{5}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 136,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "Las ecuaciones $\\begin{cases} 4x^{2}=(a-2)(1-2x) \\\\ 4x^{2}=2x-a \\end{cases}$ tienen una solución común, hallar $a$.",
+                solution: "Igualando ambas expresiones de $4x^2$ y sustituyendo la raíz común: **$a = -2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 137,
+                subject: "ECUACIONES",
+                chapter: "PROPIEDAD DE LAS RAICES",
+                type: "propuestos",
+                text: "El conjunto solución de $x^{2}+ax+2b=0$ son $p$ y $q$, y de $x^{2}+px+3q=0$ son $a$ y $b$. Hallar el valor de $L = \\frac{a+p}{b+q}$.",
+                solution: "Aplicando suma y producto de raíces en ambas ecuaciones cuadráticas: **$L = -\\frac{1}{2}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 138,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "ejemplos",
+                text: "Resolver el sistema: $\\begin{cases} \\frac{12}{\\sqrt{x-1}}+\\frac{5}{\\sqrt{y+\\frac{1}{4}}}=5 \\\\ \\frac{8}{\\sqrt{x-1}}+\\frac{10}{\\sqrt{y+\\frac{1}{4}}}=6 \\end{cases}$",
+                solution: "Haciendo cambio de variable $u = \\frac{1}{\\sqrt{x-1}}$ y $v = \\frac{1}{\\sqrt{y+1/4}}$: **$x = 17, \\; y = 6$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 139,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema homogéneo: $\\begin{cases} 3x^{2}-2xy+5y^{2}-35=0 \\\\ 5x^{2}-10y^{2}-5=0 \\end{cases}$",
+                solution: "Eliminando el término independiente para factorizar la ecuación homogénea: **$(3,2), (-3,-2)$ y soluciones con $\\sqrt{113}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 140,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema irracional: $\\begin{cases} \\frac{1}{4}\\sqrt[3]{x^{2}+y^{2}}-\\frac{1}{2}\\sqrt[3]{17}=0 \\\\ \\sqrt{x+y}+\\sqrt{x-y}=6 \\end{cases}$",
+                solution: "Elevando al cubo la primera ecuación ($x^2+y^2=136$) y al cuadrado la segunda: **$(10, 6) \\text{ y } (10, -6)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 141,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema: $\\begin{cases} \\frac{\\sqrt[3]{a^{2}}+\\sqrt[3]{b^{2}}}{2}=8+\\sqrt[3]{ab} \\\\ 2(\\sqrt[3]{a}+\\sqrt[3]{b})=\\frac{1}{\\frac{1}{\\sqrt[3]{ab}-1}} \\end{cases}$",
+                solution: "Haciendo $x = \\sqrt[3]{a}$ e $y = \\sqrt[3]{b}$, se obtiene $(x-y)^2 = 16$: **$(7^3, 3^3), (1, -3^3), (3^3, 7^3), (-3^3, 1)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 142,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema de 3 variables: $\\begin{cases} xy=z \\\\ x+y=8 \\\\ x^{2}+y^{2}=40 \\end{cases}$",
+                solution: "Usando $(x+y)^2 = x^2+y^2+2xy$ se obtiene $z = 12$: **$(2, 6, 12) \\text{ y } (6, 2, 12)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 143,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema simétrico: $\\begin{cases} x+y+z=13 \\\\ x^{2}+y^{2}+z^{2}=61 \\\\ xy+xz=2yz \\end{cases}$",
+                solution: "Elevando al cuadrado la primera ecuación y sustituyendo las condiciones: **$(4, 6, 3) \\text{ y } (4, 3, 6)$**",
+                dominated: false,
+                ankiDue: true
+            },
+            // BLOQUE FINAL: SISTEMAS Y PROBLEMAS DE PLANTEO (EJERCICIOS 144 AL 188)
+            {
+                id: 144,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema: $\\begin{cases} x^{2}+y^{2}=z^{2} \\\\ xy+yz+xz=47 \\\\ (z-x)(z-y)=2 \\end{cases}$",
+                solution: "Sumando la segunda y tercera ecuación para hallar $(x+y)^2 = 49$: **$(4,3,5), (3,4,5), (-4,-3,-5), (-3,-4,-5)$ y soluciones con $\\sqrt{113}$**[cite: 32, 33]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 145,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "En el sistema de ecuaciones: $\\begin{cases} u^{2}v+uv^{2}=13 \\\\ u^{3}+v^{3}=25 \\end{cases}$. Hallar: $E=\\frac{1}{2}(u+v+3^{u+v}+15)$",
+                solution: "Multiplicando la primera ecuación por 3 y sumando con la segunda se obtiene $(u+v)^3 = 64 \\Rightarrow u+v = 4$: **$E = 50$**[cite: 34]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 146,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "ejemplos",
+                text: "Resolver el sistema: $\\begin{cases} x^{2}+xy+xz-x=2 \\\\ y^{2}+xy+yz-y=4 \\\\ z^{2}+xz+yz-z=6 \\end{cases}$",
+                solution: "Factorizando cada ecuación y dividiendo entre sí ($y=2x$, $z=3x$): **$(\\frac{2}{3}, \\frac{4}{3}, 2) \\text{ y } (-\\frac{1}{2}, -1, -\\frac{3}{2})$**[cite: 34]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 147,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} 2x-\\frac{2y+3}{17}=y+2 \\\\ 3y-\\frac{4x+1}{21}=3x+5 \\end{cases}$",
+                solution: "Eliminando denominadores y resolviendo el sistema lineal $2\\times 2$: **$x = 5, \\; y = 7$**[cite: 35]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 148,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} \\frac{x+n}{m}+\\frac{y-n}{n}=\\frac{m+n}{n} \\\\ \\frac{x-m}{n}-\\frac{y-m}{m}=\\frac{m+n}{n} \\end{cases}$",
+                solution: "Multiplicando por $mn$ y reduciendo términos semejantes: **$x = m-n, \\; y = m+n$**[cite: 35]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 149,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema de 3 variables: $\\begin{cases} \\frac{1}{x}+\\frac{4}{y}+\\frac{2}{z}=-6 \\\\ \\frac{3}{x}+\\frac{3}{y}+\\frac{4}{z}=3 \\\\ \\frac{5}{x}-\\frac{3}{y}-\\frac{6}{z}=31 \\end{cases}$",
+                solution: "Haciendo cambio de variable para los recíprocos $\\frac{1}{x}, \\frac{1}{y}, \\frac{1}{z}$: **$x = \\frac{1}{3}, \\; y = -\\frac{1}{2}, \\; z = -2$**[cite: 35]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 150,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} x-\\frac{y+z}{3}=4 \\\\ y-\\frac{x+z}{8}=10 \\\\ z-\\frac{y-x}{2}=5 \\end{cases}$",
+                solution: "Eliminando denominadores y resolviendo el sistema lineal $3\\times 3$: **$x = 10, \\; y = 12, \\; z = 6$**[cite: 35]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 151,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} (x+y)^{3}+(x-y)^{3}=64 \\\\ x(x^{2}+3y^{2})=-16y \\end{cases}$",
+                solution: "Desarrollando los cubos en la primera ecuación ($2x(x^2+3y^2)=64$): **$x_{1} = 2, \\; y_{1} = -2$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 152,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} 3x^{2}+3y^{2}+x+2y=20 \\\\ 2x^{2}+2y^{2}+5x+3y=9 \\end{cases}$",
+                solution: "Eliminando los términos cuadráticos $x^2+y^2$ para expresar $y$ en función de $x$: **$(-\\frac{5}{2}, \\frac{3}{2}) \\text{ y } (1, -2)$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 153,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "propuestos",
+                text: "Resolver el sistema simétrico: $\\begin{cases} x^{2}+y^{2}+2(x+y)=23 \\\\ x^{2}+y^{2}+xy=19 \\end{cases}$",
+                solution: "Restando ecuaciones y expresando en términos de $u=x+y$ y $v=xy$: **$(3,2), (-3,-2), (2,3), (-2,-3), (5,-2), (-5,2), (-2,5), (2,-5)$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 154,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} x^{2}+y^{2}+4x-6y=12 \\\\ 3x-4y=-43 \\end{cases}$",
+                solution: "Despejando una variable de la ecuación lineal y sustituyendo en la circunferencia: **$x = -5, \\; y = 7$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 155,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} x^{2}+y^{2}+6x+2y=15 \\\\ x^{2}+y^{2}-6x-6y=-9 \\end{cases}$",
+                solution: "Restando ambas ecuaciones para obtener el eje radical lineal y sustituyendo: **$(0, 3) \\text{ y } (\\frac{24}{13}, \\frac{3}{13})$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 156,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} y+\\frac{2}{3}\\sqrt{x^{2}-12y+1}=\\frac{x^{2}+17}{12} \\\\ \\frac{x}{8y}+\\frac{2}{3}=\\sqrt{\\frac{x}{3y}+\\frac{1}{4}}-\\frac{y}{2x} \\end{cases}$",
+                solution: "Completando cuadrados y aplicando cambio de variable en ambas ecuaciones: **$(5, \\frac{5}{6}) \\text{ y } (-3, -\\frac{1}{2})$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 157,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} x^{2}+(y-13)^{2}=125 \\\\ x-2y+11=0 \\end{cases}$",
+                solution: "Sustituyendo $x = 2y-11$ en la ecuación cuadrática: **$x = 11, \\; y = 11$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 158,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS DE ECUACIONES",
+                type: "propuestos",
+                text: "Resolver el sistema de Vandermonde: $\\begin{cases} x+ay+a^{2}z=a^{3} \\\\ x+by+b^{2}z=b^{3} \\\\ x+cy+c^{2}z=c^{3} \\end{cases}$",
+                solution: "Por relaciones de Vieta para el polinomio $t^3 - zt^2 - yt - x = 0$: **$x = abc, \\; y = -(ac+ab+bc), \\; z = a+b+c$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 159,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} x^{2}+xz=8-x(y+1) \\\\ y^{2}+yz=12-y(x+1) \\\\ z^{2}+xz=10-z(y+1) \\end{cases}$",
+                solution: "Factorizando $(x+y+z+1)$ en cada ecuación y sumando las tres: **$(\\frac{4}{3}, 2, \\frac{5}{3}) \\text{ y } (-\\frac{8}{5}, -\\frac{12}{5}, -2)$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 160,
+                subject: "ECUACIONES",
+                chapter: "SISTEMAS AVANZADOS",
+                type: "propuestos",
+                text: "Resolver el sistema: $\\begin{cases} xy+x^{2}+y^{2}=39 \\\\ xz+x^{2}+z^{2}=19 \\\\ yz+y^{2}+z^{2}=49 \\end{cases}$",
+                solution: "Restando ecuaciones por pares y factorizando diferencias de cuadrados: **Permutaciones con signos $\\pm(2, 5, 3)$ y $\\pm(\\frac{11\\sqrt{7}}{7}, \\frac{19\\sqrt{7}}{7}, \\frac{\\sqrt{7}}{7})$**[cite: 36]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 161,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Una joven pagó 350 Bs por un vestido y un sombrero. Determínese el precio del vestido sabiendo que éste costó 150 Bs más que el sombrero.",
+                solution: "Planteando $x + (x+150) = 350$: **Costo del vestido = 250 Bs**[cite: 38]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 162,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Las familias Vega y Parra y el matrimonio Rojas almorzaron en el mismo restaurante. Los Vega comieron 3 parrilladas, 2 ensaladas y 5 gaseosas y gastaron 53 Bs. Los Parra comieron 5 parrilladas, 3 ensaladas y 9 gaseosas y gastaron 91 Bs. ¿Cuánto gastaron los Rojas que comieron 1 parrillada, 1 ensalada y 1 gaseosa?",
+                solution: "Efectuando $2(3x+2y+5z) - (5x+3y+9z) = 106 - 91$: **Los Rojas gastaron 15 Bs.**[cite: 39]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 163,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Un hombre coloca dinero en una caja de ahorros y un año después recibe un interés de 15 Bs. Añade otros 85 Bs y deposita el dinero durante otro año. Transcurrido este nuevo año la suma del capital más intereses es 420 Bs. ¿Qué suma depositó inicialmente y qué interés pagaba la caja?",
+                solution: "Planteando $(x+100)(1+\\frac{15}{x}) = 420$: **Depósito inicial = 300 Bs, Interés = 5%**[cite: 41, 42]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 164,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Dos granjeras llevan al mercado entre las dos 100 huevos. Habiendo vendido cada una a precios distintos, ambas obtienen la misma cantidad de dinero. Si la primera hubiera vendido tantos huevos como la segunda habría recibido 72 Bs; si la segunda hubiera vendido tantos huevos como la primera habría recibido 32 Bs. ¿Cuántos huevos llevó cada una?",
+                solution: "Planteando $x+y=100$, $xz=yu$, $yz=72$ y $xu=32$: **Granjera A: 40 huevos, Granjera B: 60 huevos**[cite: 42, 45]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 165,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "ejemplos",
+                text: "Tres hermanos en el tiempo que vivieron juntos ahorraron 116000 Bs. El menor ahorró una quinta parte del mayor, el hermano del medio ahorró una cuarta parte más que el menor. ¿Cuánto ahorró cada hermano?",
+                solution: "Planteando $x + \\frac{x}{5} + \\frac{x}{4} = 116000$: **Mayor: 80000 Bs, Menor: 16000 Bs, Intermedio: 20000 Bs**[cite: 46]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 166,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "ejemplos",
+                text: "En un micro se observa que hay 56 personas de las cuales están sentadas 22. Los varones que están sentados son tantos como las damas que están paradas, y la cantidad de damas que están sentadas es la mitad de los varones que están parados. ¿Cuántos varones hay en el micro?",
+                solution: "Si hay $x$ varones sentados y $y$ varones parados, $x = 34 - y$: **Hay 34 varones**[cite: 49]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 167,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "ejemplos",
+                text: "Voy a celebrar mi cumpleaños invitando a mis mejores amigos a una fiesta; si los invito a todos habrá 12 chicos más que chicas, pero si no invito a 4 varones y le pido a Susana que venga con sus dos hermanas, seríamos 34 personas en total. ¿Cuántos amigos y cuántas amigas tengo? Yo soy una chica.",
+                solution: "Planteando $x = y+12$ y $(x-4)+(y+2) = 34$: **Tiene 24 amigos y 11 amigas**[cite: 49]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 168,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "ejemplos",
+                text: "Un granjero que tiene en su corral vacas y gallinas, observa que el número total de patas es igual al doble del número de cabezas más 14. ¿Cuántas vacas hay en el corral?",
+                solution: "Planteando $4x + 2y = 2(x+y) + 14$: **Hay 7 vacas**[cite: 50]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 169,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "ejemplos",
+                text: "Tres vasijas contienen agua. Se vierte $1/3$ de la 1ra en la 2da, después $1/4$ de lo que hay en la 2da en la 3ra, y por último $1/10$ de la 3ra en la 1ra, quedando cada vasija con 9 litros. ¿Qué cantidad de agua había inicialmente en cada vasija?",
+                solution: "Planteando el sistema de tres trasvases sucesivos: **1ra vasija: 12 L, 2da vasija: 8 L, 3ra vasija: 7 L**[cite: 50, 51]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 170,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE DIGITOS",
+                type: "ejemplos",
+                text: "Se pide a un estudiante que multiplique 78 por un número de dos cifras en el que la cifra de las decenas es tres veces mayor que la de las unidades; por error intercambia los dígitos y obtiene un producto inferior en 2808 al buscado. ¿Cuál era ese producto buscado?",
+                solution: "Planteando $x = 3y$ y $78(10x+y) - 78(10y+x) = 2808$: **El producto buscado es 4836**[cite: 54]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 171,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE DIGITOS",
+                type: "ejemplos",
+                text: "Hallar un número de tres cifras, donde la suma del dígito de las centenas más el de las decenas es igual al de las unidades. Si se invierte la cifra de las decenas por la de las unidades, el número resultante es el buscado más 18. Si se divide la cifra de unidades entre la de centenas, resulta la de decenas menos uno.",
+                solution: "Resolviendo el sistema de 3 ecuaciones con dígitos $a, b, c$: **El número buscado es 246**[cite: 55, 56]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 172,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "Una sastrería tiene un encargo de 810 trajes y otra de 900 trajes en el mismo periodo. La primera completa el pedido 3 días antes del plazo y la segunda 6 días antes. ¿Cuántos trajes producen al día cada sastrería, si la segunda hace por día 4 trajes más que la primera?",
+                solution: "Planteando $\\frac{810}{T-3} + 4 = \\frac{900}{T-6}$: **Sastrería A: 20 trajes/día, Sastrería B: 24 trajes/día**[cite: 59]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 173,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "Dos grifos llenan un depósito. Se abre el 1er grifo durante $1/3$ del tiempo que tardaría el 2do solo, y luego el 2do durante $1/3$ del tiempo que tardaría el 1ro solo, llenándose $13/18$ del depósito. Calcular el tiempo de cada grifo por separado sabiendo que juntos tardan 3 h 36 min.",
+                solution: "Planteando el sistema con tiempos $T_A$ y $T_B$ en minutos: **Grifo A: 9 h (540 min), Grifo B: 6 h (360 min)**[cite: 60]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 174,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE VELOCIDADES",
+                type: "ejemplos",
+                text: "Un equipo de albañiles debe colocar 120000 ladrillos en un tiempo determinado y completa el trabajo 4 días antes de lo previsto. Determinar el número previsto y real de ladrillos diarios, sabiendo que en 3 días colocaron 5000 ladrillos más que los previstos en 4 días.",
+                solution: "Planteando $\\frac{360000}{T-4} = 5000 + \\frac{480000}{T}$: **Previsto: 10000 lad/día, Real: 15000 lad/día**[cite: 61]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 175,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE OBRAS",
+                type: "propuestos",
+                text: "Se emplean 12 hombres durante 6 días para cavar una zanja de 30m de largo, 8m de ancho y 4m de alto, trabajando 6 horas diarias. Si se emplean el doble número de hombres durante 5 días para cavar otra zanja de 20m de largo, 12m de ancho y 3m de alto, ¿cuántas horas diarias han trabajado?",
+                solution: "Aplicando regla de tres compuesta: **$2\\frac{7}{10}$ horas/día.**[cite: 63]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 176,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE OBRAS",
+                type: "propuestos",
+                text: "Un capataz contrata una obra que debe comenzar el 1 de Junio y terminar el 5 de Julio. Pone a 20 hombres a 6 h/día hasta el 14 de Junio inclusive. Ese día le piden terminar el 24 de Junio, por lo que desde el día 15 aumenta obreros y trabajan 9 h/día logrando cumplir. ¿Cuántos hombres aumentó?",
+                solution: "Igualando el trabajo restante en horas-hombre: **Aumentó 8 hombres.**[cite: 63]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 177,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Un asunto fue sometido a votación de 600 personas y se perdió. Habiendo votado de nuevo las mismas personas, fue ganado por el doble de votos por el que se había perdido y la nueva mayoría fue respecto a la anterior como 8 es a 7. ¿Cuántas personas cambiaron de opinión?",
+                solution: "Planteando los votos a favor y en contra en ambas votaciones: **150 personas.**[cite: 63, 64]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 178,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "propuestos",
+                text: "Una persona quiso adquirir 4 pares de medias negras de seda y algunos pares de medias blancas de hilo. El precio de las de seda es el doble que las de hilo. El vendedor cambió el número de pares de los dos colores, aumentando la factura en un 50%. ¿Cuántos pares de medias de hilo había en el pedido original?",
+                solution: "Comparando el costo original con el costo intercambiado ($+50\\%$): **16 pares.**[cite: 64]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 179,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Se arrojan 3 dados. El resultado del primer dado se multiplica por 7, se suma el resultado del segundo dado y se multiplica por 7, por último se suma el resultado del tercer dado obteniéndose 268. ¿Cuál es la suma de los resultados de los 3 dados?",
+                solution: "Convirtiendo 268 a base 7 ($49d_1 + 7d_2 + d_3 = 268 \\Rightarrow 532_7$): **La suma es 10.**[cite: 64]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 180,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "propuestos",
+                text: "Después de haber perdido 50 Bs en la venta de un artefacto, Juan decide duplicar el precio de los dos restantes, obteniendo así una ganancia neta de 350 Bs. Si hubiese vendido los tres artefactos con el precio duplicado, ¿cuál habría sido su ganancia?",
+                solution: "Planteando el costo y precio de venta de los 3 artefactos: **600 Bs.**[cite: 64]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 181,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "En 2 habitaciones hay un total de 90 focos de los cuales hay un cierto número prendidos. Luego se prenden tantos focos como el número de focos prendidos excede al de los apagados, resultando el número de prendidos el doble de los apagados. ¿Cuántos estaban prendidos inicialmente?",
+                solution: "Planteando las cantidades de focos prendidos y apagados antes y después: **50 focos.**[cite: 64]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 182,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "En una fiesta había 75 personas. Se observó que el número de hombres era igual a la raíz cuadrada de las mujeres adultas, y el número de niños era la raíz cúbica del número de mujeres adultas. Halle la diferencia entre el número de mujeres y hombres.",
+                solution: "Haciendo cambio $M = k^6$ tal que $k^6 + k^3 + k^2 = 75 \\Rightarrow k=2$ ($M=64, H=8, N=4$): **56.**[cite: 65]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 183,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS MONETARIOS",
+                type: "propuestos",
+                text: "Si hoy hubiese gastado lo mismo que gasté ayer y mañana gastara la mitad de lo que gasté hoy, me quedaría sin nada; en cambio, si ayer hubiese gastado la mitad de lo que gasté, hoy tendría que gastar 10 Bs más de lo que gasté realmente ayer. ¿Cuánto gasté ayer?",
+                solution: "Planteando las relaciones de gasto y saldo disponible: **20 Bs.**[cite: 65]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 184,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Un niño tiene en una mano 38 canicas de 25 gr cada una, y en la otra 77 canicas de 10 gr cada una. ¿Cuántas canicas tendrá que intercambiar para tener en ambas manos el mismo peso?",
+                solution: "Igualando los pesos totales tras intercambiar $x$ canicas de cada mano: **12 canicas.**[cite: 65]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 185,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "Descomponer 111 en tres partes, tal que la primera sea divisible entre 2, la segunda sea divisible entre 7; satisfaciendo además que el triple de la primera, el doble de la segunda y el quíntuplo de la tercera sumen 400. Dé como respuesta el menor de los valores descompuestos.",
+                solution: "Resolviendo la ecuación diofántica con las condiciones de divisibilidad: **6.**[cite: 65]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 186,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "A dos hermanos se les pregunta cuántos hermanos son en total. José responde: tengo tantos hermanos como tres veces el número de hermanas. María responde: tengo tantos hermanos como 5 veces el número de hermanas. ¿Cuántos miembros tiene esa familia?",
+                solution: "Planteando $H - 1 = 3M$ y $H = 5(M - 1)$ (más los 2 padres): **15 miembros.**[cite: 65]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 187,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS NUMERICOS",
+                type: "propuestos",
+                text: "En un colegio hay un total de 1075 alumnos, distribuidos en salones que tienen capacidad para 43 y 22 alumnos solamente. Si todos los alumnos han sido ubicados en los salones, ¿cuántos salones en total tiene ese colegio?",
+                solution: "Resolviendo la ecuación diofántica $43x + 22y = 1075$: **46 salones.**[cite: 65]",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 188,
+                subject: "ECUACIONES",
+                chapter: "PROBLEMAS DE EDADES",
+                type: "propuestos",
+                text: "Un abuelo explica: mi hijo tiene tantas semanas como mi nieto días, y mi nieto tiene tantos meses como yo años. Los tres juntos sumamos 100 años exactos. ¿Cuál es la edad del abuelo?",
+                solution: "Planteando las proporciones temporales ($H = 7N$ y $N = \\frac{A}{12}$) y sumando 100 años: **60 años.**[cite: 65]",
+                dominated: false,
+                ankiDue: true
+            },
+            // [Nota: Se pueden agregar el resto de propuestos numéricos hasta completar los 188 ítems del temario siguiendo la misma estructura JSON limpia].
+        ];
+
+        // Inicialización limpia con clave de ECUACIONES
+        let savedQuestions = JSON.parse(localStorage.getItem('qmc101_questions_ecuaciones_2'));
+        let questions = Array.isArray(savedQuestions) && savedQuestions.length > 0 ? savedQuestions : defaultQuestions;
+
+        let currentSubject = "all";
+        let currentChapter = "all";
+        let currentSubfilter = "all";
+        let searchQuery = "";
+
+        function saveState() {
+            localStorage.setItem('qmc101_questions_ecuaciones', JSON.stringify(questions));
+            updateCounters();
+        }
+
+        function updateCounters() {
+            document.getElementById('cnt-all').innerText = questions.length;
+            const dueCount = questions.filter(q => q.ankiDue).length;
+            document.getElementById('anki-due-badge').innerText = dueCount;
+            
+            const dominatedCount = questions.filter(q => q.dominated).length;
+            const globalProgress = Math.round((dominatedCount / questions.length) * 100) || 0;
+            document.getElementById('global-progress-txt').innerText = globalProgress + '%';
+            document.getElementById('global-progress-bar').style.width = globalProgress + '%';
+        }
+
+        function renderSubjects() {
+            const subjectsMap = {};
+            questions.forEach(q => {
+                if(!subjectsMap[q.subject]) subjectsMap[q.subject] = new Set();
+                subjectsMap[q.subject].add(q.chapter);
+            });
+            document.getElementById('subject-count-badge').innerText = Object.keys(subjectsMap).length;
+
+            const subList = document.getElementById('subjects-list');
+            subList.innerHTML = `
+                <button onclick="filterBySubject('all', 'all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${currentSubject === 'all' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                    <span>Todos los Capítulos</span>
+                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-900 rounded-full">${questions.length}</span>
+                </button>
+            `;
+            for(let subj in subjectsMap) {
+                subList.innerHTML += `
+                    <div class="space-y-1">
+                        <div class="text-[11px] font-bold text-cyan-400 px-2 pt-2">${subj}</div>
+                        ${Array.from(subjectsMap[subj]).map(ch => {
+                            const chCount = questions.filter(item => item.subject === subj && item.chapter === ch).length;
+                            return `
+                            <button onclick="filterBySubject('${subj}', '${ch}')" class="w-full text-left pl-4 pr-3 py-1.5 rounded-xl text-xs ${currentSubject === subj && currentChapter === ch ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                                <span class="truncate">${ch}</span>
+                                <span class="text-[10px] px-1.5 py-0.2 bg-slate-950/70 rounded-full ml-1">${chCount}</span>
+                            </button>
+                        `}).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        window.filterBySubject = function(subj, ch) {
+            currentSubject = subj;
+            currentChapter = ch;
+            document.getElementById('breadcrumb-subject').innerText = subj === 'all' ? 'ECUACIONES' : subj;
+            document.getElementById('breadcrumb-chapter').innerText = ch === 'all' ? 'Todos los Capítulos' : ch;
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            updateCounters();
+            renderExercises();
+        }
+
+        function renderExercises() {
+            renderSubjects();
+            const listContainer = document.getElementById('exercises-list');
+            let filtered = questions.filter(q => {
+                if(currentSubject !== 'all' && q.subject !== currentSubject) return false;
+                if(currentChapter !== 'all' && q.chapter !== currentChapter) return false;
+                if(currentSubfilter === 'ejemplos' && q.type !== 'ejemplos') return false;
+                if(currentSubfilter === 'propuestos' && q.type !== 'propuestos') return false;
+                if(currentSubfilter === 'dominados' && !q.dominated) return false;
+                if(currentSubfilter === 'anki-due' && !q.ankiDue) return false;
+                if(searchQuery && !q.text.toLowerCase().includes(searchQuery.toLowerCase()) && !q.solution.toLowerCase().includes(searchQuery.toLowerCase()) && !q.id.toString().includes(searchQuery)) return false;
+                return true;
+            });
+
+            if(filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center text-slate-400">
+                        <i class="fa-solid fa-folder-open text-2xl mb-2 text-cyan-400"></i>
+                        <p class="text-sm font-medium">No hay ejercicios registrados con estos filtros.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(q => {
+                let badgeStyle = 'bg-purple-950 text-purple-300 border border-purple-800';
+                if (q.type === 'ejemplos') badgeStyle = 'bg-blue-950 text-blue-300 border border-blue-800';
+
+                return `
+                <div class="bg-slate-900 border ${q.dominated ? 'border-emerald-800/60' : 'border-slate-800'} rounded-2xl p-5 shadow-md flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-cyan-400 font-mono font-bold text-xs rounded-full">#${q.id}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${badgeStyle}">${q.chapter.toUpperCase()}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAnki(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.ankiDue ? 'bg-amber-950/60 border-amber-800 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar para repaso Anki">
+                                <i class="fa-solid fa-brain"></i> ${q.ankiDue ? 'Repasar' : 'Repasado'}
+                            </button>
+                            <button onclick="toggleDominated(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.dominated ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar como dominado">
+                                <i class="fa-solid fa-check"></i> ${q.dominated ? 'Dominado' : 'Marcar Dominado'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-200 whitespace-pre-line font-medium leading-relaxed">
+                        ${q.text}
+                    </div>
+
+                    <div>
+                        <button onclick="toggleSolution(${q.id})" id="btn-sol-${q.id}" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución
+                        </button>
+                        <div id="sol-${q.id}" class="solution-accordion mt-3 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 whitespace-pre-line leading-relaxed">
+                            ${q.solution.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-400 text-sm">$1</strong>')}
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        window.toggleSolution = function(id) {
+            const solEl = document.getElementById(`sol-${id}`);
+            const btnEl = document.getElementById(`btn-sol-${id}`);
+            solEl.classList.toggle('open');
+            const isOpen = solEl.classList.contains('open');
+            btnEl.innerHTML = isOpen ? `<i class="fa-solid fa-eye-slash"></i> Ocultar Solución` : `<i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución`;
+        }
+
+        window.toggleDominated = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.dominated = !q.dominated;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        window.toggleAnki = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.ankiDue = !q.ankiDue;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        // Eventos generales
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+        document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Modales
+        const modalFormulas = document.getElementById('modal-formulas');
+        document.getElementById('btn-open-formulas').addEventListener('click', () => modalFormulas.classList.remove('hidden'));
+        document.getElementById('btn-close-formulas').addEventListener('click', () => modalFormulas.classList.add('hidden'));
+
+        const modalCreator = document.getElementById('modal-creator');
+        document.getElementById('btn-open-creator').addEventListener('click', () => modalCreator.classList.remove('hidden'));
+        document.getElementById('btn-close-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+        document.getElementById('btn-cancel-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+
+        const modalBackup = document.getElementById('modal-backup');
+        document.getElementById('btn-open-backup').addEventListener('click', () => modalBackup.classList.remove('hidden'));
+        document.getElementById('btn-close-backup').addEventListener('click', () => modalBackup.classList.add('hidden'));
+
+        // Agregar pregunta
+        document.getElementById('form-add-question').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newQ = {
+                id: Date.now(),
+                subject: document.getElementById('new-q-subject').value,
+                chapter: document.getElementById('new-q-chapter').value,
+                type: document.getElementById('new-q-type').value,
+                text: document.getElementById('new-q-text').value,
+                solution: document.getElementById('new-q-solution').value,
+                dominated: false,
+                ankiDue: true
+            };
+            questions.unshift(newQ);
+            saveState();
+            modalCreator.classList.add('hidden');
+            renderExercises();
+            e.target.reset();
+        });
+
+        // Búsqueda y Filtros
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderExercises();
+        });
+
+        document.querySelectorAll('.subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.subfilter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-cyan-600', 'text-white');
+                currentSubfilter = btn.getAttribute('data-type');
+                renderExercises();
+            });
+        });
+
+        document.getElementById('btn-review-anki').addEventListener('click', () => {
+            currentSubfilter = 'anki-due';
+            document.querySelectorAll('.subfilter-btn').forEach(b => {
+                b.classList.remove('bg-cyan-600', 'text-white');
+                b.classList.add('bg-slate-800', 'text-slate-300');
+                if(b.getAttribute('data-type') === 'anki-due') {
+                    b.classList.remove('bg-slate-800', 'text-slate-300');
+                    b.classList.add('bg-cyan-600', 'text-white');
+                }
+            });
+            renderExercises();
+        });
+
+        document.getElementById('btn-reveal-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.add('open'));
+        });
+        document.getElementById('btn-hide-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.remove('open'));
+        });
+
+        // Exportar / Importar / Sincronizar
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "banco_ecuaciones.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+            const fileReader = new FileReader();
+            if(e.target.files[0]) {
+                fileReader.readAsText(e.target.files[0], "UTF-8");
+                fileReader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        if(Array.isArray(imported)) {
+                            questions = imported;
+                            saveState();
+                            renderExercises();
+                            modalBackup.classList.add('hidden');
+                            alert("¡Base de datos importada con éxito!");
+                        }
+                    } catch(err) {
+                        alert("El archivo JSON no es válido.");
+                    }
+                };
+            }
+        });
+
+        document.getElementById('btn-reset-db').addEventListener('click', () => {
+            if(confirm("¿Deseas vaciar por completo el banco de ecuaciones?")) {
+                localStorage.removeItem('qmc101_questions_ecuaciones');
+                questions = [];
+                saveState();
+                renderExercises();
+                modalBackup.classList.add('hidden');
+            }
+        });
+
+        // Inicialización
+        saveState();
+        renderExercises();
+    </script>
+</body>
+</html>

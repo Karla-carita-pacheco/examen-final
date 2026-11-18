@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Preguntas Universitario Interactivo - QMC 101</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax para LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .mjx-chtml { font-size: 1.05em !important; color: #653a2a !important; }
+        .dark .mjx-chtml { color: #653a2a !important; }
+        .light .mjx-chtml { color: #653a2a !important; }
+        .solution-accordion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+        }
+        .solution-accordion.open {
+            max-height: 4000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col gap-3">
+            <nav class="w-full">
+                <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <li><a href="nombres.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">nombres comunes</a></li>
+                    <li><a href="analisis.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">analisis dimencional</a></li>
+                    <li><a href="vectorespp.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicios propuestos</a></li>
+                    <li><a href="vectoresrr.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">vectores ejercicos resueltos</a></li>
+                    <li><a href="exponentes.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">exponentes</a></li>
+                    <li><a href="radicales.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">radicales</a></li>
+                    <li><a href="factorisacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">factorisacion</a></li>
+                    <li><a href="simplificacion.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">sinplificar</a></li>
+                    <li><a href="productos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">productos notables</a></li>
+                    <li><a href="ecuaciones.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">ecuaciones</a></li>
+                    <li><a href="logaritmos.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">logaritmos</a></li>
+                    <li><a href="index.html" class="block text-center px-2.5 py-1.5 bg-slate-800 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-500 text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all truncate">inicio</a></li>
+                </ul>
+            </nav>
+
+            <div class="w-full flex items-center justify-between gap-4 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <button id="btn-toggle-sidebar" class="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl text-white shadow-md">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                                EduVault <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400">QMC-101</span>
+                            </h1>
+                            <p class="text-xs text-slate-400 hidden sm:block">Banco de Preguntas Interactivas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button id="btn-theme-toggle" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Cambiar tema">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <button id="btn-open-formulas" class="px-3 py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-cyan-300 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-square-root-variable text-sm"></i>
+                        <span class="hidden md:inline">Fórmulas & Constantes</span>
+                    </button>
+
+                    <button id="btn-open-creator" class="px-3.5 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span class="hidden sm:inline">Agregar Pregunta</span>
+                    </button>
+
+                    <button id="btn-open-backup" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-all" title="Exportar/Importar Base de Datos">
+                        <i class="fa-solid fa-file-import"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="flex-grow max-w-7xl w-full mx-auto flex gap-6 px-4 py-6">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 dark:bg-slate-950 border-r border-slate-800 p-4 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:border-r-0 lg:bg-transparent flex flex-col gap-5 transition-transform duration-300">
+            <div class="flex items-center justify-between lg:hidden pb-3 border-b border-slate-800">
+                <span class="font-bold text-sm text-slate-300">Materias & Capítulos</span>
+                <button id="btn-close-sidebar" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Carpetas de Materias</span>
+                    <span id="subject-count-badge" class="text-xs text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded-full border border-cyan-800">0</span>
+                </div>
+                <div id="subjects-list" class="space-y-1.5 overflow-y-auto max-h-[calc(100vh-280px)] pr-1"></div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                <button id="btn-review-anki" class="w-full py-2 px-3 bg-amber-950/60 border border-amber-800/80 hover:bg-amber-900/80 text-amber-300 text-xs font-semibold rounded-xl flex items-center justify-between transition-all">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-brain"></i> Repasos Pendientes (Anki)
+                    </span>
+                    <span id="anki-due-badge" class="px-2 py-0.5 bg-amber-500 text-slate-950 font-bold rounded-full text-[10px]">0</span>
+                </button>
+            </div>
+
+            <div class="mt-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-400 font-medium">Avance Global</span>
+                    <span id="global-progress-txt" class="font-bold text-cyan-400">0%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-grow w-full max-w-full min-w-0 flex flex-col gap-5">
+            <section class="bg-slate-900/80 dark:bg-slate-900/50 border border-slate-800 rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                        <span id="breadcrumb-subject" class="text-cyan-400 font-semibold">Todas las Materias</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span id="breadcrumb-chapter">Todos los Capítulos</span>
+                    </div>
+                    <h2 id="active-title" class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-cyan-400"></i>
+                        <span>Banco de Preguntas (QMC-101)</span>
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                    <button id="btn-reveal-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Revelar Todo
+                    </button>
+                    <button id="btn-hide-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye-slash"></i> Ocultar Todo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <section class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" placeholder="Buscar pregunta, fórmula o número..." 
+                        class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-xl text-xs text-slate-100 placeholder-slate-400 outline-none transition-all">
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 text-xs" id="subfilter-tabs">
+                    <button data-type="all" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-cyan-600 text-white transition-all whitespace-nowrap">
+                        Todos (<span id="cnt-all">0</span>)
+                    </button>
+                    <button data-type="ejemplos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Ejemplos Resueltos
+                    </button>
+                    <button data-type="propuestos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        Problemas Propuestos
+                    </button>
+                    <button data-type="cuanticos" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-atom text-cyan-400"></i> Números Cuánticos
+                    </button>
+                    <button data-type="dominados" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-check text-emerald-400"></i> Dominados
+                    </button>
+                    <button data-type="anki-due" class="subfilter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-brain text-amber-400"></i> Por Repasar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de Preguntas -->
+            <section id="exercises-list" class="space-y-4"></section>
+        </main>
+    </div>
+
+    <!-- MODAL FÓRMULAS -->
+    <div id="modal-formulas" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-cyan-400"></i> Banco de Fórmulas y Constantes QMC-101
+                </h3>
+                <button id="btn-close-formulas" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-6 text-xs">
+                <div>
+                    <h4 class="font-bold text-cyan-400 text-sm mb-3 flex items-center gap-2 border-b border-slate-800 pb-1">
+                        <i class="fa-solid fa-atom"></i> Constantes Físicas & Factores de Conversión del Texto
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Densidad del Agua ($\rho_{\text{H}_2\text{O}}$)</span>
+                            <span class="text-cyan-400 font-mono">$1.00 \text{ g/mL} = 1000 \text{ kg/m}^3 = 8.34 \text{ lb/gal}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Galón Americano a Litros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ gal} = 3.785 \text{ L}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Libra a Gramos</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ lb} = 453.6 \text{ g}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Pulgada a Centímetros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ pulg} = 2.54 \text{ cm}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Pie a Centímetros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ pie} = 30.48 \text{ cm} = 12 \text{ pulg}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Milla a Metros</span>
+                            <span class="text-cyan-400 font-mono">$1 \text{ milla} = 1609 \text{ m}$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Capacidad Máxima por Nivel ($n$)</span>
+                            <span class="text-cyan-400 font-mono">$e^-_{\max} = 2n^2$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Orbitales por Nivel ($n$)</span>
+                            <span class="text-cyan-400 font-mono">$\text{Orbitales} = n^2$</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="font-bold text-slate-300 block">Valores de Subnivel ($l$)</span>
+                            <span class="text-cyan-400 font-mono">$s=0, \; p=1, \; d=2, \; f=3$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AGREGAR PREGUNTA -->
+    <div id="modal-creator" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i> Agregar Nueva Pregunta
+                </h3>
+                <button id="btn-close-creator" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="form-add-question" class="p-5 space-y-4 text-xs">
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Materia</label>
+                    <input type="text" id="new-q-subject" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="Física General">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Capítulo / Carpeta</label>
+                    <input type="text" id="new-q-chapter" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" value="analisis dimencional">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Tipo de Pregunta</label>
+                    <select id="new-q-type" class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500">
+                        <option value="ejemplos">Ejemplo Resuelto</option>
+                        <option value="propuestos">Problema Propuesto</option>
+                        <option value="cuanticos">Números Cuánticos</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Enunciado (Soporta LaTeX $...$)</label>
+                    <textarea id="new-q-text" rows="3" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Ejemplo..."></textarea>
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-300 mb-1">Solución / Procedimiento (Soporta LaTeX $$...$$)</label>
+                    <textarea id="new-q-solution" rows="4" required class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 outline-none focus:border-cyan-500" placeholder="Solución paso a paso..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btn-cancel-creator" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-medium">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold">Guardar Pregunta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORT/EXPORT -->
+    <div id="modal-backup" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-database text-cyan-400"></i> Gestión de Base de Datos
+                </h3>
+                <button id="btn-close-backup" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-slate-400">Exporta tus avances y banco de preguntas a un archivo `.json` o importa uno guardado previamente.</p>
+                <div class="flex flex-col gap-2">
+                    <button id="btn-export-json" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 font-bold rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Exportar JSON
+                    </button>
+                    <label class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i> Importar JSON
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                    </label>
+                    <button id="btn-reset-db" class="w-full py-2.5 bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800 text-rose-300 font-bold rounded-xl flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-rotate-left"></i> Restaurar los 19 Ejercicios Originales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script>
+        // Limpiar cualquier rastro de los 60 ejercicios anteriores en localStorage
+        localStorage.removeItem('qmc101_questions');
+        localStorage.removeItem('qmc101_questions_clean');
+
+        const STORAGE_KEY = 'qmc101_analisis_dimencional_19';
+
+        const defaultQuestions = [
+            {
+                id: 1,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 01 - Inciso a)\nDemostrar si la siguiente expresión es homogénea:\n$$\\text{Impulso} = \\text{fuerza} \\times \\text{tiempo} = \\text{masa} \\times (\\text{cambio de velocidad})$$",
+                solution: "Como $I = F \\times t = m \\cdot \\Delta v$, analizamos las dimensiones de cada término:\n\n1. Impulso: $[I] = MLT^{-1}$\n2. Fuerza $\\times$ tiempo: $[F][t] = (MLT^{-2})(T) = MLT^{-1}$\n3. Masa $\\times$ cambio de velocidad: $[m][\\Delta v] = (M)(LT^{-1}) = MLT^{-1}$\n\n**Conclusión: La ecuación es dimensionalmente homogénea.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 2,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 01 - Inciso b)\nDemostrar si la siguiente expresión es homogénea:\n$$\\nu = \\frac{1}{2L}\\sqrt{\\frac{p}{s\\rho}}$$\nDonde: $\\nu$: frecuencia; $p$: presión; $s$: sección; $\\rho$: densidad; $L$: longitud.",
+                solution: "Sabemos que la dimensión de la frecuencia es $[\\nu] = T^{-1}$. Hallemos la dimensión del segundo miembro:\n\n$$\\left[\\frac{1}{2L}\\right]\\left[\\sqrt{\\frac{p}{s\\rho}}\\right] = \\frac{1}{(L)}\\frac{(ML^{-1}T^{-2})^{1/2}}{(L^2)^{1/2}(ML^{-3})^{1/2}} = \\frac{M^{1/2}L^{-1/2}T^{-1}}{(L)L(M^{1/2}L^{-3/2})}$$\n\nSimplificando:\n$$\\frac{L^{-1/2}T^{-1}}{L^{2}L^{-3/2}} = \\frac{L^{-1/2}T^{-1}}{L^{1/2}} = L^{-1}T^{-1}$$\n\nComparando ambos miembros: $T^{-1} \\neq L^{-1}T^{-1}$.\n**Conclusión: La ecuación NO es homogénea.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 3,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 01 - Inciso c)\nDemostrar si la siguiente expresión es homogénea:\n$$\\text{Trabajo} = \\text{cambio de energía cinética}$$",
+                solution: "Analizamos la ecuación $[W] = [\\Delta E_c]$ determinando las dimensiones de ambas magnitudes:\n\n- Trabajo: $[W] = [F][d] = (MLT^{-2})(L) = ML^{2}T^{-2}$\n- Cambio de energía cinética: $[\\Delta E_c] = [\\frac{1}{2}m\\Delta v^2] = M(LT^{-1})^2 = ML^{2}T^{-2}$\n\n**Conclusión: La ecuación es dimensionalmente homogénea.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 4,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 01 - Inciso d)\nDemostrar si la siguiente expresión es homogénea:\n$$\\nu = \\frac{E_1 - E_2}{h}$$\nDonde: $\\nu$: frecuencia; $E_1, E_2$: energías; $[h] = ML^{2}T^{-1}$ (constante de Planck).",
+                solution: "Sabemos que $[\\nu] = T^{-1}$. En el segundo miembro, por principio de homogeneidad $[E_1 - E_2] = [E_1] = [E_2] = ML^2T^{-2}$:\n\n$$\\left[\\frac{E_1 - E_2}{h}\\right] = \\frac{ML^{2}T^{-2}}{ML^{2}T^{-1}} = T^{-1}$$\n\nComparando ambos miembros: $T^{-1} = T^{-1}$.\n**Conclusión: La ecuación es dimensionalmente homogénea.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 5,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 01 - Inciso e)\nDemostrar si la siguiente expresión es homogénea:\n$$\\nu = \\frac{1}{2L}\\sqrt{\\frac{p}{s\\rho}}$$\nDonde: $\\nu$: frecuencia; $L$: longitud; $p$: peso; $s$: sección; $\\rho$: densidad.",
+                solution: "Sabemos que $[\\nu] = T^{-1}$. Como $p$ representa el peso (que es una fuerza), su dimensión es $[p] = MLT^{-2}$:\n\n$$\\left[\\frac{1}{2L}\\sqrt{\\frac{p}{s\\rho}}\\right] = \\frac{[p]^{1/2}}{[L][s\\rho]^{1/2}} = \\frac{(MLT^{-2})^{1/2}}{L(L^{2} \\cdot ML^{-3})^{1/2}}$$\n\n$$= \\frac{M^{1/2}L^{1/2}T^{-1}}{L(M^{1/2}L^{-1/2})} = \\frac{M^{1/2}L^{1/2}T^{-1}}{M^{1/2}L^{1/2}} = T^{-1}$$\n\n**Conclusión: La ecuación es dimensionalmente homogénea.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 6,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 01 - Inciso f)\nDemostrar si la siguiente expresión (ecuación de Poiseuille) es homogénea:\n$$V = \\frac{\\pi R^{4}(p_1 - p_2)t}{8\\eta L}$$\nDonde: $V$: volumen; $R$: radio; $p_1, p_2$: presiones; $t$: tiempo; $L$: longitud; $[\\eta] = ML^{-1}T^{-1}$.",
+                solution: "La dimensión del volumen en el primer miembro es $[V] = L^3$. Evaluamos el segundo miembro:\n\n$$\\left[\\frac{\\pi R^{4}(p_1 - p_2)t}{8\\eta L}\\right] = \\frac{[R]^{4}[p_1 - p_2][t]}{[8][\\eta][L]} = \\frac{L^{4}(ML^{-1}T^{-2})(T)}{(1)(ML^{-1}T^{-1})(L)}$$\n\n$$= \\frac{ML^{3}T^{-1}}{ML^{0}T^{-1}} = L^3$$\n\n**Conclusión: La ecuación es dimensionalmente homogénea.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 7,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 02\nSi $M = \\sqrt{a\\sqrt{a\\sqrt{a...\\infty}}}$, y la dimensión de $[a] = T$, ¿cuál es la dimensión de $M$?",
+                solution: "Desarrollamos el radical infinito como potencias fraccionarias de $a$:\n\n$$M = a^{\\frac{1}{2}} \\cdot a^{\\frac{1}{4}} \\cdot a^{\\frac{1}{8}} \\cdot a^{\\frac{1}{16}} \\cdot a^{\\frac{1}{32}} \\dots = a^{\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{16} + \\frac{1}{32} + \\dots}$$\n\nEl exponente es una serie geométrica infinita cuya suma es $S = \\frac{x}{1 - r}$, donde el primer término es $x = \\frac{1}{2}$ y la razón es $r = \\frac{1}{2}$:\n\n$$S = \\frac{\\frac{1}{2}}{1 - \\frac{1}{2}} = \\frac{\\frac{1}{2}}{\\frac{1}{2}} = 1$$\n\nPor lo tanto, $[M] = [a^1] = T$.\n**Respuesta: $[M] = T$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 8,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 03\nDada la expresión dimensionalmente homogénea:\n$$B = \\frac{\\alpha t^{\\cos 60^\\circ}}{\\operatorname{sen} 60^\\circ} + 5q$$\nDonde $\\alpha$: aceleración angular; $t$: tiempo; $q$: dimensión desconocida. Hallar la dimensión de $B$.",
+                solution: "Por el principio de homogeneidad dimensional:\n\n$$[B] = \\left[\\frac{\\alpha t^{\\cos 60^\\circ}}{\\operatorname{sen} 60^\\circ}\\right] = [5q]$$\n\nSabemos que $\\cos 60^\\circ = \\frac{1}{2}$, $[\\operatorname{sen} 60^\\circ] = 1$ (adimensional) y $[\\alpha] = T^{-2}$:\n\n$$[B] = \\frac{[\\alpha][t]^{1/2}}{1} = (T^{-2})(T^{1/2}) = T^{-2 + 1/2} = T^{-3/2} = T^{-1.5}$$\n\n**Respuesta: $[B] = T^{-3/2} = T^{-1.5}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 9,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 04\nDada la expresión de la velocidad $v = \\frac{\\sqrt{3}\\gamma R A}{\\pi d^2 (\\rho - \\rho_0)}$ que es homogénea. Donde $\\gamma$: peso específico; $A$: área; $d$: diámetro; $\\rho_0$ y $\\rho$: densidades. Hallar la dimensión de $R$.",
+                solution: "Tomando dimensiones en ambos miembros (recordando que $[\\gamma] = ML^{-2}T^{-2}$ y $[\\rho - \\rho_0] = ML^{-3}$):\n\n$$[v] = \\left[\\frac{\\sqrt{3}\\gamma R A}{\\pi d^2 (\\rho - \\rho_0)}\\right] = \\frac{[\\gamma][R][A]}{[d]^2[\\rho - \\rho_0]}$$\n\n$$LT^{-1} = \\frac{(ML^{-2}T^{-2})[R](L^2)}{(L^2)(ML^{-3})} = [R]LT^{-2}$$\n\nDespejando $[R]$:\n$$[R] = \\frac{LT^{-1}}{LT^{-2}} = T$$\n\n**Respuesta: $[R] = T$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 10,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 05\nDada la expresión:\n$$a = \\frac{e w z + \\sqrt{F^2 x y}}{d(y + \\pi)}$$\nDonde: $a$: aceleración; $e$: base del logaritmo neperiano; $w$: trabajo; $F$: fuerza; $d$: longitud. Hallar la dimensión del producto $x \\cdot y \\cdot z$ para que la ecuación sea dimensionalmente homogénea.",
+                solution: "1. En el denominador $(y + \\pi)$, como $\\pi$ es adimensional, por homogeneidad: **$[y] = 1$**.\n\n2. Igualando el primer término del numerador:\n$$[a] = \\left[\\frac{ewz}{d(y + \\pi)}\\right] \\implies LT^{-2} = \\frac{(1)(ML^2T^{-2})[z]}{L(1)} = MLT^{-2}[z] \\implies \\mathbf{[z] = M^{-1}}$$\n\n3. Igualando el segundo término del numerador:\n$$[a] = \\left[\\frac{\\sqrt{F^2xy}}{d(y + \\pi)}\\right] \\implies LT^{-2} = \\frac{(MLT^{-2})\\sqrt{[x](1)}}{L(1)} = MT^{-2}\\sqrt{[x]}$$\n$$\\sqrt{[x]} = LM^{-1} \\implies \\mathbf{[x] = M^{-2}L^{2}}$$\n\n4. Calculamos el producto $[x \\cdot y \\cdot z]$:\n$$[x \\cdot y \\cdot z] = (M^{-2}L^2)(1)(M^{-1}) = M^{-3}L^2$$\n\n**Respuesta: $[x \\cdot y \\cdot z] = M^{-3}L^2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 11,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 06\nHallar la dimensión de $x$ en la ecuación siguiente, suponiendo que es dimensionalmente correcta:\n$$v = \\sqrt{\\frac{2qV}{x}}$$\nDonde $qV$ se expresa en Joules y $v$ es velocidad.",
+                solution: "Elevando al cuadrado o aplicando dimensiones directamente:\n\n$$[v] = \\left[\\frac{2qV}{x}\\right]^{1/2} = \\frac{[2]^{1/2}[qV]^{1/2}}{[x]^{1/2}} \\implies [x]^{1/2} = \\frac{[qV]^{1/2}}{[v]}$$\n\nComo $qV$ está en Joules (unidades de trabajo/energía), $[qV] = ML^2T^{-2}$ y $[v] = LT^{-1}$:\n\n$$[x]^{1/2} = \\frac{(ML^2T^{-2})^{1/2}}{LT^{-1}} = \\frac{M^{1/2}LT^{-1}}{LT^{-1}} = M^{1/2}$$\n\nElevando al cuadrado ambos lados: $[x] = (M^{1/2})^2 = M$.\n*(Nota: en el paso intermedio del texto se obtuvo $[x]^{1/2} = M^{1/2}$, por lo que al despejar completamente $[x] = M$)*.\n\n**Respuesta: $[x] = M$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 12,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 07\nHallar las dimensiones de $E$, si la ecuación es dimensionalmente homogénea:\n$$E = \\frac{S v \\alpha F}{d W}$$\nDonde: $S$: área; $v$: velocidad lineal; $\\alpha$: aceleración angular ($T^{-2}$); $F$: fuerza; $d$: densidad; $W$: velocidad angular ($T^{-1}$).",
+                solution: "Aplicamos el operador dimensional a cada magnitud:\n\n$$[E] = \\frac{[S][v][\\alpha][F]}{[d][W]} = \\frac{(L^2)(LT^{-1})(T^{-2})(MLT^{-2})}{(ML^{-3})(T^{-1})}$$\n\nAgrupando potencias en el numerador y denominador:\n$$[E] = \\frac{ML^{4}T^{-5}}{ML^{-3}T^{-1}} = M^{1-1}L^{4 - (-3)}T^{-5 - (-1)} = L^{7}T^{-4}$$\n\n**Respuesta: $[E] = L^{7}T^{-4}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 13,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 08\nDada la expresión:\n$$0.56 F_x = \\frac{P}{t(M + 3N)}$$\nDonde: $F_x$: esfuerzo (fuerza/área); $P$: fuerza; $t, M$ y $N$: distancias; $0.56$ es adimensional. ¿La expresión es homogénea?",
+                solution: "1. Dimensión del primer miembro:\n$$[0.56 F_x] = [F_x] = \\frac{[\\text{Fuerza}]}{[\\text{Área}]} = \\frac{MLT^{-2}}{L^2} = ML^{-1}T^{-2}$$\n\n2. Dimensión del segundo miembro (como $M$ y $N$ son distancias, $[M + 3N] = L$):\n$$\\left[\\frac{P}{t(M + 3N)}\\right] = \\frac{[P]}{[t][M + 3N]} = \\frac{MLT^{-2}}{L(L)} = \\frac{MLT^{-2}}{L^2} = ML^{-1}T^{-2}$$\n\nComparando (1) y (2), ambos miembros tienen exactamente las mismas dimensiones ($ML^{-1}T^{-2}$).\n**Respuesta: Sí, la expresión es homogénea.**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 14,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 09\nSe sabe que la potencia ($P$) de una hélice impulsora de un barco es función del radio ($R$), la velocidad angular ($\\omega$) de la hélice y la densidad ($\\rho$) del agua de mar. Hallar esta relación.",
+                solution: "Planteamos la ecuación empírica: $P = C \\omega^x R^y \\rho^z$, donde $C$ es una constante adimensional.\n\nSustituimos las dimensiones conocidas ($[P] = ML^2T^{-3}$, $[\\omega] = T^{-1}$, $[R] = L$, $[\\rho] = ML^{-3}$):\n\n$$ML^2T^{-3} = (1)(T^{-1})^x (L)^y (ML^{-3})^z = M^z L^{y - 3z} T^{-x}$$\n\nIgualamos los exponentes de cada magnitud fundamental:\n- Para $M$: $1 = z \\implies z = 1$\n- Para $L$: $2 = y - 3z \\implies 2 = y - 3(1) \\implies y = 5$\n- Para $T$: $-3 = -x \\implies x = 3$\n\n**Respuesta: $P = C \\omega^3 R^5 \\rho$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 15,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 10\nEn la expresión dada:\n$$\\left(\\sum_{i=1}^{m} F_i\\right) \\frac{\\omega h}{m} = \\frac{R^{-z} a k}{F_0}$$\nDonde: $F_i, F_0$: fuerzas; $\\omega$: frecuencia angular; $h$ y $R$: longitudes; $m$: masa; $a$: aceleración y $[k] = MT^{-3}$. ¿Cuál es el valor de $z$?",
+                solution: "Por el principio de homogeneidad, la sumatoria de fuerzas tiene dimensión de fuerza: $\\left[\\sum_{i=1}^{m} F_i\\right] = MLT^{-2}$.\n\nReemplazamos las dimensiones en toda la ecuación:\n\n$$\\frac{(MLT^{-2})(T^{-1})(L)}{M} = \\frac{(L)^{-z}(LT^{-2})(MT^{-3})}{MLT^{-2}}$$\n\nSimplificando ambos miembros:\n- Primer miembro: $L^2T^{-3}$\n- Segundo miembro: $\\frac{L^{-z + 1} M T^{-5}}{M L T^{-2}} = L^{-z} T^{-3}$\n\nIgualando exponentes de $L$: $2 = -z \\implies z = -2$.\n**Respuesta: $z = -2$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 16,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 11\nDada la expresión dimensionalmente correcta:\n$$D = \\sqrt[3]{\\frac{c}{\\sqrt[3]{\\frac{c}{\\sqrt[3]{\\frac{c}{\\dots}}}}}} + \\frac{m}{V}$$\nDonde: $D$: densidad; $m$: masa; $V$: volumen. Hallar $[c]$.",
+                solution: "Por principio de homogeneidad, cada término sumado debe tener dimensión de densidad $[D]$:\n\n$$[D] = \\left[\\sqrt[3]{\\frac{c}{\\sqrt[3]{\\frac{c}{\\sqrt[3]{\\frac{c}{\\dots}}}}}}\\right]$$\n\nElevando al cubo ambos miembros, notamos que el denominador infinito vuelve a ser igual a $[D]$:\n\n$$[D]^3 = \\frac{[c]}{[D]} \\implies [c] = [D]^4$$\n\nComo $[D] = ML^{-3}$:\n$$[c] = (ML^{-3})^4 = M^{4}L^{-12}$$\n\n**Respuesta: $[c] = M^{4}L^{-12}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 17,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 12\nHallar las dimensiones de $A$ en la expresión:\n$$A = \\left(\\frac{0.55 t^3}{\\pi m^6}\\right)^{\\frac{1}{3}} n \\cdot e^{-\\frac{m^2(v^2 - yt)}{\\pi n}}$$\nDonde: $t$: tiempo; $m$: masa; $v$: velocidad.",
+                solution: "Tomamos dimensiones en cada factor:\n$$[A] = \\left[\\frac{0.55 t^3}{\\pi m^6}\\right]^{1/3} [n] \\left[e^{-\\frac{m^2(v^2 - yt)}{\\pi n}}\\right]$$\n\n1. Primer factor:\n$$\\left(\\frac{T^3}{M^6}\\right)^{1/3} = \\frac{T}{M^2} = TM^{-2}$$\n\n2. El exponente de $e$ debe ser adimensional ($= 1$), por lo tanto $\\left[e^{\\dots}\\right] = 1$ y:\n$$\\left[\\frac{m^2 v^2}{\\pi n}\\right] = 1 \\implies \\frac{M^2(LT^{-1})^2}{[n]} = 1 \\implies [n] = M^2L^2T^{-2}$$\n\n3. Reemplazando en $[A]$:\n$$[A] = (TM^{-2})(M^2L^2T^{-2})(1) = L^2T^{-1}$$\n\n**Respuesta: $[A] = L^2T^{-1}$**",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 18,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 13\nHallar la ecuación dimensional de las siguientes cantidades en función de las cantidades fundamentales del sistema técnico o gravitatorio ($F, L, T$):\na) Aceleración\nb) Masa\nc) Energía cinética\nd) Trabajo\ne) Energía potencial gravitatoria\nf) Presión\ng) Impulso\nh) Cantidad de movimiento",
+                solution: "En el sistema gravitatorio las magnitudes fundamentales son Fuerza ($F$), Longitud ($L$) y Tiempo ($T$):\n\n- **a) Aceleración:** $[a] = \\frac{L}{T^2} = LT^{-2}$\n- **b) Masa:** $[m] = \\frac{[F]}{[a]} = \\frac{F}{LT^{-2}} = FL^{-1}T^{2}$\n- **c) Energía cinética:** $[E_c] = [\\frac{1}{2}mv^2] = (FL^{-1}T^2)(LT^{-1})^2 = FL$\n- **d) Trabajo:** $[W] = [F \\cdot d] = F \\cdot L = FL$\n- **e) Energía potencial gravitatoria:** $[E_{pg}] = [mgh] = (FL^{-1}T^2)(LT^{-2})(L) = FL$\n- **f) Presión:** $[P] = \\frac{[F]}{[A]} = \\frac{F}{L^2} = FL^{-2}$\n- **g) Impulso:** $[I] = [F \\cdot t] = FT$\n- **h) Cantidad de movimiento:** $[p] = [m \\cdot v] = (FL^{-1}T^2)(LT^{-1}) = FT$",
+                dominated: false,
+                ankiDue: true
+            },
+            {
+                id: 19,
+                subject: "Física General",
+                chapter: "analisis dimencional",
+                type: "ejemplos",
+                text: "Ejercicio 14\nHallar la ecuación dimensional del momento angular ($M_0$) en el sistema gravitatorio ($F, L, T$).",
+                solution: "Por definición del momento angular: $M_0 = I\\omega$, donde el momento de inercia es $I = mR^2$, entonces $M_0 = mR^2\\omega$.\n\nSustituimos las dimensiones en el sistema gravitatorio ($[m] = FL^{-1}T^2$, $[R] = L$, $[\\omega] = T^{-1}$):\n\n$$[M_0] = [m][R]^2[\\omega] = (FL^{-1}T^2)(L)^2(T^{-1})$$\n\n$$[M_0] = FL^{-1+2}T^{2-1} = FLT$$\n\n**Respuesta: $[M_0] = FLT$**",
+                dominated: false,
+                ankiDue: true
+            }
+        ];
+
+        // Cargar desde la nueva clave exclusiva para los 19 ejercicios
+        let savedQuestions = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        let questions = (Array.isArray(savedQuestions) && savedQuestions.length > 0) ? savedQuestions : JSON.parse(JSON.stringify(defaultQuestions));
+
+        let currentSubject = "all";
+        let currentChapter = "all";
+        let currentSubfilter = "all";
+        let searchQuery = "";
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+            updateCounters();
+        }
+
+        function updateCounters() {
+            document.getElementById('cnt-all').innerText = questions.length;
+            const dueCount = questions.filter(q => q.ankiDue).length;
+            document.getElementById('anki-due-badge').innerText = dueCount;
+            
+            const dominatedCount = questions.filter(q => q.dominated).length;
+            const globalProgress = Math.round((dominatedCount / questions.length) * 100) || 0;
+            document.getElementById('global-progress-txt').innerText = globalProgress + '%';
+            document.getElementById('global-progress-bar').style.width = globalProgress + '%';
+        }
+
+        function renderSubjects() {
+            const subjectsMap = {};
+            questions.forEach(q => {
+                if(!subjectsMap[q.subject]) subjectsMap[q.subject] = new Set();
+                subjectsMap[q.subject].add(q.chapter);
+            });
+            document.getElementById('subject-count-badge').innerText = Object.keys(subjectsMap).length;
+
+            const subList = document.getElementById('subjects-list');
+            subList.innerHTML = `
+                <button onclick="filterBySubject('all', 'all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${currentSubject === 'all' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                    <span>Todas las Materias</span>
+                    <span class="text-[10px] px-1.5 py-0.2 bg-slate-900 rounded-full">${questions.length}</span>
+                </button>
+            `;
+            for(let subj in subjectsMap) {
+                subList.innerHTML += `
+                    <div class="space-y-1">
+                        <div class="text-[11px] font-bold text-slate-400 px-2 pt-2">${subj}</div>
+                        ${Array.from(subjectsMap[subj]).map(ch => {
+                            const chCount = questions.filter(item => item.subject === subj && item.chapter === ch).length;
+                            return `
+                            <button onclick="filterBySubject('${subj}', '${ch}')" class="w-full text-left pl-4 pr-3 py-1.5 rounded-xl text-xs ${currentSubject === subj && currentChapter === ch ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700'} flex items-center justify-between">
+                                <span class="truncate">${ch}</span>
+                                <span class="text-[10px] px-1.5 py-0.2 bg-slate-950/70 rounded-full ml-1">${chCount}</span>
+                            </button>
+                        `}).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        window.filterBySubject = function(subj, ch) {
+            currentSubject = subj;
+            currentChapter = ch;
+            document.getElementById('breadcrumb-subject').innerText = subj === 'all' ? 'Todas las Materias' : subj;
+            document.getElementById('breadcrumb-chapter').innerText = ch === 'all' ? 'Todos los Capítulos' : ch;
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            updateCounters();
+            renderExercises();
+        }
+
+        function renderExercises() {
+            renderSubjects();
+            const listContainer = document.getElementById('exercises-list');
+            let filtered = questions.filter(q => {
+                if(currentSubject !== 'all' && q.subject !== currentSubject) return false;
+                if(currentChapter !== 'all' && q.chapter !== currentChapter) return false;
+                if(currentSubfilter === 'ejemplos' && q.type !== 'ejemplos') return false;
+                if(currentSubfilter === 'propuestos' && q.type !== 'propuestos') return false;
+                if(currentSubfilter === 'cuanticos' && q.type !== 'cuanticos' && q.chapter !== 'NUMEROS CUANTICOS') return false;
+                if(currentSubfilter === 'dominados' && !q.dominated) return false;
+                if(currentSubfilter === 'anki-due' && !q.ankiDue) return false;
+                if(searchQuery && !q.text.toLowerCase().includes(searchQuery.toLowerCase()) && !q.solution.toLowerCase().includes(searchQuery.toLowerCase()) && !q.id.toString().includes(searchQuery)) return false;
+                return true;
+            });
+
+            if(filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center text-slate-400">
+                        <i class="fa-solid fa-folder-open text-2xl mb-2 text-cyan-400"></i>
+                        <p class="text-sm font-medium">No hay preguntas registradas en esta vista. Usa el botón "Agregar Pregunta" o revisa tus filtros.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(q => {
+                let badgeStyle = 'bg-purple-950 text-purple-300 border border-purple-800';
+                if (q.type === 'ejemplos') badgeStyle = 'bg-blue-950 text-blue-300 border border-blue-800';
+                if (q.type === 'cuanticos' || q.chapter === 'NUMEROS CUANTICOS') badgeStyle = 'bg-cyan-950 text-cyan-300 border border-cyan-800';
+
+                return `
+                <div class="bg-slate-900 border ${q.dominated ? 'border-emerald-800/60' : 'border-slate-800'} rounded-2xl p-5 shadow-md flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-cyan-400 font-mono font-bold text-xs rounded-full">#${q.id}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${badgeStyle}">${q.chapter.toUpperCase()}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAnki(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.ankiDue ? 'bg-amber-950/60 border-amber-800 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar para repaso Anki">
+                                <i class="fa-solid fa-brain"></i> ${q.ankiDue ? 'Repasar' : 'Repasado'}
+                            </button>
+                            <button onclick="toggleDominated(${q.id})" class="px-2.5 py-1 rounded-xl text-xs border ${q.dominated ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'} transition-all flex items-center gap-1.5" title="Marcar como dominado">
+                                <i class="fa-solid fa-check"></i> ${q.dominated ? 'Dominado' : 'Marcar Dominado'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-200 whitespace-pre-line font-medium leading-relaxed">
+                        ${q.text}
+                    </div>
+
+                    <div>
+                        <button onclick="toggleSolution(${q.id})" id="btn-sol-${q.id}" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-900/60 rounded-xl text-xs font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución
+                        </button>
+                        <div id="sol-${q.id}" class="solution-accordion mt-3 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 whitespace-pre-line leading-relaxed">
+                            ${q.solution.replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-400 text-sm">$1</strong>')}
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        window.toggleSolution = function(id) {
+            const solEl = document.getElementById(`sol-${id}`);
+            const btnEl = document.getElementById(`btn-sol-${id}`);
+            solEl.classList.toggle('open');
+            const isOpen = solEl.classList.contains('open');
+            btnEl.innerHTML = isOpen ? `<i class="fa-solid fa-eye-slash"></i> Ocultar Solución` : `<i class="fa-solid fa-eye"></i> Ver Respuesta Correcta & Solución`;
+        }
+
+        window.toggleDominated = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.dominated = !q.dominated;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        window.toggleAnki = function(id) {
+            const q = questions.find(item => item.id === id);
+            if(q) {
+                q.ankiDue = !q.ankiDue;
+                saveState();
+                renderExercises();
+            }
+        }
+
+        // Eventos generales
+        document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+        document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Modales
+        const modalFormulas = document.getElementById('modal-formulas');
+        document.getElementById('btn-open-formulas').addEventListener('click', () => modalFormulas.classList.remove('hidden'));
+        document.getElementById('btn-close-formulas').addEventListener('click', () => modalFormulas.classList.add('hidden'));
+
+        const modalCreator = document.getElementById('modal-creator');
+        document.getElementById('btn-open-creator').addEventListener('click', () => modalCreator.classList.remove('hidden'));
+        document.getElementById('btn-close-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+        document.getElementById('btn-cancel-creator').addEventListener('click', () => modalCreator.classList.add('hidden'));
+
+        const modalBackup = document.getElementById('modal-backup');
+        document.getElementById('btn-open-backup').addEventListener('click', () => modalBackup.classList.remove('hidden'));
+        document.getElementById('btn-close-backup').addEventListener('click', () => modalBackup.classList.add('hidden'));
+
+        // Agregar pregunta
+        document.getElementById('form-add-question').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newQ = {
+                id: questions.length + 1,
+                subject: document.getElementById('new-q-subject').value,
+                chapter: document.getElementById('new-q-chapter').value,
+                type: document.getElementById('new-q-type').value,
+                text: document.getElementById('new-q-text').value,
+                solution: document.getElementById('new-q-solution').value,
+                dominated: false,
+                ankiDue: true
+            };
+            questions.push(newQ);
+            saveState();
+            modalCreator.classList.add('hidden');
+            renderExercises();
+            e.target.reset();
+        });
+
+        // Búsqueda y Filtros
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderExercises();
+        });
+
+        document.querySelectorAll('.subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.subfilter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-cyan-600', 'text-white');
+                currentSubfilter = btn.getAttribute('data-type');
+                renderExercises();
+            });
+        });
+
+        document.getElementById('btn-review-anki').addEventListener('click', () => {
+            currentSubfilter = 'anki-due';
+            document.querySelectorAll('.subfilter-btn').forEach(b => {
+                b.classList.remove('bg-cyan-600', 'text-white');
+                b.classList.add('bg-slate-800', 'text-slate-300');
+                if(b.getAttribute('data-type') === 'anki-due') {
+                    b.classList.remove('bg-slate-800', 'text-slate-300');
+                    b.classList.add('bg-cyan-600', 'text-white');
+                }
+            });
+            renderExercises();
+        });
+
+        document.getElementById('btn-reveal-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.add('open'));
+        });
+        document.getElementById('btn-hide-all').addEventListener('click', () => {
+            document.querySelectorAll('.solution-accordion').forEach(el => el.classList.remove('open'));
+        });
+
+        // Exportar / Importar / Restaurar
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "analisis_dimencional_19.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+            const fileReader = new FileReader();
+            if(e.target.files[0]) {
+                fileReader.readAsText(e.target.files[0], "UTF-8");
+                fileReader.onload = (event) => {
+                    try {
+                        const imported = JSON.parse(event.target.result);
+                        if(Array.isArray(imported)) {
+                            questions = imported;
+                            saveState();
+                            renderExercises();
+                            modalBackup.classList.add('hidden');
+                            alert("¡Base de datos importada con éxito!");
+                        }
+                    } catch(err) {
+                        alert("El archivo JSON no es válido.");
+                    }
+                };
+            }
+        });
+
+        document.getElementById('btn-reset-db').addEventListener('click', () => {
+            if(confirm("¿Deseas restaurar únicamente los 19 ejercicios de Análisis Dimensional?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                questions = JSON.parse(JSON.stringify(defaultQuestions));
+                saveState();
+                renderExercises();
+                modalBackup.classList.add('hidden');
+            }
+        });
+
+        // Inicialización
+        saveState();
+        renderExercises();
+    </script>
+</body>
+</html>
