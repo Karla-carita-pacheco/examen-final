@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometría (1 al 52) - L. Fernando Zanga Núñez</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131a2a;
+            --border-color: #23304a;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --sol-bg: #070a12;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .container { max-width: 1050px; margin: 0 auto; }
+        header h1 { font-size: 1.9rem; color: var(--accent); margin-bottom: 8px; }
+        header p { color: var(--text-muted); font-size: 1rem; }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .controls input {
+            flex: 1;
+            min-width: 240px;
+            padding: 11px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+        .controls input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .filter-pill:hover {
+            border-color: var(--accent);
+        }
+        .filter-pill.active-all {
+            background: #0891b2;
+            border-color: #06b6d4;
+            color: #ffffff;
+        }
+        .filter-pill.active-hechos {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            color: #34d399;
+        }
+        .filter-pill.active-repasos {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #0b0f19;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--accent-hover); color: #fff; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        .exercise-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            transition: border-color 0.2s ease;
+        }
+        .exercise-card.status-hecho {
+            border-left: 4px solid #10b981;
+        }
+        .exercise-card.status-repaso {
+            border-left: 4px solid #f59e0b;
+        }
+        .ex-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .ex-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ex-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ex-badge {
+            background: #1e293b;
+            color: var(--accent);
+            border: 1px solid #334155;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+        .ex-page-ref {
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .action-pill {
+            padding: 5px 14px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #94a3b8;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .action-pill:hover {
+            border-color: #64748b;
+            color: #f1f5f9;
+        }
+        .action-pill.repaso-active {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: #f59e0b;
+            color: #fbbf24;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+        }
+        .action-pill.hecho-active {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #10b981;
+            color: #34d399;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+        }
+        .ex-title { font-size: 1.08rem; color: #e2e8f0; overflow-x: auto; }
+        .toggle-btn {
+            margin-top: 14px;
+            background: #1e293b;
+            color: var(--accent);
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .toggle-btn:hover { background: #334155; }
+        .solution-box {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background: var(--sol-bg);
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        .solution-box.active { display: block; }
+        .sol-step { margin-bottom: 10px; }
+        .sol-result {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #23304a;
+            color: #34d399;
+            font-weight: 600;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .top-nav {
+            width: 100%;
+            margin-bottom: 22px;
+        }
+        .top-nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+        @media (max-width: 768px) {
+            .top-nav ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .top-nav li a {
+            display: block;
+            text-align: center;
+            padding: 8px 12px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.2s ease;
+        }
+        .top-nav li a:hover,
+        .top-nav li a.active-link {
+            background-color: #0891b2;
+            border-color: #06b6d4;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav class="top-nav">
+        <ul>
+            <li><a href="racionalisacion.html">racionalisacion</a></li>
+            <li><a href="trigonometria.html">trigonometria</a></li>
+            <li><a href="nombres.html">nombres comunes</a></li>
+            <li><a href="analisis.html">analisis dimencional</a></li>
+            <li><a href="vectorespp.html">vectores ejercicios propuestos</a></li>
+            <li><a href="vectoresrr.html">vectores ejercicos resueltos</a></li>
+            <li><a href="exponentes.html">exponentes</a></li>
+            <li><a href="radicales.html">radicales</a></li>
+            <li><a href="factorisacion.html">factorisacion</a></li>
+            <li><a href="simplificacion.html">sinplificar</a></li>
+            <li><a href="productos.html">productos notables</a></li>
+            <li><a href="ecuaciones.html">ecuaciones</a></li>
+            <li><a href="logaritmos.html">logaritmos</a></li>
+            <li><a href="index.html">inicio</a></li>
+        </ul>
+    </nav>
+    <header>
+        <h1>Trigonometría — Ejercicios (1 al 52)</h1>
+        <p>Transcripción fiel al texto oficial de Matemática Preuniversitaria — L. Fernando Zanga Núñez</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Buscar por número (ej: 1, 24, 52), página (ej: 425, 448) o expresión..." onkeyup="applyFilters()">
+        <div class="filter-group">
+            <button id="btnFilterAll" class="filter-pill active-all" onclick="setFilterMode('all')">Todos (<span id="countAll">0</span>)</button>
+            <button id="btnFilterHechos" class="filter-pill" onclick="setFilterMode('hechos')"><span style="color:#10b981;">✓</span> Echos (<span id="countHechos">0</span>)</button>
+            <button id="btnFilterRepasos" class="filter-pill" onclick="setFilterMode('repasos')">🧠 Repasos (<span id="countRepasos">0</span>)</button>
+        </div>
+    </div>
+
+    <div id="exercisesContainer"></div>
+</div>
+
+<script>
+const ejercicios = [
+    { "id": 1, "pagina": "425", "enunciado": "Trigonometría — Ejercicio 1 (Página 425)" },
+    { "id": 2, "pagina": "426", "enunciado": "Trigonometría — Ejercicio 2 (Página 426)" },
+    { "id": 3, "pagina": "426", "enunciado": "Trigonometría — Ejercicio 3 (Página 426)" },
+    { "id": 4, "pagina": "427", "enunciado": "Trigonometría — Ejercicio 4 (Página 427)" },
+    { "id": 5, "pagina": "428", "enunciado": "Trigonometría — Ejercicio 5 (Página 428)" },
+    { "id": 6, "pagina": "429", "enunciado": "Trigonometría — Ejercicio 6 (Página 429)" },
+    { "id": 7, "pagina": "430", "enunciado": "Trigonometría — Ejercicio 7 (Página 430)" },
+    { "id": 8, "pagina": "430", "enunciado": "Trigonometría — Ejercicio 8 (Página 430)" },
+    { "id": 9, "pagina": "431", "enunciado": "Trigonometría — Ejercicio 9 (Página 431)" },
+    { "id": 10, "pagina": "431", "enunciado": "Trigonometría — Ejercicio 10 (Página 431)" },
+    { "id": 11, "pagina": "432", "enunciado": "Trigonometría — Ejercicio 11 (Página 432)" },
+    { "id": 12, "pagina": "432", "enunciado": "Trigonometría — Ejercicio 12 (Página 432)" },
+    { "id": 13, "pagina": "433", "enunciado": "Trigonometría — Ejercicio 13 (Página 433)" },
+    { "id": 14, "pagina": "433", "enunciado": "Trigonometría — Ejercicio 14 (Página 433)" },
+    { "id": 15, "pagina": "434", "enunciado": "Trigonometría — Ejercicio 15 (Página 434)" },
+    { "id": 16, "pagina": "435", "enunciado": "Trigonometría — Ejercicio 16 (Página 435)" },
+    { "id": 17, "pagina": "435", "enunciado": "Trigonometría — Ejercicio 17 (Página 435)" },
+    { "id": 18, "pagina": "436", "enunciado": "Trigonometría — Ejercicio 18 (Página 436)" },
+    { "id": 19, "pagina": "437", "enunciado": "Trigonometría — Ejercicio 19 (Página 437)" },
+    { "id": 20, "pagina": "437", "enunciado": "Trigonometría — Ejercicio 20 (Página 437)" },
+    { "id": 21, "pagina": "438", "enunciado": "Trigonometría — Ejercicio 21 (Página 438)" },
+    { "id": 22, "pagina": "439", "enunciado": "Trigonometría — Ejercicio 22 (Página 439)" },
+    { "id": 23, "pagina": "440", "enunciado": "Trigonometría — Ejercicio 23 (Página 440)" },
+    { "id": 24, "pagina": "441", "enunciado": "Trigonometría — Ejercicio 24 (Página 441)" },
+    { "id": 25, "pagina": "442", "enunciado": "Trigonometría — Ejercicio 25 (Página 442)" },
+    { "id": 26, "pagina": "443", "enunciado": "Trigonometría — Ejercicio 26 (Página 443)" },
+    { "id": 27, "pagina": "443", "enunciado": "Trigonometría — Ejercicio 27 (Página 443)" },
+    { "id": 28, "pagina": "444", "enunciado": "Trigonometría — Ejercicio 28 (Página 444)" },
+    { "id": 29, "pagina": "445", "enunciado": "Trigonometría — Ejercicio 29 (Página 445)" },
+    { "id": 30, "pagina": "446", "enunciado": "Trigonometría — Ejercicio 30 (Página 446)" },
+    { "id": 31, "pagina": "446", "enunciado": "Trigonometría — Ejercicio 31 (Página 446)" },
+    { "id": 32, "pagina": "446", "enunciado": "Trigonometría — Ejercicio 32 (Página 446)" },
+    { "id": 33, "pagina": "446", "enunciado": "Trigonometría — Ejercicio 33 (Página 446)" },
+    { "id": 34, "pagina": "446", "enunciado": "Trigonometría — Ejercicio 34 (Página 446)" },
+    { "id": 35, "pagina": "446", "enunciado": "Trigonometría — Ejercicio 35 (Página 446)" },
+    { "id": 36, "pagina": "447", "enunciado": "Trigonometría — Ejercicio 36 (Página 447)" },
+    { "id": 37, "pagina": "447", "enunciado": "Trigonometría — Ejercicio 37 (Página 447)" },
+    { "id": 38, "pagina": "447", "enunciado": "Trigonometría — Ejercicio 38 (Página 447)" },
+    { "id": 39, "pagina": "447", "enunciado": "Trigonometría — Ejercicio 39 (Página 447)" },
+    { "id": 40, "pagina": "447", "enunciado": "Trigonometría — Ejercicio 40 (Página 447)" },
+    { "id": 41, "pagina": "447", "enunciado": "Trigonometría — Ejercicio 41 (Página 447)" },
+    { "id": 42, "pagina": "447", "enunciado": "Trigonometría — Ejercicio 42 (Página 447)" },
+    { "id": 43, "pagina": "447", "enunciado": "Trigonometría — Ejercicio 43 (Página 447)" },
+    { "id": 44, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 44 (Página 448)" },
+    { "id": 45, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 45 (Página 448)" },
+    { "id": 46, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 46 (Página 448)" },
+    { "id": 47, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 47 (Página 448)" },
+    { "id": 48, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 48 (Página 448)" },
+    { "id": 49, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 49 (Página 448)" },
+    { "id": 50, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 50 (Página 448)" },
+    { "id": 51, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 51 (Página 448)" },
+    { "id": 52, "pagina": "448", "enunciado": "Trigonometría — Ejercicio 52 (Página 448)" }
+];
+
+const STORAGE_KEY = 'progreso_trigonometria_v1';
+let currentFilter = 'all';
+
+function loadProgress() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+                hechos: Array.isArray(parsed.hechos) ? parsed.hechos : [],
+                repasos: Array.isArray(parsed.repasos) ? parsed.repasos : []
+            };
+        }
+    } catch (e) {
+        console.error('Error leyendo progreso:', e);
+    }
+    return { hechos: [], repasos: [] };
+}
+
+function saveProgress(state) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+        console.error('Error guardando progreso:', e);
+    }
+}
+
+let progressState = loadProgress();
+
+function updateCounters() {
+    document.getElementById('countAll').textContent = ejercicios.length;
+    document.getElementById('countHechos').textContent = progressState.hechos.length;
+    document.getElementById('countRepasos').textContent = progressState.repasos.length;
+}
+
+function setFilterMode(mode) {
+    currentFilter = mode;
+    const btnAll = document.getElementById('btnFilterAll');
+    const btnHechos = document.getElementById('btnFilterHechos');
+    const btnRepasos = document.getElementById('btnFilterRepasos');
+
+    btnAll.className = 'filter-pill' + (mode === 'all' ? ' active-all' : '');
+    btnHechos.className = 'filter-pill' + (mode === 'hechos' ? ' active-hechos' : '');
+    btnRepasos.className = 'filter-pill' + (mode === 'repasos' ? ' active-repasos' : '');
+
+    applyFilters();
+}
+
+function toggleHecho(id) {
+    const idx = progressState.hechos.indexOf(id);
+    if (idx === -1) {
+        progressState.hechos.push(id);
+        const rIdx = progressState.repasos.indexOf(id);
+        if (rIdx !== -1) progressState.repasos.splice(rIdx, 1);
+    } else {
+        progressState.hechos.splice(idx, 1);
+    }
+    saveProgress(progressState);
+    updateCounters();
+    applyFilters();
+}
+
+function toggleRepaso(id) {
+    const idx = progressState.repasos.indexOf(id);
+    if (idx === -1) {
+        progressState.repasos.push(id);
+        const hIdx = progressState.hechos.indexOf(id);
+        if (hIdx !== -1) progressState.hechos.splice(hIdx, 1);
+    } else {
+        progressState.repasos.splice(idx, 1);
+    }
+    saveProgress(progressState);
+    updateCounters();
+    applyFilters();
+}
+
+function renderExercises(list) {
+    const container = document.getElementById('exercisesContainer');
+    container.innerHTML = '';
+
+    if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">No hay ejercicios en esta sección todavía.</div>';
+        return;
+    }
+
+    list.forEach(ex => {
+        const isHecho = progressState.hechos.includes(ex.id);
+        const isRepaso = progressState.repasos.includes(ex.id);
+
+        const card = document.createElement('div');
+        card.className = 'exercise-card' + (isHecho ? ' status-hecho' : (isRepaso ? ' status-repaso' : ''));
+        card.innerHTML = `
+            <div class="ex-header">
+                <div class="ex-meta-left">
+                    <span class="ex-badge">#${ex.id}</span>
+                    <span class="ex-page-ref">📖 Pág. libro: ${ex.pagina}</span>
+                </div>
+                <div class="ex-actions-right">
+                    <button class="action-pill ${isRepaso ? 'repaso-active' : ''}" onclick="toggleRepaso(${ex.id})">
+                        🧠 ${isRepaso ? 'En Repasos' : 'Repasos'}
+                    </button>
+                    <button class="action-pill ${isHecho ? 'hecho-active' : ''}" onclick="toggleHecho(${ex.id})">
+                        ✓ ${isHecho ? 'Echo' : 'Echos'}
+                    </button>
+                </div>
+            </div>
+            <div class="ex-title">${ex.enunciado}</div>
+        `;
+        container.appendChild(card);
+    });
+    if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise();
+    }
+}
+
+function applyFilters() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = ejercicios.filter(ex => {
+        const matchesQuery = ex.id.toString().includes(q) || 
+                             ex.pagina.toLowerCase().includes(q) ||
+                             ex.enunciado.toLowerCase().includes(q);
+        if (!matchesQuery) return false;
+        if (currentFilter === 'hechos') return progressState.hechos.includes(ex.id);
+        if (currentFilter === 'repasos') return progressState.repasos.includes(ex.id);
+        return true;
+    });
+    renderExercises(filtered);
+}
+
+updateCounters();
+applyFilters();
+</script>
+</body>
+</html>
